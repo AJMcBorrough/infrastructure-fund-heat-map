@@ -370,7 +370,29 @@ function renderCountryDetail(name){
  const records=assets.filter(a=>a.country===name);
  const body=$('#country-detail-body');
  countryReport(body,name);
- renderMappedTerrain(name,records,body);
+ if(!records.length){renderMappedTerrain(name,records,body);return}
+ const figure=document.createElement('figure');
+ const image=new Image(1200,780);
+ const key=name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-z\d]+/g,'-').replace(/^-+|-+$/g,'');
+ image.alt=name+' rendered terrain and infrastructure miniature';
+ image.decoding='async';
+ const caption=document.createElement('figcaption');
+ caption.textContent='Rendered miniature. Infrastructure models are enlarged where shown.';
+ figure.append(image,caption);
+ const terrain=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.textContent='View mapped terrain';
+ terrain.append(summary);
+ terrain.addEventListener('toggle',()=>{
+  if(terrain.open&&!terrain.querySelector('figure'))renderMappedTerrain(name,records,terrain);
+ });
+ image.onerror=()=>{
+  if(!figure.isConnected)return;
+  figure.remove();terrain.remove();renderMappedTerrain(name,records,body);
+ };
+ body.prepend(figure,terrain);
+ image.src='art/dioramas/'+key+'.webp';
 }
 function renderMappedTerrain(name,records,container){
  const sceneWorld=detailedWorld||world;
@@ -382,7 +404,7 @@ function renderMappedTerrain(name,records,container){
  const caption=document.createElement('figcaption');
  caption.textContent='Building the terrain and infrastructure scene…';
  figure.append(caption);
- container.prepend(figure);
+ if(container.tagName==='DETAILS')container.append(figure);else container.prepend(figure);
  loadSceneResources().then(()=>{
   if(!figure.isConnected)return null;
   const geometry=detailedWorld||world;
