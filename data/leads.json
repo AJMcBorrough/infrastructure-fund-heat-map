@@ -1,0 +1,195 @@
+{
+ "note": "Who leads each asset's development or capital, read from its backer and owners fields in assets.json: us, china, europe (UK and Switzerland count as Europe). Several values mean a mixed group. An empty list means the lead is from elsewhere (for example Japan, the Gulf, India or a domestic government outside these three); those assets show under All.",
+ "leads": {
+  "chancay": [
+   "china"
+  ],
+  "bogota-metro": [
+   "china"
+  ],
+  "mubarak": [
+   "china"
+  ],
+  "dubai-hsr": [
+   "china"
+  ],
+  "tazara": [
+   "china"
+  ],
+  "sgr": [
+   "china"
+  ],
+  "addis-dji": [
+   "china"
+  ],
+  "lekki": [
+   "china"
+  ],
+  "piraeus": [
+   "china"
+  ],
+  "bud-bel": [
+   "china"
+  ],
+  "gwadar": [
+   "china"
+  ],
+  "hambantota": [
+   "china"
+  ],
+  "ecrl": [
+   "china"
+  ],
+  "whoosh": [
+   "china"
+  ],
+  "laos-rail": [
+   "china"
+  ],
+  "darwin": [
+   "china"
+  ],
+  "hudson": [
+   "us"
+  ],
+  "stargate": [
+   "us"
+  ],
+  "safe-harbor": [
+   "us"
+  ],
+  "ck-ports": [
+   "us",
+   "europe",
+   "china"
+  ],
+  "tren-maya": [],
+  "panama": [],
+  "hs2": [
+   "europe"
+  ],
+  "gpe": [
+   "europe"
+  ],
+  "fehmarn": [
+   "europe"
+  ],
+  "riyadh-metro": [],
+  "lobito": [
+   "us",
+   "europe"
+  ],
+  "moz-lng": [
+   "europe"
+  ],
+  "dangote": [],
+  "mahsr": [],
+  "maglev": [],
+  "nscr": [],
+  "wsi": [],
+  "hudson-yards": [
+   "us"
+  ],
+  "mx-industrial": [],
+  "vonovia": [
+   "europe"
+  ],
+  "neom": [],
+  "dubai-re": [],
+  "egypt-cap": [
+   "china"
+  ],
+  "eko": [],
+  "port-city": [
+   "china"
+  ],
+  "evergrande": [
+   "china"
+  ],
+  "tokyo-offices": [],
+  "forest-city": [
+   "china"
+  ],
+  "nusantara": [],
+  "art-us": [
+   "us"
+  ],
+  "art-uk": [
+   "europe"
+  ],
+  "art-cn": [
+   "china"
+  ],
+  "art-fr": [
+   "europe"
+  ],
+  "art-ch": [
+   "europe"
+  ],
+  "art-de": [
+   "europe"
+  ],
+  "art-kr": [],
+  "art-jp": [],
+  "art-gulf": [],
+  "art-za": [],
+  "art-ma": [],
+  "art-mx": [],
+  "art-in": [],
+  "art-au": [],
+  "art-sg": [],
+  "cahsr": [
+   "us"
+  ],
+  "brightline-w": [
+   "us"
+  ],
+  "jfk-t1": [
+   "europe",
+   "us"
+  ],
+  "lng-canada": [
+   "europe",
+   "china"
+  ],
+  "gordie-howe": [],
+  "interoceanic": [],
+  "santos-tunnel": [],
+  "lima-metro2": [],
+  "brenner": [
+   "europe"
+  ],
+  "lyon-turin": [
+   "europe"
+  ],
+  "rail-baltica": [
+   "europe"
+  ],
+  "sizewell": [
+   "europe"
+  ],
+  "al-maktoum": [],
+  "ksia": [],
+  "dev-road": [],
+  "gerd": [],
+  "tz-sgr": [
+   "china"
+  ],
+  "lagos-calabar": [],
+  "abidjan-metro": [
+   "europe"
+  ],
+  "navi-mumbai": [],
+  "vizhinjam": [],
+  "del-mum-exp": [],
+  "medog": [
+   "china"
+  ],
+  "gtx": [],
+  "vn-hsr": [],
+  "long-thanh": [],
+  "tuas": [],
+  "srl": [],
+  "snowy2": []
+ }
+}

@@ -61,3 +61,7 @@ Top level: `{"as_of": "YYYY-MM-DD", "note": "...", "assets": [ ... ]}`
 3. Mark general patterns as general, not as known facts.
 4. Keep `data/assets.json` valid JSON. Check with `python3 -m json.tool data/assets.json > /dev/null`.
 5. Log every data change in `CHANGELOG.md`.
+
+## data/leads.json
+
+Maps each asset id to who leads its development or capital: `us`, `china`, `europe` (UK and Switzerland count as Europe). Several values mean a mixed group; an empty list means the lead is from elsewhere. Tags are read from the `backer` and `owners` fields. The page uses it for the "Int’l Development Led By" filter.
