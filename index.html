@@ -14,7 +14,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f5f7f7,#0b1317);--sea:light-dark(#dfeaee,#10222b);--land:light-dark(#cfd7d5,#2a3a40);--edge:light-dark(#f5f7f7,#0b1317);--grat:light-dark(#c9d8dd,#1a3039);
 --ink:light-dark(#11201f,#e7eeee);--mute:light-dark(#52615e,#9fb0ae);--line:light-dark(#d5dddc,#24343a);--card:light-dark(#ffffff,#122127);
---hot:#e0502b;--warm:#efa07c;--mid:light-dark(#a9b4b1,#5b6c71);--cool:#8db6e2;--cold:#2c74c9;--flow:light-dark(#7a1d10,#ffb199);--focus:#2c74c9;--lead-china:light-dark(#8b0000,#d9534f);--lead-us:light-dark(#1f5fd1,#6aa6ff);--lead-europe:light-dark(#6a1b9a,#c08ae8)}
+--hot:#e0502b;--warm:#efa07c;--mid:light-dark(#a9b4b1,#5b6c71);--cool:#8db6e2;--cold:#2c74c9;--flow:light-dark(#7a1d10,#ffb199);--focus:#2c74c9;--lead-china:light-dark(#8b0000,#d9534f);--lead-us:light-dark(#0a2a8c,#7fb4ff);--lead-europe:light-dark(#5b0e91,#d2a0f5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -35,7 +35,7 @@ button:focus-visible,tr:focus-visible{outline:3px solid var(--focus);outline-off
 #globe .sphere{fill:var(--sea)}#globe .grat{fill:none;stroke:var(--grat);stroke-width:.6}
 #globe .c{fill:var(--land);stroke:var(--edge);stroke-width:.5;cursor:pointer}
 #globe .c.sel{stroke:var(--ink);stroke-width:1.4}
-#globe .arc{fill:none;stroke:var(--flow);stroke-width:1.4;stroke-opacity:.8;stroke-dasharray:4 3}
+#globe .arc{fill:none;stroke:var(--flow);stroke-width:2;stroke-opacity:1;stroke-dasharray:5 3;filter:drop-shadow(0 0 1.2px light-dark(#fff,#000)) drop-shadow(0 0 .6px light-dark(#fff,#000))}
 #globe .arc.china{stroke:var(--lead-china)}#globe .arc.us{stroke:var(--lead-us)}#globe .arc.europe{stroke:var(--lead-europe)}
 #globe .pt{stroke:var(--card);stroke-width:1;cursor:pointer}#globe .pt.sel{stroke:var(--ink);stroke-width:2.6}
 .zoom{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;gap:6px}
