@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (funding lines)
+- Picking US, China or Europe under Int’l Development Led By now draws dashed funding lines to each project it backs: from Washington DC in blue, Beijing in dark red and Brussels in purple. Projects with more than one lead get a line from each side when that side is picked.
+
 ## 2026-12-05 (filters)
 - New filter rows: Region (Fly To), Asset, and Int’l Development Led By (All, US, China, Europe). Lead tags live in data/leads.json, read from each asset's listed backers and owners.
 - Removed the "Held by private funds" filter chip; the secondaries angle still shows on each asset card.

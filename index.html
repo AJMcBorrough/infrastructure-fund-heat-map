@@ -8,13 +8,13 @@
 <style>
 /* VOICE: a graphics-desk briefing, calm and exact, for a beginner analyst building a portfolio piece
    IDEA: a globe you spin like a desk globe, with places running hot or cold like a weather map
-   PICTURE: the globe itself, countries shaded by heat, one small dot per asset, Belt and Road lines only for Chinese-led
+   PICTURE: the globe itself, countries shaded by heat, one small dot per asset, dashed funding lines for the picked lead (US blue, China dark red, Europe purple)
    COLOUR and TYPE: quiet sea and land, one diverging scale red hot to blue cold; Archivo + Inter
    LAYOUT: modest title, globe with the why card beside it, the full table below */
 :root{color-scheme:light dark;
 --bg:light-dark(#f5f7f7,#0b1317);--sea:light-dark(#dfeaee,#10222b);--land:light-dark(#cfd7d5,#2a3a40);--edge:light-dark(#f5f7f7,#0b1317);--grat:light-dark(#c9d8dd,#1a3039);
 --ink:light-dark(#11201f,#e7eeee);--mute:light-dark(#52615e,#9fb0ae);--line:light-dark(#d5dddc,#24343a);--card:light-dark(#ffffff,#122127);
---hot:#e0502b;--warm:#efa07c;--mid:light-dark(#a9b4b1,#5b6c71);--cool:#8db6e2;--cold:#2c74c9;--flow:light-dark(#7a1d10,#ffb199);--focus:#2c74c9}
+--hot:#e0502b;--warm:#efa07c;--mid:light-dark(#a9b4b1,#5b6c71);--cool:#8db6e2;--cold:#2c74c9;--flow:light-dark(#7a1d10,#ffb199);--focus:#2c74c9;--lead-china:light-dark(#8b0000,#d9534f);--lead-us:light-dark(#1f5fd1,#6aa6ff);--lead-europe:light-dark(#6a1b9a,#c08ae8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -35,7 +35,8 @@ button:focus-visible,tr:focus-visible{outline:3px solid var(--focus);outline-off
 #globe .sphere{fill:var(--sea)}#globe .grat{fill:none;stroke:var(--grat);stroke-width:.6}
 #globe .c{fill:var(--land);stroke:var(--edge);stroke-width:.5;cursor:pointer}
 #globe .c.sel{stroke:var(--ink);stroke-width:1.4}
-#globe .arc{fill:none;stroke:var(--flow);stroke-width:1.2;stroke-opacity:.7;stroke-dasharray:3 3}
+#globe .arc{fill:none;stroke:var(--flow);stroke-width:1.4;stroke-opacity:.8;stroke-dasharray:4 3}
+#globe .arc.china{stroke:var(--lead-china)}#globe .arc.us{stroke:var(--lead-us)}#globe .arc.europe{stroke:var(--lead-europe)}
 #globe .pt{stroke:var(--card);stroke-width:1;cursor:pointer}#globe .pt.sel{stroke:var(--ink);stroke-width:2.6}
 .zoom{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;gap:6px}
 .zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
@@ -138,7 +139,8 @@ const LEDS=[['all','All'],['us','US'],['china','China'],['europe','Europe']];
 const LEADNAME={us:'US',china:'China',europe:'Europe'};
 const CATNAME=Object.fromEntries(CATS);
 const REGIONS={'North America':[-98,40],'Latin America':[-68,-12],'Europe':[12,50],'Middle East':[45,26],'Africa':[20,2],'South Asia':[78,20],'East Asia':[122,34],'Southeast Asia':[110,5],'Oceania':[140,-27]};
-const BEIJING=[116.4,39.9];
+// Where each lead's funding lines start: Beijing, Washington DC, Brussels
+const ORIGIN={china:[116.4,39.9],us:[-77.04,38.9],europe:[4.35,50.85]};
 const HEATV={hot:1,neutral:0,cold:-1};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -180,7 +182,7 @@ function setupControls(){
  $('#leds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;led=b.dataset.k;$('#leds').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;renderAll()});
  $('#regions').insertAdjacentHTML('beforeend',Object.keys(REGIONS).map(r=>`<button class="chip" data-r="${esc(r)}">${esc(r)}</button>`).join(''));
  $('#regions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;sel={type:'r',r};fly(REGIONS[r],2);drawWhy()});
- $('#legend').innerHTML=`<span>Cold<span class="ramp"><i style="background:var(--cold)"></i><i style="background:var(--cool)"></i><i style="background:var(--mid)"></i><i style="background:var(--warm)"></i><i style="background:var(--hot)"></i></span>Hot</span><span>Each dot is one project, deal or market. Lines from Beijing appear when you pick Chinese-led.</span>`;
+ $('#legend').innerHTML=`<span>Cold<span class="ramp"><i style="background:var(--cold)"></i><i style="background:var(--cool)"></i><i style="background:var(--mid)"></i><i style="background:var(--warm)"></i><i style="background:var(--hot)"></i></span>Hot</span><span>Each dot is one project, deal or market. Pick US, China or Europe under Led By to see dashed funding lines from Washington (blue), Beijing (dark red) or Brussels (purple).</span>`;
 }
 
 let svg,proj,path,base,size,zoomB,lastT={x:0,y:0},spin=true,gC,gA,gP,singaporeTarget;
@@ -316,7 +318,7 @@ function redraw(){
 function drawCountries(){const h=countryHeat();gC.selectAll('path').style('fill',d=>h[d.properties.name]==null?'transparent':shade(h[d.properties.name])).classed('sel',d=>sel&&sel.type==='c'&&sel.n===d.properties.name)}
 function drawPoints(){
  const v=visible();
- gA.selectAll('path').data((led==='china'?v.filter(a=>a.lead.includes('china')):[]),d=>d.id).join('path').attr('class','arc').datum(d=>({type:'LineString',coordinates:[BEIJING,[d.lon,d.lat]]}));
+ gA.selectAll('path').data((ORIGIN[led]?v.filter(a=>a.lead.includes(led)).map(a=>({id:led+':'+a.id,type:'LineString',coordinates:[ORIGIN[led],[a.lon,a.lat]]})):[]),d=>d.id).join('path').attr('class','arc '+led).attr('d',path);
  const markers=gP.selectAll('g.marker').data(v,d=>d.id).join(enter=>{
   const group=enter.append('g').attr('class','marker').attr('role','button').attr('tabindex',0);
   const pick=(e,d)=>{e.stopPropagation();sel={type:'a',id:d.id};drawPoints();drawCountries();drawWhy()};
