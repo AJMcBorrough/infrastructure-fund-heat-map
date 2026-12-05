@@ -341,7 +341,7 @@ const miniatureFrames=new Map();
 
 function loadSceneResources(){
  if(sceneResources)return sceneResources;
- const boundaries=window.topojson?fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+ const boundaries=window.topojson?fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json',{signal:AbortSignal.timeout(6000)})
   .then(response=>{if(!response.ok)throw Error('Country boundaries unavailable');return response.json()})
   .then(topology=>{
    detailedWorld=topojson.feature(topology,topology.objects.countries);
@@ -349,7 +349,6 @@ function loadSceneResources(){
    detailedWorld.features.push(singaporeSceneBoundary);
   }):Promise.resolve();
  const texture=new Promise(resolve=>{
-  if(typeof countrySceneTerrainImage==='undefined'){resolve();return}
   const image=new Image();
   image.onload=()=>{
    const canvas=document.createElement('canvas');
@@ -359,8 +358,12 @@ function loadSceneResources(){
    detailedTerrain=ctx.getImageData(0,0,canvas.width,canvas.height);
    resolve();
   };
-  image.onerror=resolve;
-  image.src=countrySceneTerrainImage;
+  image.onerror=()=>{
+   if(typeof countrySceneTerrainImage!=='undefined'&&image.getAttribute('src')!==countrySceneTerrainImage){
+    image.src=countrySceneTerrainImage;
+   }else resolve();
+  };
+  image.src='data/blue-marble.webp';
  });
  sceneResources=Promise.allSettled([boundaries,texture]);
  return sceneResources;
@@ -380,7 +383,7 @@ function renderMappedTerrain(name,records,container){
  scene.setAttribute('aria-label',name+' infrastructure scene');
  figure.append(scene);
  const caption=document.createElement('figcaption');
- caption.textContent='Building the terrain and infrastructure scene…';
+ caption.textContent='Loading satellite imagery and terrain…';
  figure.append(caption);
  container.prepend(figure);
  loadSceneResources().then(()=>{
@@ -399,11 +402,14 @@ function renderMappedTerrain(name,records,container){
    const image=frame.cloneNode();
    image.width=1440;image.height=932;
    scene.replaceWith(image);
-   caption.replaceChildren('Mapped borders and terrain. Infrastructure models are scaled to the view. Elevation: ');
+   caption.replaceChildren('Mapped borders and illustrative infrastructure. Terrain: ');
    const source=document.createElement('a');
    source.href='https://www.mapzen.com/blog/terrain-tile-service/';
    source.textContent='Mapzen Terrain Tiles';
-   caption.append(source,'.');
+   const imagery=document.createElement('a');
+   imagery.href='https://www.earthdata.nasa.gov/data/projects/gibs';
+   imagery.textContent='NASA Blue Marble imagery';
+   caption.append(source,' · ',imagery,'.');
   }else caption.textContent='Mapped terrain and borders. The 3D scene is unavailable in this browser.';
  });
 }
