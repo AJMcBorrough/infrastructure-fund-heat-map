@@ -121,6 +121,9 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 <script src="data/country-scene-terrain.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="country-scenes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="miniatures.js"></script>
+<script src="miniature-terrain.js"></script>
 <script>
 {
 const CATS=[['all','All'],['infra','Infrastructure and transport'],['re','Real estate'],['art','Art market']];
@@ -307,6 +310,7 @@ function itemCard(a){
 }
 function listBtns(list){return `<ul class="mini">${list.map(a=>`<li><span class="dot" style="background:${heatCol(a.heat)}"></span><button data-id="${esc(a.id)}">${esc(a.name)}</button></li>`).join('')}</ul>`}
 let detailedWorld, detailedTerrain, sceneResources;
+const miniatureFrames=new Map();
 
 function loadSceneResources(){
  if(sceneResources)return sceneResources;
@@ -342,9 +346,32 @@ function renderCountryDetail(name){
  scene.setAttribute('aria-label',name+' infrastructure scene');
  figure.append(scene);
  const caption=document.createElement('figcaption');
- caption.textContent='Mapped terrain and borders. Infrastructure models are enlarged and illustrative.';
+ caption.textContent='Building the terrain and infrastructure scene…';
  figure.append(caption);
  body.prepend(figure);
+ loadSceneResources().then(()=>{
+  if(!figure.isConnected)return null;
+  const geometry=detailedWorld||world;
+  const country=geometry.features.find(f=>f.properties.name===name)||feature;
+  if(!miniatureFrames.has(name)){
+   miniatureFrames.set(name,makeCountryMiniature(d3,country,records,detailedTerrain||terrainSource,geometry)
+    .then(image=>{if(!image)miniatureFrames.delete(name);return image})
+    .catch(()=>{miniatureFrames.delete(name);return null}));
+  }
+  return miniatureFrames.get(name);
+ }).then(frame=>{
+  if(!figure.isConnected)return;
+  if(frame){
+   const image=frame.cloneNode();
+   image.width=1440;image.height=932;
+   scene.replaceWith(image);
+   caption.replaceChildren('Mapped terrain with enlarged infrastructure models. Elevation: ');
+   const source=document.createElement('a');
+   source.href='https://www.mapzen.com/blog/terrain-tile-service/';
+   source.textContent='Mapzen Terrain Tiles';
+   caption.append(source,'.');
+  }else caption.textContent='Mapped terrain and borders. The 3D scene is unavailable in this browser.';
+ });
 }
 function openCountryDetail(name){
  const dialog=$('#country-detail');
@@ -352,7 +379,7 @@ function openCountryDetail(name){
  $('#country-title').textContent=name;
  renderCountryDetail(name);
  if(!dialog.open){dialog.showModal();dialog.scrollTop=0}
- if(!sceneResources)loadSceneResources().then(()=>{if(dialog.open)renderCountryDetail(dialog.dataset.country)});
+
 }
 function countryReport(w,name){
  const records=assets.filter(a=>a.country===name);
