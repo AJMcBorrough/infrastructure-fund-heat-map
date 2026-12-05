@@ -56,8 +56,8 @@ function makeCountryScene(d3, feature, records, texture, world) {
  const outside=new Path2D();outside.rect(0,-50,width,950);outside.addPath(outline);
  ctx.fill(outside,'evenodd');
  ctx.restore();
- ctx.strokeStyle='#f4edcc';ctx.lineWidth=2.2;ctx.stroke(outline);ctx.restore();
- const projects=records.filter(a=>a.cat==='infra'&&!/global ports sale/i.test(a.name)).map(a=>({a,point:projection([a.lon,a.lat])}))
+ ctx.strokeStyle='#30443a';ctx.lineWidth=4;ctx.stroke(outline);ctx.strokeStyle='#fff1c6';ctx.lineWidth=1.8;ctx.stroke(outline);ctx.restore();
+ const projects=records.filter(a=>a.cat==='infra'&&!/global ports sale|Safe Harbor Marinas|tunnel/i.test(a.name)&&a.sub!=='Tunnel').map(a=>({a,point:projection([a.lon,a.lat])}))
   .filter(({point})=>point.every(Number.isFinite)&&point[0]>=0&&point[0]<=width&&point[1]>=0&&point[1]<=height/tilt).sort((a,b)=>a.point[1]-b.point[1]);
  for(const {a,point:[x,y]} of projects){
   const kind=/hydro|dam/i.test(a.name)?'Hydro':/wind/i.test(a.name)?'Wind':/solar/i.test(a.name)?'Solar':a.sub==='Energy'?'Power facility':a.sub;
@@ -133,5 +133,5 @@ function drawSceneProject(ctx,type,x,y) {
  ctx.restore();
 }
 
-// Natural Earth 1:50m boundary for Singapore, omitted from the 1:110m globe data.
-const singaporeSceneBoundary = {"type":"Feature","id":"702","properties":{"name":"Singapore"},"geometry":{"type":"Polygon","coordinates":[[[103.97083970839708,1.3321417036045489],[103.81963819638196,1.2661735723607421],[103.65043650436508,1.3251976897894053],[103.70443704437048,1.4241498866551296],[103.81963819638196,1.446717931554332],[103.90963909639095,1.4154698693862002],[103.96003960039599,1.3929018244870122],[103.99603996039963,1.3651257692264522],[103.97083970839708,1.3321417036045489]]]}};
+// Natural Earth 1:10m boundary for the Singapore globe and country view.
+const singaporeSceneBoundary = {"type":"Feature","id":"702","properties":{"name":"Singapore"},"geometry":{"type":"Polygon","coordinates":[[[103.96004,1.39026],[103.98524,1.38519],[103.99964,1.38012],[104.00324,1.37337],[103.99244,1.3548],[103.97444,1.33453],[103.95284,1.31765],[103.93124,1.31089],[103.90604,1.3092],[103.88804,1.30076],[103.85204,1.27712],[103.84844,1.27206],[103.84484,1.26868],[103.83764,1.26699],[103.82684,1.26361],[103.80164,1.2653],[103.79084,1.26868],[103.78364,1.27374],[103.77644,1.28725],[103.75484,1.29738],[103.72964,1.30245],[103.70804,1.30583],[103.66484,1.30414],[103.64684,1.3092],[103.63964,1.32271],[103.64324,1.33791],[103.67564,1.38012],[103.67924,1.3987],[103.68284,1.41052],[103.69364,1.42065],[103.70804,1.42909],[103.71884,1.43078],[103.74044,1.4274],[103.76204,1.43078],[103.79084,1.44429],[103.80524,1.44936],[103.83044,1.44767],[103.85564,1.43922],[103.93124,1.40039],[103.96004,1.39026]]]}};

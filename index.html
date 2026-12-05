@@ -78,6 +78,12 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 .diorama-image{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:10px;background:#e4eaeb}
 #country-detail .diorama-image img{width:100%;height:100%;object-fit:cover;border-radius:0}
 #country-detail .diorama-image .diorama-quadrant{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill}
+#globe .c.sel{stroke:#fff2ca;stroke-width:2;paint-order:stroke;filter:drop-shadow(0 0 1px #192f32)}
+#globe .country-target{cursor:pointer}
+#globe .singapore-leader{stroke:#fff4d9;stroke-width:1.8;pointer-events:none}
+#globe .singapore-label rect{fill:#173e48;stroke:#fff4d9;stroke-width:1.5}
+#globe .country-target:focus .singapore-label rect{stroke:#f7ba66;stroke-width:3}
+#globe .singapore-label text{fill:white;font:600 11px system-ui;pointer-events:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -178,7 +184,7 @@ function setupControls(){
  $('#legend').innerHTML=`<span>Cold<span class="ramp"><i style="background:var(--cold)"></i><i style="background:var(--cool)"></i><i style="background:var(--mid)"></i><i style="background:var(--warm)"></i><i style="background:var(--hot)"></i></span>Hot</span><span>Each dot is one project, deal or market. Lines from Beijing appear when you pick Chinese-led.</span>`;
 }
 
-let svg,proj,path,base,size,zoomB,lastT={x:0,y:0},spin=true,gC,gA,gP;
+let svg,proj,path,base,size,zoomB,lastT={x:0,y:0},spin=true,gC,gA,gP,singaporeTarget;
 function selectCountry(name){
  spin=false;sel={type:'c',n:name};$('#country-picker').value=name;drawCountries();drawPoints();drawWhy();
  openCountryDetail(name);
@@ -255,6 +261,15 @@ function setupGlobe(){
  attachTerrain(svg);
  svg.append('path').attr('class','grat').datum(d3.geoGraticule10());
  gC=svg.append('g');gA=svg.append('g');gP=svg.append('g');
+ singaporeTarget=svg.append('g').attr('class','country-target').attr('role','button').attr('tabindex',0)
+  .attr('aria-label','Open Singapore country report').attr('display','none')
+  .on('click',e=>{e.stopPropagation();selectCountry('Singapore')})
+  .on('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();selectCountry('Singapore')}});
+ singaporeTarget.append('circle').attr('r',11).attr('fill','transparent');
+ singaporeTarget.append('line').attr('class','singapore-leader');
+ const singaporeLabel=singaporeTarget.append('g').attr('class','singapore-label');
+ singaporeLabel.append('rect').attr('x',-43).attr('y',-13).attr('width',86).attr('height',26).attr('rx',13);
+ singaporeLabel.append('text').attr('text-anchor','middle').attr('dy','.35em').text('Singapore');
  proj=d3.geoOrthographic().rotate([-20,-18]).precision(.5);path=d3.geoPath(proj);
  gC.selectAll('path').data(world.features).join('path').attr('class','c').on('click',(e,d)=>{e.stopPropagation();selectCountry(d.properties.name)}).append('title').text(d=>d.properties.name);
  zoomB=d3.zoom().scaleExtent([.9,10]).on('start',()=>{spin=false}).on('zoom',e=>{
@@ -285,6 +300,18 @@ function redraw(){
  drawTerrain();
  gA.selectAll('path').attr('d',path);
  const c=proj.invert(proj.translate());
+ const singapore=[103.82,1.34];
+ const [sx,sy]=proj(singapore);
+ const {width,height}=svg.node().viewBox.baseVal;
+ const show=c&&d3.geoDistance(singapore,c)<1.55&&sx>=0&&sx<=width&&sy>=0&&sy<=height;
+ singaporeTarget.attr('display',show?null:'none');
+ if(show){
+  const labelX=Math.max(44,Math.min(width-44,sx+49))-sx;
+  const labelY=Math.max(15,Math.min(height-15,sy+31))-sy;
+  singaporeTarget.attr('transform',`translate(${sx},${sy})`);
+  singaporeTarget.select('line').attr('x2',labelX).attr('y2',labelY);
+  singaporeTarget.select('.singapore-label').attr('transform',`translate(${labelX},${labelY})`);
+ }
  gP.selectAll('g.marker').attr('transform',d=>{const p=proj([d.lon,d.lat]);return p?`translate(${p[0]},${p[1]})`:null}).attr('display',d=>c&&d3.geoDistance([d.lon,d.lat],c)<1.55?null:'none');
 }
 function drawCountries(){const h=countryHeat();gC.selectAll('path').style('fill',d=>h[d.properties.name]==null?'transparent':shade(h[d.properties.name])).classed('sel',d=>sel&&sel.type==='c'&&sel.n===d.properties.name)}
@@ -320,7 +347,11 @@ function loadSceneResources(){
  if(sceneResources)return sceneResources;
  const boundaries=window.topojson?fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
   .then(response=>{if(!response.ok)throw Error('Country boundaries unavailable');return response.json()})
-  .then(topology=>{detailedWorld=topojson.feature(topology,topology.objects.countries)}):Promise.resolve();
+  .then(topology=>{
+   detailedWorld=topojson.feature(topology,topology.objects.countries);
+   detailedWorld.features=detailedWorld.features.filter(f=>f.properties.name!=='Singapore');
+   detailedWorld.features.push(singaporeSceneBoundary);
+  }):Promise.resolve();
  const texture=new Promise(resolve=>{
   if(typeof countrySceneTerrainImage==='undefined'){resolve();return}
   const image=new Image();
@@ -339,11 +370,13 @@ function loadSceneResources(){
  return sceneResources;
 }
 
+const mappedCountryViews=new Set(['China','Singapore','Brazil','United States of America','Morocco','Greece','Germany']);
+
 function renderCountryDetail(name){
  const records=assets.filter(a=>a.country===name);
  const body=$('#country-detail-body');
  countryReport(body,name);
- const artwork=typeof countryArtwork!=='undefined'?countryArtwork[name]:null;
+ const artwork=!mappedCountryViews.has(name)&&typeof countryArtwork!=='undefined'?countryArtwork[name]:null;
  if(!artwork){renderMappedTerrain(name,records,body);return}
  const [path,quadrant]=artwork;
  const figure=document.createElement('figure');
@@ -401,7 +434,7 @@ function renderMappedTerrain(name,records,container){
    const image=frame.cloneNode();
    image.width=1440;image.height=932;
    scene.replaceWith(image);
-   caption.replaceChildren('Mapped terrain with enlarged infrastructure models. Elevation: ');
+   caption.replaceChildren('Mapped borders and terrain. Infrastructure models are scaled to the view. Elevation: ');
    const source=document.createElement('a');
    source.href='https://www.mapzen.com/blog/terrain-tile-service/';
    source.textContent='Mapzen Terrain Tiles';

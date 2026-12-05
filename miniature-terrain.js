@@ -66,7 +66,13 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
   rgba[i+2]=(wet?103:blue)*shade+grain;
  }
  brush.putImageData(raster,0,0);
- brush.strokeStyle='#e8dcb9';brush.lineWidth=1.65;brush.stroke(outline);
+ // Keep the high-contrast outline inside the land mask, including at the coast.
+ brush.save();
+ brush.clip(land);
+ brush.lineJoin='round';
+ brush.strokeStyle='#283d36';brush.lineWidth=5;brush.stroke(outline);
+ brush.strokeStyle='#fff1c6';brush.lineWidth=2.15;brush.stroke(outline);
+ brush.restore();
 
  const steps=144, grid=steps+1;
  const tilePositions=[];
@@ -150,17 +156,37 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
  }
  trees.count=count;scene.add(trees);
 
- const projects=records.filter(a=>a.cat==='infra'&&!/global ports sale/i.test(a.name));
+ const projects=records.filter(a=>a.cat==='infra'&&!/global ports sale|Safe Harbor Marinas|tunnel/i.test(a.name)&&a.sub!=='Tunnel');
+ const landAt=(x,y)=>{
+  if(x<0||y<0||x>=width||y>=height)return false;
+  return rgba[(Math.floor(y)*width+Math.floor(x))*4+3]>230;
+ };
  for(const asset of projects){
   const [x,y]=projection([asset.lon,asset.lat]);
-  if(!(x>=0&&x<=width&&y>=0&&y<=height))continue;
+  if(!(x>=0&&x<width&&y>=0&&y<height))continue;
+  const marine=/^(Port|Marina)/i.test(asset.sub);
+  // Port scenes may use the shoreline. Land projects need a mapped land anchor.
+  if(!marine&&!landAt(x,y))continue;
   const group=new T.Group();
+  buildInfrastructure(T,asset,group);
+  const angle=portFacing(x,y,rgba,width,height);
+  group.rotation.y=marine?angle:/Airport|Rail|Metro/i.test(asset.sub)?angle+Math.PI/2:0;
   group.position.set((x/width-.5)*across,heightAt(x,y)+.018,(y/height-.5)*deep);
-  const shoreAngle=portFacing(x,y,rgba,width,height);
-  if(/^(Port|Marina)/i.test(asset.sub))group.rotation.y=shoreAngle;
-  else if(/Airport|Rail|Metro/i.test(asset.sub))group.rotation.y=shoreAngle+Math.PI/2;
-  group.scale.setScalar(projects.length>12?.52:.69);
-  buildInfrastructure(T,asset,group);scene.add(group);
+  const pixelsPerKm=projection.scale()/6371;
+  let scale=Math.max(.16,Math.min(.47,pixelsPerKm*.42));
+  if(!marine){
+   const bounds=new T.Box3().setFromObject(group);
+   const edgeX=Math.max(group.position.x-bounds.min.x,bounds.max.x-group.position.x)*width/across;
+   const edgeY=Math.max(group.position.z-bounds.min.z,bounds.max.z-group.position.z)*height/deep;
+   const footprintFits=value=>[-1,0,1].every(dx=>[-1,0,1].every(dy=>landAt(x+dx*edgeX*value,y+dy*edgeY*value)));
+   while(scale>=.07&&!footprintFits(scale))scale*=.75;
+   if(scale<.07){
+    group.traverse(object=>{object.geometry?.dispose();object.material?.dispose();});
+    continue;
+   }
+  }
+  group.scale.setScalar(scale);
+  scene.add(group);
  }
  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
  try{
