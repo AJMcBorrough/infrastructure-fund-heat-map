@@ -118,6 +118,8 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 
 <dialog id="country-detail" aria-labelledby="country-title"><header class="country-detail-header"><h2 id="country-title"></h2><form method="dialog"><button class="chip">Back to globe</button></form></header><div id="country-detail-body"></div></dialog>
 <script src="data/globe-terrain.js"></script>
+<script src="data/country-scene-terrain.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="country-scenes.js"></script>
 <script>
 {
@@ -287,13 +289,11 @@ function drawPoints(){
   const pick=(e,d)=>{e.stopPropagation();sel={type:'a',id:d.id};drawPoints();drawCountries();drawWhy()};
   group.on('click',pick).on('keydown',(e,d)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(e,d)}});
   group.append('title');group.append('circle').attr('class','pt');
-  group.append('text').attr('class','pictogram');
   return group;
  });
  markers.attr('aria-label',d=>d.name);
  markers.select('title').text(d=>d.name);
- markers.select('circle').attr('r',d=>assetIcon(d)?(assetIcon(d).length>2?17:11):sel?.id===d.id?7:4.5).style('fill',d=>heatCol(d.heat)).classed('sel',d=>sel?.id===d.id);
- markers.select('text').text(assetIcon);
+ markers.select('circle').attr('r',d=>sel?.id===d.id?7:4.5).style('fill',d=>heatCol(d.heat)).classed('sel',d=>sel?.id===d.id);
 
  redraw();
 }
@@ -306,15 +306,39 @@ function itemCard(a){
  <dt>Source</dt><dd>${a.verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Checked source</a>`:src?`<span class="todo">To verify.</span> <a href="${esc(src)}" target="_blank" rel="noopener">Lead source</a>`:'<span class="todo">To verify.</span> Next on the research list.'}</dd></dl>`;
 }
 function listBtns(list){return `<ul class="mini">${list.map(a=>`<li><span class="dot" style="background:${heatCol(a.heat)}"></span><button data-id="${esc(a.id)}">${esc(a.name)}</button></li>`).join('')}</ul>`}
-const symbols={'Port':'🚢','Marinas':'🚢','Rail':'🚆','Metro':'🚆','Rail and ports':'🚆🚢','Rail and road':'🚆🛣️','Airport':'✈','Energy':'⚡','Road':'🛣️','Bridge':'🌉','Data center':'▤','Canal':'≈','Tunnel':'∩'};
-const assetIcon=a=>a.cat==='infra'?(symbols[a.sub]||''):'';
+let detailedWorld, detailedTerrain, sceneResources;
+
+function loadSceneResources(){
+ if(sceneResources)return sceneResources;
+ const boundaries=window.topojson?fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+  .then(response=>{if(!response.ok)throw Error('Country boundaries unavailable');return response.json()})
+  .then(topology=>{detailedWorld=topojson.feature(topology,topology.objects.countries)}):Promise.resolve();
+ const texture=new Promise(resolve=>{
+  if(typeof countrySceneTerrainImage==='undefined'){resolve();return}
+  const image=new Image();
+  image.onload=()=>{
+   const canvas=document.createElement('canvas');
+   canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+   const ctx=canvas.getContext('2d');
+   ctx.drawImage(image,0,0);
+   detailedTerrain=ctx.getImageData(0,0,canvas.width,canvas.height);
+   resolve();
+  };
+  image.onerror=resolve;
+  image.src=countrySceneTerrainImage;
+ });
+ sceneResources=Promise.allSettled([boundaries,texture]);
+ return sceneResources;
+}
+
 function renderCountryDetail(name){
  const records=assets.filter(a=>a.country===name);
- const feature=world.features.find(f=>f.properties.name===name);
+ const sceneWorld=detailedWorld||world;
+ const feature=sceneWorld.features.find(f=>f.properties.name===name)||world.features.find(f=>f.properties.name===name);
  const body=$('#country-detail-body');
  countryReport(body,name);
  const figure=document.createElement('figure');
- const scene=makeCountryScene(d3,feature,records,terrainSource,world);
+ const scene=makeCountryScene(d3,feature,records,detailedTerrain||terrainSource,sceneWorld);
  scene.setAttribute('aria-label',name+' infrastructure scene');
  figure.append(scene);
  const caption=document.createElement('figcaption');
@@ -328,6 +352,7 @@ function openCountryDetail(name){
  $('#country-title').textContent=name;
  renderCountryDetail(name);
  if(!dialog.open){dialog.showModal();dialog.scrollTop=0}
+ if(!sceneResources)loadSceneResources().then(()=>{if(dialog.open)renderCountryDetail(dialog.dataset.country)});
 }
 function countryReport(w,name){
  const records=assets.filter(a=>a.country===name);
