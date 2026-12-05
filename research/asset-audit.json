@@ -1,0 +1,541 @@
+{
+  "baseline_sha": "f5fe3a5ec009e76a3d885828affbacd25fe7c2ae",
+  "as_of": "2026-12-05",
+  "baseline_assets": 89,
+  "baseline_unverified": 59,
+  "figure_verified_this_pass": 19,
+  "unresolved": 40,
+  "records": [
+    {
+      "asset_id": "sgr",
+      "name": "Mombasa-Nairobi Standard Gauge Railway",
+      "country": "Kenya",
+      "disposition": "open",
+      "source": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2026_92938db2-en/full-report/sustainable-debt-for-infrastructure-development-in-east-africa_3b1b66ff.html",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Reconcile Phase 1 construction cost with Chinese loan principal and later extensions."
+    },
+    {
+      "asset_id": "addis-dji",
+      "name": "Addis Ababa-Djibouti railway",
+      "country": "Ethiopia",
+      "disposition": "open",
+      "source": "https://unctad.org/system/files/official-document/aldc2018d6_en.pdf#page=13",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Resolve Ethiopia and Djibouti segment costs versus combined financing."
+    },
+    {
+      "asset_id": "lekki",
+      "name": "Lekki Deep Sea Port",
+      "country": "Nigeria",
+      "disposition": "figure_verified",
+      "source": "https://www.icrc.gov.ng/wp-content/uploads/2023/07/ICRC-AGM-2022-rep.pdf#page=104",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "piraeus",
+      "name": "Piraeus Port",
+      "country": "Greece",
+      "disposition": "open",
+      "source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=45",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Pin the current voting percentage to an exact filing passage and distinguish COSCO subsidiaries."
+    },
+    {
+      "asset_id": "bud-bel",
+      "name": "Budapest-Belgrade railway",
+      "country": "Serbia",
+      "disposition": "open",
+      "source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Split Hungary and Serbia sections and isolate loan proceeds from capex."
+    },
+    {
+      "asset_id": "hambantota",
+      "name": "Hambantota Port",
+      "country": "Sri Lanka",
+      "disposition": "figure_verified",
+      "source": "https://www.hipg.lk/about-us/faqs",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "whoosh",
+      "name": "Jakarta-Bandung high-speed rail",
+      "country": "Indonesia",
+      "disposition": "open",
+      "source": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20260814090153.Laporan_Keuangan_Kemenhub_Audited_2025__compressed_%281%29.pdf#page=167",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Reconcile original capex, overrun and FX date with the project company’s financial reporting."
+    },
+    {
+      "asset_id": "tren-maya",
+      "name": "Tren Maya",
+      "country": "Mexico",
+      "disposition": "open",
+      "source": "https://www.cuentapublica.hacienda.gob.mx/work/models/CP/2024/tomo/VII/MAT_Print.7H0M.02.NEF.pdf#page=1",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Aggregate only comparable budget categories and years. Resolve defense and rail operating scope."
+    },
+    {
+      "asset_id": "panama",
+      "name": "Panama Canal water project",
+      "country": "Panama",
+      "disposition": "open",
+      "source": "https://pancanal.com/wp-content/uploads/2021/08/Informe-2024Eng79.pdf#page=64",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Reconcile reservoir construction estimate with resettlement and overall water program."
+    },
+    {
+      "asset_id": "fehmarn",
+      "name": "Fehmarnbelt tunnel",
+      "country": "Denmark",
+      "disposition": "figure_verified",
+      "source": "https://femern.com/media/mkplpa3w/faktenblatt_presse_fehmarnbelt-tunnel_stand_juni_2024.pdf#page=2",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "maglev",
+      "name": "Chuo Shinkansen maglev",
+      "country": "Japan",
+      "disposition": "figure_verified",
+      "source": "https://global.jr-central.co.jp/en/company/ir/investor-meeting/2026/_pdf/im_2026_04.pdf#page=3",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "wsi",
+      "name": "Western Sydney International Airport",
+      "country": "Australia",
+      "disposition": "open",
+      "source": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/aviation/airports/about-western-sydney-international-nancy-bird-walton-airport",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Separate federal equity committed, capital spent, and airport project budget."
+    },
+    {
+      "asset_id": "hudson-yards",
+      "name": "Hudson Yards",
+      "country": "United States of America",
+      "disposition": "open",
+      "source": "https://pbitwapstc1.azurewebsites.net/-/media/SANDAG/Documents/PDF/projects-and-programs/regional-initiatives/housing-land-use/housing-acceleration-program/value-capture-study-final.pdf#page=78",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Define phases and distinguish completed property value, private investment and public infrastructure."
+    },
+    {
+      "asset_id": "mx-industrial",
+      "name": "Northern Mexico industrial parks",
+      "country": "Mexico",
+      "disposition": "open",
+      "source": "https://www.gob.mx/presidencia/prensa/presidenta-anuncia-20-parques-industriales-de-la-ampip-con-inversion-de-763-mdd-y-creacion-de-32-mil-127-empleos-se-cumple-40-de-la-meta?idiom=es",
+      "source_access": "candidate search only",
+      "next_check": "Define a northern-state portfolio before using the federal program figures."
+    },
+    {
+      "asset_id": "vonovia",
+      "name": "Vonovia rental housing",
+      "country": "Germany",
+      "disposition": "open",
+      "source": "https://www.vonovia.com/content/download/327731/16679726#page=2",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Replace size superlative with reported units or asset value, dated and scoped by country."
+    },
+    {
+      "asset_id": "dubai-re",
+      "name": "Dubai housing market",
+      "country": "United Arab Emirates",
+      "disposition": "open",
+      "source": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Select a metric and define geography, transaction types, period and currency."
+    },
+    {
+      "asset_id": "egypt-cap",
+      "name": "New Administrative Capital and its Chinese-built CBD",
+      "country": "Egypt",
+      "disposition": "figure_verified",
+      "source": "https://english.cscec.com/Auxiliary_column/cscec/",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "eko",
+      "name": "Eko Atlantic",
+      "country": "Nigeria",
+      "disposition": "open",
+      "source": "https://ekoatlantic.com/about",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Separate reclamation infrastructure, land development and individual building costs."
+    },
+    {
+      "asset_id": "port-city",
+      "name": "Colombo Port City",
+      "country": "Sri Lanka",
+      "disposition": "figure_verified",
+      "source": "https://www.portcitycolombo.gov.lk/about-us",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "evergrande",
+      "name": "China property developers (Evergrande and peers)",
+      "country": "China",
+      "disposition": "open",
+      "source": "https://www.congress.gov/crs_external_products/IF/PDF/IF11953/IF11953.3.pdf#page=1",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Separate Evergrande legal entity and restructuring metrics from sector-wide data."
+    },
+    {
+      "asset_id": "tokyo-offices",
+      "name": "Tokyo offices",
+      "country": "Japan",
+      "disposition": "open",
+      "source": "https://www.jetro.go.jp/en/invest/setting_up/modelcase/?_previewDate_=null&_tmpCssPreview_=0%2Fbiznews%2Fevents%2Fevents%2F&revision=0&viewForce=1",
+      "source_access": "candidate search only",
+      "next_check": "Find consistent grade and submarket office rent and vacancy for a fixed quarter."
+    },
+    {
+      "asset_id": "forest-city",
+      "name": "Forest City",
+      "country": "Malaysia",
+      "disposition": "open",
+      "source": "https://www.ferc.gov/sites/default/files/2026-01/P-2660-038.pdf#page=1",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Verify sponsor’s contemporaneous plan, currency and phase; first candidate search was unrelated."
+    },
+    {
+      "asset_id": "nusantara",
+      "name": "Nusantara new capital",
+      "country": "Indonesia",
+      "disposition": "open",
+      "source": "https://www.tandfonline.com/doi/full/10.1080/00074918.2026.2646837",
+      "source_access": "candidate search only",
+      "next_check": "Separate state spend, commitments, and planned whole-city development cost."
+    },
+    {
+      "asset_id": "art-gulf",
+      "name": "Gulf art hubs (Doha, Abu Dhabi, Dubai)",
+      "country": "Qatar",
+      "disposition": "open",
+      "source": "https://u.ae/en/information-and-services/finance-and-investment/investment-schemes",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+    },
+    {
+      "asset_id": "art-za",
+      "name": "South African art market",
+      "country": "South Africa",
+      "disposition": "open",
+      "source": "https://www.dsac.gov.za/art_bank",
+      "source_access": "candidate search only",
+      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+    },
+    {
+      "asset_id": "art-ma",
+      "name": "Marrakech and Lagos art scenes",
+      "country": "Morocco",
+      "disposition": "open",
+      "source": "https://www.chambredesrepresentants.ma/sites/default/files/14-%20Note%20Re%CC%81partition%20Re%CC%81gionale%20de%20l%27Investissement_Fr.pdf#page=46",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+    },
+    {
+      "asset_id": "art-mx",
+      "name": "Mexico City and Sao Paulo art markets",
+      "country": "Mexico",
+      "disposition": "open",
+      "source": null,
+      "source_access": "candidate search only",
+      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+    },
+    {
+      "asset_id": "art-in",
+      "name": "Indian art market",
+      "country": "India",
+      "disposition": "open",
+      "source": "https://www.iima.ac.in/publication/fractional-ownership-art-india-case-bespoke-framework",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+    },
+    {
+      "asset_id": "art-au",
+      "name": "Australian art market",
+      "country": "Australia",
+      "disposition": "open",
+      "source": "https://www.creative.gov.au/sites/creative-australia/files/documents/2025-04/creative_australia_annual_report_23_24.pdf#page=116",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+    },
+    {
+      "asset_id": "art-sg",
+      "name": "Singapore art market",
+      "country": "Singapore",
+      "disposition": "open",
+      "source": "https://www.parliamentpal.sg/en/sittings/2024-07-02?speech_kind=bill_debate&speech_kind=ministerial_answer&speech_kind=oral_question&speech_kind=written_question",
+      "source_access": "candidate search only",
+      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+    },
+    {
+      "asset_id": "cahsr",
+      "name": "California High-Speed Rail",
+      "country": "United States of America",
+      "disposition": "open",
+      "source": "https://hsr.ca.gov/wp-content/uploads/2026/06/2026-Final-Business-Plan-060126-A11Y.pdf#page=56",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Separate full system scenario from Phase 1 and funded initial operating segment."
+    },
+    {
+      "asset_id": "brightline-w",
+      "name": "Brightline West",
+      "country": "United States of America",
+      "disposition": "figure_verified",
+      "source": "https://www.transportation.gov/briefing-room/us-department-transportation-approves-25-billion-private-activity-bonds-allocation",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "jfk-t1",
+      "name": "JFK New Terminal One",
+      "country": "United States of America",
+      "disposition": "figure_verified",
+      "source": "https://www.panynj.gov/content/dam/corporate/consolidated-bonds-%26-notes-pdfs/port-authority-OS-series-251.pdf#page=65",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "lng-canada",
+      "name": "LNG Canada",
+      "country": "Canada",
+      "disposition": "open",
+      "source": "https://engage.gov.bc.ca/app/uploads/sites/121/2025/11/CleanBC-Independent-Review-Final-Report-November-2025.pdf#page=90",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Reconcile total project estimate with phase 1, pipeline and upstream perimeter."
+    },
+    {
+      "asset_id": "gordie-howe",
+      "name": "Gordie Howe International Bridge",
+      "country": "Canada",
+      "disposition": "figure_verified",
+      "source": "https://gordiehoweinternationalbridge.com/project/statistics/",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "interoceanic",
+      "name": "Interoceanic Corridor of the Isthmus of Tehuantepec",
+      "country": "Mexico",
+      "disposition": "open",
+      "source": "https://diariooficial.gob.mx/abrirPDF.php?anio=2026&archivo=23042026-VES.pdf&repo=#page=15",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Identify rail and port investment packages and define program scope before summing."
+    },
+    {
+      "asset_id": "santos-tunnel",
+      "name": "Santos-Guaruja immersed tunnel",
+      "country": "Brazil",
+      "disposition": "figure_verified",
+      "source": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2025/09/maior-obra-do-novo-pac-leilao-do-tunel-santos-guaruja-atrai-investimentos-de-r-6-8-bilhoes",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "lima-metro2",
+      "name": "Lima Metro Line 2",
+      "country": "Peru",
+      "disposition": "open",
+      "source": "https://documents1.worldbank.org/curated/en/757061591319942173/pdf/Disclosable-Restructuring-Paper-Peru-Lima-Metro-Line-2-Project-P145610.pdf#page=5",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Resolve currency formatting and scope using the concession agreement and latest annex."
+    },
+    {
+      "asset_id": "brenner",
+      "name": "Brenner Base Tunnel",
+      "country": "Austria",
+      "disposition": "figure_verified",
+      "source": "https://www.bbt-se.com/en/newsroom/detail/vom-tunnel-zum-bahnsystem-neuplanung-staerkt-sicherheit-des-infrastrukturprojekts-und-bringt-anpassung-von-bauzeiten-und-kosten/",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "lyon-turin",
+      "name": "Lyon-Turin rail tunnel",
+      "country": "Italy",
+      "disposition": "open",
+      "source": "https://www.mit.gov.it/nfsmitgov/files/media/pubblicazioni/2021-12/Allegato%20DEF%202021_FINALE%20230721%20FORM%20REV_ENG%203.pdf#page=41",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Separate cross-border section from access works and identify currency price year."
+    },
+    {
+      "asset_id": "rail-baltica",
+      "name": "Rail Baltica",
+      "country": "Lithuania",
+      "disposition": "figure_verified",
+      "source": "https://www.railbaltica.org/news/rail-baltica-introduces-the-outcomes-of-the-updated-cost-benefit-analysis/",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "sizewell",
+      "name": "Sizewell C nuclear plant",
+      "country": "United Kingdom",
+      "disposition": "open",
+      "source": "https://www.nao.org.uk/reports/sizewell-c/",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Source exact baseline price year, total target construction cost and funding scope."
+    },
+    {
+      "asset_id": "al-maktoum",
+      "name": "Al Maktoum International Airport expansion",
+      "country": "United Arab Emirates",
+      "disposition": "figure_verified",
+      "source": "https://www.wam.ae/en/article/c3g7qed-hamdan-bin-mohammed-announces-award-contracts",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "ksia",
+      "name": "King Salman International Airport",
+      "country": "Saudi Arabia",
+      "disposition": "open",
+      "source": "https://www.pif.gov.sa/en/our-investments/our-portfolio/king-salman-international-airport/",
+      "source_access": "candidate search only",
+      "next_check": "Retrieve a working official project disclosure with an explicit phase and capacity metric."
+    },
+    {
+      "asset_id": "dev-road",
+      "name": "Iraq Development Road",
+      "country": "Iraq",
+      "disposition": "open",
+      "source": "https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=101",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Separate Iraq road and rail program estimate from committed funding and tender scope."
+    },
+    {
+      "asset_id": "gerd",
+      "name": "Grand Ethiopian Renaissance Dam",
+      "country": "Ethiopia",
+      "disposition": "figure_verified",
+      "source": "https://www.mowe.gov.et/am/project/grand-ethiopian-renaissance-dam-1",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "tz-sgr",
+      "name": "Tanzania Standard Gauge Railway",
+      "country": "Tanzania",
+      "disposition": "open",
+      "source": "https://www.tro.go.tz/uploads/documents/sw-1744704877-OTR%202023%20ANNUAL%20OPERATIONS%20REPORT.pdf#page=50",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Aggregate active lots only after reconciling contract dates, financing and route sections."
+    },
+    {
+      "asset_id": "lagos-calabar",
+      "name": "Lagos-Calabar coastal highway",
+      "country": "Nigeria",
+      "disposition": "open",
+      "source": "https://ead.gov.ng/wp-content/uploads/2024/10/ESIA-Draft-Coastal-Road-SECTION-2-FMEnv.pdf#page=23",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Distinguish first section, full corridor and environment filing scope."
+    },
+    {
+      "asset_id": "abidjan-metro",
+      "name": "Abidjan Metro Line 1",
+      "country": "Côte d'Ivoire",
+      "disposition": "open",
+      "source": "https://www.transports.gouv.ci/projets-secteur-ferroviaire",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Reconcile financing agreement with updated full project cost."
+    },
+    {
+      "asset_id": "navi-mumbai",
+      "name": "Navi Mumbai International Airport",
+      "country": "India",
+      "disposition": "open",
+      "source": "https://www.nmiairport.co.in/api/sitecore/ETenders/DownloadIssuePdf?mediaPath=82c65ad2-48df-4303-91f5-61ba7ccd7b61#page=2",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Use concessionaire’s dated opening or audited cost disclosure. Separate phases."
+    },
+    {
+      "asset_id": "vizhinjam",
+      "name": "Vizhinjam International Seaport",
+      "country": "India",
+      "disposition": "open",
+      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227667&lang=1&reg=1",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Define capital commitment or handling metric and separate initial phase from expansion."
+    },
+    {
+      "asset_id": "del-mum-exp",
+      "name": "Delhi-Mumbai Expressway",
+      "country": "India",
+      "disposition": "open",
+      "source": "https://nhai.gov.in/nhai/sites/default/files/2025-09/NHAI-Annual_Report_2023-24_English.pdf#page=22",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Reconcile packages and land acquisition with the published program estimate."
+    },
+    {
+      "asset_id": "medog",
+      "name": "Yarlung Tsangpo (Medog) hydropower project",
+      "country": "China",
+      "disposition": "figure_verified",
+      "source": "https://english.www.gov.cn/english.www.gov.cn/news/202507/19/content_WS687b6a8ac6d0868f4e8f4486.html",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "gtx",
+      "name": "Seoul GTX express rail",
+      "country": "South Korea",
+      "disposition": "open",
+      "source": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0061761.pdf?time=20260413082855#page=2",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Specify which lines and which segment, then check the Korean project or regulator disclosure."
+    },
+    {
+      "asset_id": "vn-hsr",
+      "name": "Vietnam North-South high-speed rail",
+      "country": "Vietnam",
+      "disposition": "figure_verified",
+      "source": "https://en.baochinhphu.vn/national-assembly-approves-north-south-high-speed-railway-project-111241130155152578.htm",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "long-thanh",
+      "name": "Long Thanh International Airport",
+      "country": "Vietnam",
+      "disposition": "open",
+      "source": "https://lthairport.vn/en/information/about-the-airport",
+      "source_access": "candidate opened; scope unresolved",
+      "next_check": "Separate funded first-phase budget from master-plan buildout and FX conversion."
+    },
+    {
+      "asset_id": "tuas",
+      "name": "Tuas Port",
+      "country": "Singapore",
+      "disposition": "figure_verified",
+      "source": "https://www.mpa.gov.sg/maritime-singapore/port-of-the-future",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "srl",
+      "name": "Melbourne Suburban Rail Loop",
+      "country": "Australia",
+      "disposition": "figure_verified",
+      "source": "https://bigbuild.vic.gov.au/__data/assets/pdf_file/0006/1054887/SRLA-Annual-Report-2025-26.pdf#page=39",
+      "source_access": "figure checked",
+      "next_check": null
+    },
+    {
+      "asset_id": "snowy2",
+      "name": "Snowy 2.0 pumped hydro",
+      "country": "Australia",
+      "disposition": "figure_verified",
+      "source": "https://www.snowyhydro.com.au/news/snowy-2-0-cost-reassessment-complete/",
+      "source_access": "figure checked",
+      "next_check": null
+    }
+  ]
+}

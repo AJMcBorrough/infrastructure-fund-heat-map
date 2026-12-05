@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (figure verification)
+- Checked 19 additional tracked figures against source documents. The audit accompanies 40 remaining records with leads and scope checks for the next pass. No ownership verification flags changed.
+
 ## 2026-12-05 (bolder funding lines)
 - Funding lines are darker and thicker: US navy blue, Europe deep purple, China dark red, each with a thin white edge so they stand out over ocean and land.
 
