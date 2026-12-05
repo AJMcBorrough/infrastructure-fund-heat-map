@@ -1,4 +1,4 @@
-function makeCountryScene(d3, feature, records, texture) {
+function makeCountryScene(d3, feature, records, texture, world) {
  const width=960,height=540;
  const canvas=document.createElement('canvas');
  canvas.width=width;canvas.height=height;
@@ -9,37 +9,41 @@ function makeCountryScene(d3, feature, records, texture) {
  const projection=d3.geoAzimuthalEqualArea().rotate([-center[0],-center[1]]);
  if(feature)projection.fitExtent([[105,45],[855,760]],feature);
  else projection.translate([width/2,390]).scale(7000);
- const outline=feature?new Path2D(d3.geoPath(projection)(feature)):new Path2D('M330 390Q480 210 630 390Q480 570 330 390Z');
+ const outline=new Path2D(feature?d3.geoPath(projection)(feature):undefined);
  const tilt=.59;
  const water=ctx.createLinearGradient(0,0,0,height);
  water.addColorStop(0,'#adcfd6');water.addColorStop(1,'#5e9eb4');
  ctx.fillStyle=water;ctx.fillRect(0,0,width,height);
  ctx.save();ctx.translate(0,26);ctx.scale(1,tilt);
- ctx.save();ctx.shadowColor='#234b5ce0';ctx.shadowBlur=25;ctx.shadowOffsetY=26;
- ctx.fillStyle='#526958';ctx.translate(0,31);ctx.fill(outline);ctx.restore();
- for(let y=30;y>=0;y-=2){
-  ctx.save();ctx.translate(0,y);ctx.fillStyle=y%6===0?'#78684c':'#8e7d5e';ctx.fill(outline);ctx.restore();
- }
- ctx.save();ctx.clip(outline);
- ctx.fillStyle='#a5ad80';ctx.fillRect(0,0,width,810);
- if(texture&&feature){
-  const surface=document.createElement('canvas');surface.width=480;surface.height=405;
+ const scenePath=d3.geoPath(projection.clipAngle(89));
+ const land=new Path2D(scenePath(world));
+ ctx.save();ctx.clip(land);
+ ctx.fillStyle='#879873';ctx.fillRect(0,-50,width,950);
+ if(texture){
+  const surface=document.createElement('canvas');surface.width=480;surface.height=460;
   const paint=surface.getContext('2d');
-  paint.scale(.5,.5);paint.fill(outline);
-  const frame=paint.getImageData(0,0,480,405),pixels=frame.data;
-  for(let y=0;y<405;y++)for(let x=0;x<480;x++){
+  paint.setTransform(.5,0,0,.5,0,20);paint.fill(land);
+  const frame=paint.getImageData(0,0,480,460),pixels=frame.data;
+  for(let y=0;y<460;y++)for(let x=0;x<480;x++){
    const i=4*(480*y+x);if(!pixels[i+3])continue;
-   const [lon,lat]=projection.invert([2*x+1,2*y+1]);
+   const [lon,lat]=projection.invert([2*x+1,2*y-39]);
    if(!Number.isFinite(lon+lat)){pixels[i+3]=0;continue}
    const tx=Math.floor(((lon+540)%360)/360*texture.width),ty=Math.min(texture.height-1,Math.max(0,Math.floor((90-lat)/180*texture.height)));
    const t=4*(ty*texture.width+tx);
-   pixels[i]=texture.data[t];pixels[i+1]=texture.data[t+1];pixels[i+2]=texture.data[t+2];
+   const r=texture.data[t],g=texture.data[t+1],b=texture.data[t+2];
+   // Keep coarse raster ocean pixels from spilling across vector coastlines.
+   const oceanTint=b>r+24&&g>r+12;
+   pixels[i]=oceanTint?139:r;pixels[i+1]=oceanTint?152:g;pixels[i+2]=oceanTint?115:b;
   }
-  paint.putImageData(frame,0,0);ctx.drawImage(surface,0,0,960,810);
+  paint.putImageData(frame,0,0);ctx.drawImage(surface,0,-40,960,920);
  }
- ctx.restore();ctx.strokeStyle='#e6e1c9';ctx.lineWidth=2;ctx.stroke(outline);ctx.restore();
+ ctx.fillStyle='#152e2340';
+ const outside=new Path2D();outside.rect(0,-50,width,950);outside.addPath(outline);
+ ctx.fill(outside,'evenodd');
+ ctx.restore();
+ ctx.strokeStyle='#f4edcc';ctx.lineWidth=2.2;ctx.stroke(outline);ctx.restore();
  const projects=records.filter(a=>a.cat==='infra').map(a=>({a,point:projection([a.lon,a.lat])}))
-  .filter(({point})=>point.every(Number.isFinite)).sort((a,b)=>a.point[1]-b.point[1]);
+  .filter(({point})=>point.every(Number.isFinite)&&point[0]>=0&&point[0]<=width&&point[1]>=0&&point[1]<=height/tilt).sort((a,b)=>a.point[1]-b.point[1]);
  for(const {a,point:[x,y]} of projects)drawSceneProject(ctx,a.sub,x,26+y*tilt);
  return canvas;
 }
@@ -87,3 +91,6 @@ function drawSceneProject(ctx,type,x,y) {
  }
  ctx.restore();
 }
+
+// Natural Earth 1:50m boundary for Singapore, omitted from the 1:110m globe data.
+const singaporeSceneBoundary = {"type":"Feature","id":"702","properties":{"name":"Singapore"},"geometry":{"type":"Polygon","coordinates":[[[103.97083970839708,1.3321417036045489],[103.81963819638196,1.2661735723607421],[103.65043650436508,1.3251976897894053],[103.70443704437048,1.4241498866551296],[103.81963819638196,1.446717931554332],[103.90963909639095,1.4154698693862002],[103.96003960039599,1.3929018244870122],[103.99603996039963,1.3651257692264522],[103.97083970839708,1.3321417036045489]]]}};
