@@ -79,11 +79,18 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
  if(!T||!feature||!texture)return null;
  const width=1440,height=960,across=22,deep=14.65;
  const [lon,lat]=d3.geoCentroid(feature);
- const framing=feature.properties.name==='Australia'&&feature.geometry.type==='MultiPolygon'
-  ?{type:'MultiPolygon',coordinates:feature.geometry.coordinates.filter(coordinates=>d3.geoArea({type:'Polygon',coordinates})>.001)}
-  :feature;
+ // Frame the main landmasses; far-flung small islands stay in the picture but do not shrink it.
+ let framing=feature;
+ if(feature.geometry.type==='MultiPolygon'){
+  const parts=feature.geometry.coordinates.map(coordinates=>[coordinates,d3.geoArea({type:'Polygon',coordinates})]);
+  const largest=Math.max(...parts.map(p=>p[1]));
+  framing={type:'MultiPolygon',coordinates:parts.filter(p=>p[1]>=largest*.06).map(p=>p[0])};
+ }
+ // Keep every tracked project in view too, such as a port on reclaimed land past the mapped coast.
+ const sites=records.filter(a=>Number.isFinite(+a.lon+ +a.lat)).map(a=>[+a.lon,+a.lat]);
+ const frameTarget=sites.length?{type:'GeometryCollection',geometries:[framing.geometry||framing,{type:'MultiPoint',coordinates:sites}]}:framing;
  const projection=d3.geoAzimuthalEqualArea().rotate([-lon,-lat]).clipAngle(88)
-  .fitExtent([[270,200],[1170,760]],framing);
+  .fitExtent([[300,230],[1140,740]],frameTarget);
  const geoPath=d3.geoPath(projection);
  const [[left,top],[right,bottom]]=geoPath.bounds(framing);
  const surfaceBounds=[[Math.max(0,left-76),Math.max(0,top-76)],[Math.min(width,right+76),Math.min(height,bottom+76)]];
@@ -179,7 +186,7 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
    return rgba[(yy*width+xx)*4+3]<128;
   });
   // A subdued vertical scale plus shoreline taper avoids the artificial cliff wall.
-  return .021+(shore?.55:1)*.46*(1-Math.exp(-elevation/3900));
+  return .021+(shore?.55:1)*.9*(1-Math.exp(-elevation/3200));
  };
  const heights=new Float32Array(grid*grid);
  for(let y=0;y<=steps;y++)for(let x=0;x<=steps;x++)heights[y*grid+x]=rawHeight(x*width/steps,y*height/steps);
@@ -203,8 +210,8 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
  const scene=new T.Scene();
  scene.background=new T.Color(0xb1ccd0);
  const camera=new T.OrthographicCamera(-7.8,7.8,5.05,-5.05,.1,110);
- camera.position.set(.37,15.4,10.2);camera.lookAt(0,0,.10);
- camera.zoom=1.03;camera.updateProjectionMatrix();
+ camera.position.set(.3,10.6,14.2);camera.lookAt(0,0,.45);
+ camera.zoom=1.06;camera.updateProjectionMatrix();
  scene.add(new T.HemisphereLight(0xeaf4ff,0xb3a48d,1.48));
  const sunlight=new T.DirectionalLight(0xffe4b9,2.05);
  sunlight.position.set(-10,14,-7);sunlight.castShadow=true;
@@ -230,28 +237,8 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
  const terrain=new T.Mesh(sheet,new T.MeshStandardMaterial({map:materialTexture,alphaTest:.43,roughness:.97}));
  terrain.castShadow=true;terrain.receiveShadow=true;scene.add(terrain);
 
- // Ground cover comes from the satellite texture at national scale.
- // Add small canopy clusters only on close views, where individual trees are legible.
- if(projection.scale()/6371>.9){
-  const geometry=new T.IcosahedronGeometry(.018,1);
-  const material=new T.MeshStandardMaterial({color:0x607449,roughness:1});
-  const trees=new T.InstancedMesh(geometry,material,520);
-  trees.castShadow=true;trees.receiveShadow=true;
-  const seed=new T.Object3D(),color=new T.Color();
-  let state=5511,count=0;
-  const random=()=>((state=(1664525*state+1013904223)>>>0)/4294967296);
-  for(let i=0;i<4500&&count<520;i++){
-   const x=Math.floor(random()*width),y=Math.floor(random()*height),k=(y*width+x)*4;
-   if(area[k+3]<230||rgba[k+3]<245||rgba[k+1]<rgba[k]*1.06||rgba[k+1]<rgba[k+2]*1.14)continue;
-   const size=.5+random()*.8;
-   seed.position.set((x/width-.5)*across,heightAt(x,y)+size*.012,(y/height-.5)*deep);
-   seed.scale.set(size,size*(.9+random()),size);seed.rotation.y=random()*6;seed.updateMatrix();
-   trees.setMatrixAt(count,seed.matrix);trees.setColorAt(count,color.setHSL(.19+random()*.05,.23+random()*.17,.26+random()*.14));count++;
-  }
-  trees.count=count;scene.add(trees);
- }
-
- const projects=records.filter(a=>a.cat==='infra'&&!/global ports sale|Safe Harbor Marinas|tunnel/i.test(a.name)&&a.sub!=='Tunnel');
+ const projects=records.filter(a=>!/global ports sale|Safe Harbor Marinas|tunnel/i.test(a.name)&&a.sub!=='Tunnel');
+ const labels=[];
  const landAt=(x,y)=>{
   if(x<0||y<0||x>=width||y>=height)return false;
   return rgba[(Math.floor(y)*width+Math.floor(x))*4+3]>230;
@@ -260,31 +247,20 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
   let [x,y]=projection([asset.lon,asset.lat]);
   if(!(x>=0&&x<width&&y>=0&&y<height))continue;
   const marine=/^(Port|Marina)/i.test(asset.sub);
-  if(marine){
+  if(marine||!landAt(x,y)){
    const shore=shorelineAnchor(x,y,landAt);
-   if(!shore)continue;
-   [x,y]=shore;
-  }else if(!landAt(x,y))continue;
+   // A port on reclaimed land the border map lacks stays at its own spot, at the water's edge.
+   if(shore)[x,y]=shore;else if(!marine)continue;
+  }
   const group=new T.Group();
   buildInfrastructure(T,asset,group);
   const angle=portFacing(x,y,rgba,width,height);
   group.rotation.y=marine?angle:/Airport|Rail|Metro/i.test(asset.sub)?angle+Math.PI/2:0;
   group.position.set((x/width-.5)*across,heightAt(x,y)+.018,(y/height-.5)*deep);
-  const pixelsPerKm=projection.scale()/6371;
-  let scale=Math.max(.21,Math.min(.47,pixelsPerKm*.42));
-  if(!marine){
-   const bounds=new T.Box3().setFromObject(group);
-   const edgeX=Math.max(group.position.x-bounds.min.x,bounds.max.x-group.position.x)*width/across;
-   const edgeY=Math.max(group.position.z-bounds.min.z,bounds.max.z-group.position.z)*height/deep;
-   const footprintFits=value=>[-1,0,1].every(dx=>[-1,0,1].every(dy=>landAt(x+dx*edgeX*value,y+dy*edgeY*value)));
-   while(scale>=.07&&!footprintFits(scale))scale*=.75;
-   if(scale<.07){
-    group.traverse(object=>{object.geometry?.dispose();object.material?.dispose();});
-    continue;
-   }
-  }
+  const scale=projects.length>8?.55:projects.length>4?.7:.85;
   group.scale.setScalar(scale);
   scene.add(group);
+  labels.push({name:asset.name,heat:asset.heat,point:new T.Vector3(group.position.x,group.position.y+.42*scale+.05,group.position.z)});
  }
  const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
  try{
@@ -293,7 +269,7 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.96;
   renderer.render(scene,camera);
-  const frame=new Image();frame.src=renderer.domElement.toDataURL('image/webp',.92);
+  const frame=new Image();frame.src=labelScene(renderer.domElement,camera,labels).toDataURL('image/webp',.92);
   frame.alt=feature.properties.name+' terrain and illustrative miniature infrastructure';
   return frame;
  }finally{
@@ -320,7 +296,7 @@ function portFacing(x,y,rgba,width,height){
 // Use a nearby mapped quay or coast for port artwork, without moving the tracked coordinates.
 function shorelineAnchor(x,y,landAt){
  const directions=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)]);
- for(let radius=0;radius<=18;radius+=2){
+ for(let radius=0;radius<=72;radius+=2){
   for(const [dx,dy] of directions){
    const px=x+dx*radius,py=y+dy*radius;
    if(!landAt(px,py))continue;
@@ -328,4 +304,34 @@ function shorelineAnchor(x,y,landAt){
   }
  }
  return null;
+}
+
+// Name each project on the finished picture, so a reader can match models to the report.
+function labelScene(source,camera,labels){
+ const W=source.width,H=source.height;
+ const out=document.createElement('canvas');out.width=W;out.height=H;
+ const ctx=out.getContext('2d');ctx.drawImage(source,0,0);
+ const heat={hot:'#e0502b',neutral:'#a9b4b1',cold:'#2c74c9'};
+ ctx.font='600 22px system-ui,-apple-system,Segoe UI,sans-serif';ctx.textBaseline='middle';
+ const placed=[];
+ const items=labels.map(l=>{const v=l.point.clone().project(camera);return {...l,x:(v.x+1)/2*W,y:(1-v.y)/2*H}})
+  .filter(l=>l.x>0&&l.x<W&&l.y>0&&l.y<H).sort((a,b)=>a.y-b.y);
+ for(const l of items){
+  let text=l.name.length>34?l.name.slice(0,33)+'…':l.name;
+  const w=ctx.measureText(text).width+38,h=36;
+  let bx=Math.max(8,Math.min(W-w-8,l.x-w/2)),by=l.y-h-46;
+  for(let tries=0;tries<12&&placed.some(p=>bx<p.x+p.w+6&&bx+w+6>p.x&&by<p.y+p.h+6&&by+h+6>p.y);tries++)by-=h+8;
+  by=Math.max(8,by);
+  placed.push({x:bx,y:by,w,h});
+  ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=2.5;
+  ctx.beginPath();ctx.moveTo(l.x,l.y);ctx.lineTo(Math.max(bx+12,Math.min(bx+w-12,l.x)),by+h);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(l.x,l.y,6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=heat[l.heat]||heat.neutral;ctx.beginPath();ctx.arc(l.x,l.y,4,0,Math.PI*2);ctx.fill();
+  ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+  ctx.fillStyle='rgba(18,34,40,.88)';ctx.beginPath();ctx.roundRect(bx,by,w,h,h/2);ctx.fill();
+  ctx.shadowColor='transparent';
+  ctx.fillStyle=heat[l.heat]||heat.neutral;ctx.beginPath();ctx.arc(bx+18,by+h/2,6,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillText(text,bx+30,by+h/2+1);
+ }
+ return out;
 }

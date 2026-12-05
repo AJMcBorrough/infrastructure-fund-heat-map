@@ -143,7 +143,24 @@ function buildInfrastructure(T, asset, group) {
    for(let y=.055;y<h;y+=.05)box(x,y,z+.087,w*.77,.023,.005,color.glass);
   }
  }
- if(/Airport/i.test(asset.sub))airport();
+ function skyline(){
+  box(0,.012,0,1.1,.024,.8,0x9a9a8e);
+  const towers=[[-.36,-.18,.16,.62],[-.12,-.22,.18,.95],[.14,-.16,.15,.74],[.36,-.2,.14,.5],[-.3,.16,.18,.38],[-.02,.14,.2,.55],[.27,.16,.17,.42]];
+  for(const [x,z,w,h] of towers){
+   box(x,h/2+.024,z,w,h,w,h>.6?0xc9d3d6:color.white);
+   for(let y=.07;y<h;y+=.07)box(x,y+.024,z+w/2+.003,w*.8,.03,.006,color.glass);
+   box(x,h+.03,z,w*.7,.02,w*.7,color.steel);
+  }
+ }
+ function gallery(){
+  box(0,.012,0,.9,.024,.6,0xd8cfbd);
+  box(0,.13,0,.62,.22,.36,0xf2ece0);
+  box(0,.25,0,.68,.03,.42,0x2d3a40);
+  for(const [x,c] of [[-.2,0xb8452e],[0,0xe0a83c],[.2,0x3f6e8c]])box(x,.13,.183,.13,.12,.008,c);
+ }
+ if(asset.cat==='re')skyline();
+ else if(asset.cat==='art')gallery();
+ else if(/Airport/i.test(asset.sub))airport();
  else if(/Rail|Metro/i.test(asset.sub))train();
  else if(/^(Port|Marina)/i.test(asset.sub))port();
  else if(/Hydro|Dam|Canal/i.test(asset.name+' '+asset.sub))hydro();
