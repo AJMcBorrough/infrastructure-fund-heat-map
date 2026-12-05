@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "snapshot": "2026-12-05",
+  "subjects": [
+    {
+      "id": "igf",
+      "name": "iShares Global Infrastructure ETF",
+      "type": "fund",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://www.blackrock.com/us/individual/products/239746/ishares-global-infrastructure-etf-igf",
+      "observation": "Transurban and Aena were each approximately 5% of a November 2026 issuer holdings snapshot.",
+      "watch": "Compare daily shares outstanding and holdings on matching dates. AUM changes combine market returns and flows.",
+      "exposure": "Aena, Transurban"
+    },
+    {
+      "id": "pld",
+      "name": "Prologis",
+      "type": "listed_reit",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://ir.prologis.com/news-events/press-releases/detail/1055/prologis-reports-third-quarter-2026-results",
+      "observation": "Q3 2026 core FFO per share was $1.60. Full-year guidance midpoint of $6.27 implies about 20.5× at a $128.37 December 4 close.",
+      "watch": "Underwrite effective rents, lease expiries, land supply, strategic-capital fee revenue and cap-rate sensitivity.",
+      "exposure": "Industrial and port catchments"
+    },
+    {
+      "id": "gld",
+      "name": "SPDR Gold Trust",
+      "type": "physical_trust",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://files.spdrgoldshares.com/spdr-cms/2026-12/SPDR_Gold_Trust_Form_10K_Q4-2026.pdf#page=33",
+      "observation": "FY2026 net creations of 16.4m shares corresponded to about 1.51m ounces of gold.",
+      "watch": "Use creations and redemptions alongside ounces held. Attribute the change in USD value separately to spot and fees.",
+      "exposure": "Gold exposure distinct from mine operating margins"
+    },
+    {
+      "id": "aena",
+      "name": "Aena",
+      "type": "listed_operator",
+      "region": "Europe / Latin America",
+      "tracker_asset_id": null,
+      "source": "https://www.aena.es/en/press/aena-earns-a-profit-of-1774.7-million-euros-in-the-first-nine-months-of---2026.html",
+      "observation": "Nine-month 2026 EBITDA was approximately €3.08bn. Aena reported the closing of the acquisition of 100% of the Galeão concessionaire’s equity.",
+      "watch": "Monitor traffic, regulated charges, concession capex and refinancing. Keep issuer equity and acquired SPV equity distinct.",
+      "exposure": "IGF, Brazil airport real estate"
+    },
+    {
+      "id": "mlt",
+      "name": "Mapletree Logistics Trust",
+      "type": "listed_reit",
+      "region": "Asia-Pacific",
+      "tracker_asset_id": null,
+      "source": "https://investor.mapletreelogisticstrust.com/misc/MLT_PPT_2QFY2627_final.pdf#page=23",
+      "observation": "September 2026 portfolio of 172 properties valued at approximately S$13.1bn. Wuxi transfer to a sponsor-related RMB fund was disclosed.",
+      "watch": "Track closing, proceeds, impact on distributable income and buyer governance.",
+      "exposure": "Logistics, related-party asset transfer"
+    },
+    {
+      "id": "bip",
+      "name": "Brookfield Infrastructure Partners",
+      "type": "listed_partnership",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://bn.brookfield.com/sites/brookfield-bn-v2/files/Brookfield-BN-IR-V2/2026/Q3/2026-q3-bn-interim-report.pdf#page=44",
+      "observation": "Research lead on capital recycling across Brazil transmission and Indian gas assets. Verify allocations against the infrastructure issuer disclosures before using in a model.",
+      "watch": "Capture committed acquisition capital, proceeds received, retained stakes, leverage and FFO changes separately.",
+      "exposure": "Infrastructure exits and refinancing"
+    },
+    {
+      "id": "acwa",
+      "name": "ACWA Power",
+      "type": "listed_operator",
+      "region": "Middle East / Global",
+      "tracker_asset_id": null,
+      "source": "https://www.acwapower.com/en/media-center/latest-news/acwa-reports-stable-nine-month-net-income-as-q3-performance-gains-momentum/",
+      "observation": "Sponsor reported 112 assets across 16 countries and a Noor Energy 1 project refinancing of SAR9.7bn.",
+      "watch": "Track tariff and offtaker terms, limited-recourse debt, dividend restrictions and currency of receipts.",
+      "exposure": "Solar and desalination, project finance"
+    },
+    {
+      "id": "indigrid",
+      "name": "IndiGrid",
+      "type": "listed_infrastructure_trust",
+      "region": "South Asia",
+      "tracker_asset_id": null,
+      "source": "https://nsearchives.nseindia.com/corporate/INDIGRID_05112026181434_PR.pdf#page=2",
+      "observation": "Issuer disclosure provides a starting point for transmission and storage exposures in India.",
+      "watch": "Track acquisitions, debt maturities and distributions, with sensitivity to contracted availability and refinancing.",
+      "exposure": "Domestic infrastructure yield"
+    },
+    {
+      "id": "transurban",
+      "name": "Transurban",
+      "type": "listed_operator",
+      "region": "Oceania / North America",
+      "tracker_asset_id": null,
+      "source": "https://www.transurban.com/news/understanding-our-fy26-results",
+      "observation": "FY26 North America traffic and revenue grew at different rates, approximately 3.5% and 14%.",
+      "watch": "Decompose toll resets, vehicle mix and existing corridor volumes before projecting growth.",
+      "exposure": "IGF, commuter catchments"
+    },
+    {
+      "id": "hagerty",
+      "name": "Hagerty",
+      "type": "listed_operator",
+      "region": "North America",
+      "tracker_asset_id": null,
+      "source": "https://www.sec.gov/Archives/edgar/data/1840776/000184077626000019/a26-q1xinvestorxdeck05x0.htm",
+      "observation": "Collector-vehicle insurance, membership and marketplace are distinct revenue streams.",
+      "watch": "Track policies, retention, loss ratios and auction fees. Vintage-vehicle price changes may affect exposures through several channels.",
+      "exposure": "Collectibles ecosystem"
+    },
+    {
+      "id": "franco-nevada",
+      "name": "Franco-Nevada",
+      "type": "listed_royalty_company",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://www.franco-nevada.com/investors/overview/default.aspx",
+      "observation": "Royalty and streaming exposure introduces asset-specific contract and operating counterparty risk. Cobre Panama is a diligence lead.",
+      "watch": "Watch formal approvals, permitted operations and actual deliveries under the stream.",
+      "exposure": "Mines and infrastructure access"
+    },
+    {
+      "id": "bmmc",
+      "name": "Bea Mountain Mining Corporation",
+      "type": "private_operator",
+      "region": "Liberia",
+      "tracker_asset_id": null,
+      "source": "https://leiti.org.lr/sites/default/files/documents/BMMC%20Liberia%20stat%202023_v2-sign%20%285%29.pdf#page=4",
+      "observation": "Audited FY2023 profit was US$136.236m. The filings distinguish the immediate Avesoro entity from the Canadian parent.",
+      "watch": "Reconcile beneficial ownership disclosures with current voting/control records. Track fiscal terms, power, transport and mine reinvestment.",
+      "exposure": "Liberian-registered operating company, Günal ownership lead"
+    },
+    {
+      "id": "ndayane",
+      "name": "Port of Ndayane",
+      "type": "project",
+      "region": "Senegal",
+      "tracker_asset_id": null,
+      "source": "https://www.dpworld.com/en/ports-terminals/senegal",
+      "observation": "DP World-led deepwater development adds a potential Atlantic transshipment and logistics node.",
+      "watch": "Watch dredging, first berth delivery, customs performance, hinterland works and anchor carriers.",
+      "exposure": "UAE investment, Senegal, British development finance"
+    },
+    {
+      "id": "lobito",
+      "name": "Lobito Atlantic Railway",
+      "type": "project",
+      "region": "Angola / DRC",
+      "tracker_asset_id": "lobito",
+      "source": "https://www.africafc.org/news-and-insights/news/afc-achieves-financial-close-on-landmark-us-753-mm-lobito-corridor-railway-project-marking-a-major-milestone-for-regional-integration-and-economic-transformation",
+      "observation": "AFC reports US$753m at close. DBSA separately reports US$786m. The existing railway concession and potential Zambia extension have separate financing scopes.",
+      "watch": "Reconcile close dates and financing perimeter. Watch shipper contracts, tonnes, through tariffs and border dwell times.",
+      "exposure": "DFC, DBSA, AFC, TAZARA rival corridor"
+    },
+    {
+      "id": "stepstone",
+      "name": "StepStone infrastructure secondaries",
+      "type": "private_fund",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://stepstonegroupinc.gcs-web.com/news-releases/news-release-details/stepstone-group-closes-its-infrastructure-secondaries-fund",
+      "observation": "Disclosed US$1.7bn across fund and related accounts. At announcement the fund had deployed roughly half its capital across 26 deals.",
+      "watch": "Identify disclosed transactions and distinguish LP sales, continuation vehicles and asset-level equity transfers.",
+      "exposure": "Secondary transaction comparables"
+    },
+    {
+      "id": "pp-ex",
+      "name": "Masterworks PPEX venue",
+      "type": "secondary_venue",
+      "region": "United States",
+      "tracker_asset_id": null,
+      "source": "https://www.sec.gov/Archives/edgar/data/1956601/000149315226032429/form1-u.htm",
+      "observation": "Issuer filing discloses a planned end to trading through PPEX. Verify effective date and successor arrangements by issuer.",
+      "watch": "Record actual completed trades, transfer windows, fees and settlement constraints.",
+      "exposure": "Fractional art liquidity"
+    },
+    {
+      "id": "art-market",
+      "name": "Art Basel and UBS global art market",
+      "type": "market_benchmark",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://theartmarket.artbasel.com/the-art-market-2026/global-sales",
+      "observation": "2026 report estimates 2025 global sales of US$59.6bn, up 4%.",
+      "watch": "Separate auction and dealer sales, turnover and prices. Track repeat sales net of fees and shifts in object mix.",
+      "exposure": "Cross-asset hypothesis baseline"
+    },
+    {
+      "id": "bri",
+      "name": "China Belt and Road activity",
+      "type": "market_benchmark",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://greenfdc.org/chinas-investment-and-construction-engagement-in-the-belt-and-road-initiative-bri-2026-h1/",
+      "observation": "H1 2026 tracker estimates construction engagement of US$76.5bn and investment of US$49.8bn.",
+      "watch": "Compare count, scope and concentration of signed awards, executed projects, disbursements and operating rights.",
+      "exposure": "Chinese construction and equity roles"
+    },
+    {
+      "id": "ppi",
+      "name": "World Bank Private Participation in Infrastructure",
+      "type": "market_benchmark",
+      "region": "Global",
+      "tracker_asset_id": null,
+      "source": "https://ppi.worldbank.org/en/ppi",
+      "observation": "Reported 2025 commitments of US$71.7bn across 221 projects in covered low- and middle-income economies.",
+      "watch": "Use country and sector coverage metadata. Establish base rates for deal closings and compare regional financing mixes.",
+      "exposure": "Global PPP commitments"
+    }
+  ],
+  "edges": [
+    {
+      "from": "igf",
+      "to": "aena",
+      "role": "holds",
+      "basis": "historical holdings snapshot",
+      "source_id": "igf"
+    },
+    {
+      "from": "igf",
+      "to": "transurban",
+      "role": "holds",
+      "basis": "historical holdings snapshot",
+      "source_id": "igf"
+    },
+    {
+      "from": "lobito",
+      "to": "tazara",
+      "target_type": "tracker_asset",
+      "role": "potential alternative routes for some mineral shippers",
+      "basis": "hypothesis",
+      "source_id": "lobito"
+    },
+    {
+      "from": "ndayane",
+      "to": "chancay",
+      "target_type": "tracker_asset",
+      "role": "comparison of different foreign-sponsored gateway models",
+      "basis": "research comparison",
+      "source_id": "ndayane"
+    }
+  ],
+  "ownership": [
+    {
+      "subject_id": "bmmc",
+      "owner": "Avesoro Resources Inc., Limited (BVI)",
+      "role": "reported immediate parent as of FY2023",
+      "source": "https://leiti.org.lr/sites/default/files/documents/BMMC%20Liberia%20stat%202023_v2-sign%20%285%29.pdf#page=4"
+    },
+    {
+      "subject_id": "bmmc",
+      "owner": "Murathan Doruk Günal and Metehan Günal",
+      "role": "names in beneficial ownership disclosures; voting control and percentages remain an open check",
+      "source": "https://www.leiti.org.lr/sites/default/files/documents/Updated%2520LEITI%252016th%2520report%2520FY2023%2520-%2520signed.%2520%25281%2529.pdf#page=221"
+    },
+    {
+      "subject_id": "pld",
+      "owner": "Vanguard, BlackRock and State Street",
+      "role": "reported beneficial holders, distinct measurement dates; proxy disclosure for position details",
+      "source": "https://ir.prologis.com/financials/sec-filings/content/0001193125-26-115132/0001193125-26-115132.pdf#page=98"
+    }
+  ],
+  "observations": [
+    {
+      "subject_id": "lobito",
+      "metric": "financial close amount",
+      "amount": 753,
+      "currency": "USD",
+      "unit": "millions",
+      "scope": "AFC announcement",
+      "source": "https://www.africafc.org/news-and-insights/news/afc-achieves-financial-close-on-landmark-us-753-mm-lobito-corridor-railway-project-marking-a-major-milestone-for-regional-integration-and-economic-transformation"
+    },
+    {
+      "subject_id": "lobito",
+      "metric": "financial close amount",
+      "amount": 786,
+      "currency": "USD",
+      "unit": "millions",
+      "scope": "DBSA announcement; reported perimeter unresolved",
+      "source": "https://www.dbsa.org/press-releases/dbsa-supports-financial-close-lobito-railway-project"
+    },
+    {
+      "subject_id": "pld",
+      "metric": "closing price",
+      "amount": 128.37,
+      "currency": "USD",
+      "unit": "per share",
+      "as_of": "2026-12-04",
+      "source": "https://stockanalysis.com/stocks/pld/history/"
+    }
+  ]
+}
