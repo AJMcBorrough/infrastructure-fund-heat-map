@@ -20,21 +20,31 @@ def compose(png, S, inset_png):
     pts = np.array([[x, y, 0.0] for ring in S['border'] for x, y in ring])
     px, py = project(pts, np.array(S['cam']), S['elev_deg'])
     sx = (px + 1) / 2 * W; sy = (1 - py) / 2 * H
-    iw, ih = 448, 280; pad = 18
-    corners = {'br': (W - iw - pad, H - ih - pad), 'bl': (pad, H - ih - pad), 'tr': (W - iw - pad, pad), 'tl': (pad, pad)}
-    def hidden(c):
-        x0, y0 = c
-        return int(((sx > x0 - 8) & (sx < x0 + iw + 8) & (sy > y0 - 8) & (sy < y0 + ih + 8)).sum())
+    # screen mask of the selected country, to keep the inset off its land as well as its outline
+    mask = Image.new('L', (W, H), 0); md = ImageDraw.Draw(mask)
+    for ring in S['border']:
+        r_ = np.array([[x, y, 0.0] for x, y in ring])
+        qx, qy = project(r_, np.array(S['cam']), S['elev_deg'])
+        md.polygon(list(zip((qx + 1) / 2 * W, (1 - qy) / 2 * H)), fill=255)
+    mask = np.asarray(mask) > 0
     m = S['models'][0]
-    mz = 0.0
-    mx, my = project(np.array([[m['x'], m['y'], mz]]), np.array(S['cam']), S['elev_deg'])
+    mx, my = project(np.array([[m['x'], m['y'], 0.0]]), np.array(S['cam']), S['elev_deg'])
     mx = (mx[0] + 1) / 2 * W; my = (1 - my[0]) / 2 * H
-    def score(k):
-        x0, y0 = corners[k]
-        covers_model = x0 - 30 < mx < x0 + iw + 30 and y0 - 30 < my < y0 + ih + 30
-        return hidden(corners[k]) + (10 ** 6 if covers_model else 0)
-    best = min(corners, key=score)
-    x0, y0 = corners[best]
+    pad = 18
+    choice = None
+    for iw, ih in ((448, 280), (384, 240), (320, 200)):
+        corners = {'br': (W - iw - pad, H - ih - pad), 'bl': (pad, H - ih - pad), 'tr': (W - iw - pad, pad), 'tl': (pad, pad)}
+        for k, (x0, y0) in corners.items():
+            hid = int(((sx > x0 - 8) & (sx < x0 + iw + 8) & (sy > y0 - 8) & (sy < y0 + ih + 8)).sum())
+            covers = x0 - 30 < mx < x0 + iw + 30 and y0 - 30 < my < y0 + ih + 30
+            land = mask[max(0, y0 - 8):y0 + ih + 8, max(0, x0 - 8):x0 + iw + 8].mean()
+            if hid == 0 and land < 0.01 and not covers:
+                choice = (k, x0, y0, iw, ih); break
+        if choice: break
+    if not choice:
+        return im, None   # no corner is free of the outline: leave the close-up out rather than hide the border
+    best, x0, y0, iw, ih = choice
+    hidden = lambda c: 0
     ins = Image.open(inset_png).convert('RGB').resize((iw, ih), Image.LANCZOS)
     shadow = Image.new('L', (W, H), 0)
     ImageDraw.Draw(shadow).rectangle((x0 + 4, y0 + 6, x0 + iw + 8, y0 + ih + 10), fill=150)

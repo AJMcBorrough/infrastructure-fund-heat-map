@@ -130,7 +130,9 @@ def select_parts(name, assets):
     keep, drop = [], []
     for p in parts:
         near_asset = any(p.distance(Point(a['lon'], a['lat'])) < 0.5 for a in assets)
-        (keep if zone.contains(p.representative_point()) or near_asset else drop).append(p)
+        # sizeable islands a little further out (1-10% of the main landmass, e.g. Bornholm) stay in frame too
+        big_near = 0.01 <= area(p) / area(main) < 0.10 and zone.buffer(pad * 2).contains(p.representative_point())
+        (keep if zone.contains(p.representative_point()) or near_asset or big_near else drop).append(p)
     return MultiPolygon(keep), drop
 
 # ---------------------------------------------------------------- projection
@@ -394,6 +396,18 @@ def main(name, outdir):
         pts += list(ring.coords)
     pts = np.array([[x, y, 0.0] for x, y in pts])
     T, C, dist = fit_camera(pts, ELEV_DEG)
+    # keep every project model (about 0.7 model units around its site) inside the frame too
+    u_est = 2 * dist * math.tan(HFOV / 2) * 0.055
+    extra = []
+    for a in assets:
+        if model_kind(a)[0] and sel.buffer(0.35).contains(Point(a['lon'], a['lat'])):
+            ax, ay = P.xy(a['lon'], a['lat'])
+            extra += [[ax + dx * u_est, ay + dy * u_est, 0.0] for dx in (-0.8, 0, 0.8) for dy in (-0.8, 0, 0.8)]
+    if extra:
+        allp = np.vstack([pts, np.array(extra)])
+        x_, y_ = project(allp, C, ELEV_DEG)
+        if max(np.abs(x_).max(), np.abs(y_).max()) > FILL + 0.02:
+            T, C, dist = fit_camera(allp, ELEV_DEG)
     foot = ground_footprint(C, ELEV_DEG)
     gx0, gy0 = foot[:, 0].min(), foot[:, 1].min()
     gx1, gy1 = foot[:, 0].max(), foot[:, 1].max()
@@ -641,16 +655,22 @@ def main(name, outdir):
             need = {'airport': (0.55, 0.32), 'datacenter': (0.3, 0.2), 'towers': (0.3, 0.3), 'refinery': (0.35, 0.25),
                     'nuclear': (0.3, 0.2), 'lng': (0.35, 0.25), 'plant': (0.3, 0.2), 'rail': (0.8, 0.05),
                     'metro': (0.6, 0.05), 'road': (0.8, 0.05), 'tunnel': (0.3, 0.05), 'dam': (0.25, 0.1)}[kind]
+            # coastal plants and new cities may meet the shore; airports and inland sites must sit fully on land
+            min_land, max_move = {'airport': (0.97, 0.25), 'datacenter': (0.97, 0.25), 'towers': (0.6, 0.3),
+                                  'lng': (0.75, 0.3), 'nuclear': (0.75, 0.3), 'refinery': (0.75, 0.3),
+                                  'plant': (0.75, 0.3)}.get(kind, (0.0, 0.0))
             best = (frac_land(x, y, need[0] * u, need[1] * u, m['rot']), x, y)
-            if best[0] < 0.999 and kind not in ('rail', 'metro', 'road', 'tunnel', 'dam'):
-                for r in np.linspace(0.1, 1.0, 10) * u:
-                    for th in np.linspace(0, 2 * math.pi, 24, endpoint=False):
+            if best[0] < min_land and kind not in ('rail', 'metro', 'road', 'tunnel', 'dam'):
+                found = None
+                for r in np.linspace(0.025, max_move, 12) * u:
+                    for th in np.linspace(0, 2 * math.pi, 36, endpoint=False):
                         cx, cy = x + r * math.cos(th), y + r * math.sin(th)
                         f = frac_land(cx, cy, need[0] * u, need[1] * u, m['rot'])
-                        if f > best[0] + 1e-6: best = (f, cx, cy)
-                    if best[0] >= 0.999: break
+                        if f >= min_land and (found is None or f > found[0]): found = (f, cx, cy)
+                    if found: break
+                if found: best = found
                 moved = math.hypot(best[1] - x, best[2] - y)
-                if moved > 0.55 * u or best[0] < 0.97:
+                if best[0] < min_land:
                     report_only.append({'id': a['id'], 'name': a['name'], 'why': 'The model would not fit on mapped land near the site at country scale; details in the report'})
                     continue
                 if (best[1], best[2]) != (x, y):

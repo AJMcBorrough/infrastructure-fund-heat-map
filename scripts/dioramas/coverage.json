@@ -19,7 +19,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 775.0,
-  "inset": null
+  "inset": {
+   "corner": "tr",
+   "model": "Lobito Corridor railway",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Australia",
@@ -29,14 +33,6 @@
   "vertical_exaggeration": 40.0,
   "model_unit_km": 302.6,
   "models": [
-   {
-    "id": "wsi",
-    "kind": "airport",
-    "notes": [
-     "bearing from runway 05/23",
-     "moved 121.0 km inland to keep the footprint on mapped land"
-    ]
-   },
    {
     "id": "darwin",
     "kind": "port",
@@ -60,6 +56,11 @@
   ],
   "report_only": [
    {
+    "id": "wsi",
+    "name": "Western Sydney International Airport",
+    "why": "The model would not fit on mapped land near the site at country scale; details in the report"
+   },
+   {
     "id": "art-au",
     "name": "Australian art market",
     "why": "Market or portfolio record with no single physical site to depict"
@@ -73,7 +74,11 @@
    }
   ],
   "reclaimed_land_km2": 17226.4,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Port of Darwin",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Austria",
@@ -95,7 +100,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 113.7,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Brenner Base Tunnel",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Brazil",
@@ -111,29 +120,31 @@
     "notes": [
      "portal: gov.br/portos-e-aeroportos/pt-br/tunel-santos-guaruja",
      "bearing from Santos (Macuco) toward Guaruja (Vicente de Carvalho)",
-     "section centred 78 km along the route from the record point to stay on land"
+     "section centred 85 km along the route from the record point to stay on land"
     ]
    }
   ],
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 11499.5,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Santos-Guaruja immersed tunnel",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Canada",
   "rendered": true,
   "file": "art/dioramas/canada.webp",
-  "frame_km": 6559,
+  "frame_km": 6850,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 360.8,
+  "model_unit_km": 376.7,
   "models": [
    {
     "id": "lng-canada",
     "kind": "lng",
-    "notes": [
-     "moved 72.2 km inland to keep the footprint on mapped land"
-    ]
+    "notes": []
    },
    {
     "id": "gordie-howe",
@@ -143,8 +154,12 @@
   ],
   "report_only": [],
   "parts_outside_frame": [],
-  "reclaimed_land_km2": 39584.6,
-  "inset": null
+  "reclaimed_land_km2": 38722.3,
+  "inset": {
+   "corner": "tr",
+   "model": "LNG Canada",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "China",
@@ -179,7 +194,11 @@
   ],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 19445.8,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Yarlung Tsangpo (Medog) hydropower project",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Colombia",
@@ -200,7 +219,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 4897.2,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Bogota Metro Line 1",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Côte d'Ivoire",
@@ -222,15 +245,19 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 586.2,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Abidjan Metro Line 1",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Denmark",
   "rendered": true,
   "file": "art/dioramas/denmark.webp",
-  "frame_km": 505,
-  "vertical_exaggeration": 15.7,
-  "model_unit_km": 27.8,
+  "frame_km": 551,
+  "vertical_exaggeration": 16.4,
+  "model_unit_km": 30.3,
   "models": [
    {
     "id": "fehmarn",
@@ -238,20 +265,18 @@
     "notes": [
      "portal: Rodbyhavn tunnel portal and element factory, femern.com/the-construction/construction-site-at-robyhavn/",
      "bearing from Rodbyhavn portal toward Puttgarden",
-     "section centred 8 km along the route from the record point to stay on land"
+     "section centred 9 km along the route from the record point to stay on land"
     ]
    }
   ],
   "report_only": [],
-  "parts_outside_frame": [
-   {
-    "lon": 14.9,
-    "lat": 55.15,
-    "km2": 596
-   }
-  ],
-  "reclaimed_land_km2": 1988.7,
-  "inset": null
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 2561.6,
+  "inset": {
+   "corner": "tr",
+   "model": "Fehmarnbelt tunnel",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Egypt",
@@ -270,7 +295,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 1221.0,
-  "inset": null
+  "inset": {
+   "corner": "tr",
+   "model": "New Administrative Capital and its Chinese-built CBD",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Ethiopia",
@@ -296,7 +325,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 1161.8,
-  "inset": null
+  "inset": {
+   "corner": "tr",
+   "model": "Grand Ethiopian Renaissance Dam",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "France",
@@ -379,7 +412,11 @@
    }
   ],
   "reclaimed_land_km2": 2721.8,
-  "inset": null
+  "inset": {
+   "corner": "tr",
+   "model": "Grand Paris Express",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Germany",
@@ -424,24 +461,20 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 2324.6,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Piraeus Port",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "India",
   "rendered": true,
   "file": "art/dioramas/india.webp",
-  "frame_km": 4528,
-  "vertical_exaggeration": 37.1,
-  "model_unit_km": 249.1,
+  "frame_km": 4594,
+  "vertical_exaggeration": 37.6,
+  "model_unit_km": 252.7,
   "models": [
-   {
-    "id": "navi-mumbai",
-    "kind": "airport",
-    "notes": [
-     "bearing from runway 08/26",
-     "moved 124.5 km inland to keep the footprint on mapped land"
-    ]
-   },
    {
     "id": "vizhinjam",
     "kind": "port",
@@ -464,14 +497,23 @@
   ],
   "report_only": [
    {
+    "id": "navi-mumbai",
+    "name": "Navi Mumbai International Airport",
+    "why": "The model would not fit on mapped land near the site at country scale; details in the report"
+   },
+   {
     "id": "art-in",
     "name": "Indian art market",
     "why": "Market or portfolio record with no single physical site to depict"
    }
   ],
   "parts_outside_frame": [],
-  "reclaimed_land_km2": 10712.5,
-  "inset": null
+  "reclaimed_land_km2": 10821.9,
+  "inset": {
+   "corner": "bl",
+   "model": "Vizhinjam International Seaport",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Indonesia",
@@ -484,9 +526,7 @@
    {
     "id": "nusantara",
     "kind": "towers",
-    "notes": [
-     "moved 98.2 km inland to keep the footprint on mapped land"
-    ]
+    "notes": []
    },
    {
     "id": "whoosh",
@@ -500,7 +540,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 25983.5,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Nusantara new capital",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Iraq",
@@ -521,7 +565,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 983.1,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Iraq Development Road",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Italy",
@@ -543,7 +591,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 3294.7,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Lyon-Turin rail tunnel",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Japan",
@@ -751,7 +803,11 @@
    }
   ],
   "reclaimed_land_km2": 7306.3,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Chuo Shinkansen maglev",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Kenya",
@@ -772,7 +828,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 902.8,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Mombasa-Nairobi Standard Gauge Railway",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Kuwait",
@@ -793,7 +853,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 547.1,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Mubarak Al-Kabeer Port, phase 1",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Laos",
@@ -814,7 +878,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 2895.4,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Laos-China Railway",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Lithuania",
@@ -835,7 +903,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 68.8,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Rail Baltica",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Malaysia",
@@ -846,6 +918,13 @@
   "model_unit_km": 137.3,
   "models": [
    {
+    "id": "forest-city",
+    "kind": "towers",
+    "notes": [
+     "moved 6.9 km inland to keep the footprint on mapped land"
+    ]
+   },
+   {
     "id": "ecrl",
     "kind": "rail",
     "notes": [
@@ -853,16 +932,14 @@
     ]
    }
   ],
-  "report_only": [
-   {
-    "id": "forest-city",
-    "name": "Forest City",
-    "why": "The model would not fit on mapped land near the site at country scale; details in the report"
-   }
-  ],
+  "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 15531.9,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Forest City",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Mexico",
@@ -901,7 +978,11 @@
   ],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 5837.6,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Tren Maya",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Morocco",
@@ -926,22 +1007,26 @@
   "country": "Mozambique",
   "rendered": true,
   "file": "art/dioramas/mozambique.webp",
-  "frame_km": 2604,
-  "vertical_exaggeration": 35.7,
-  "model_unit_km": 143.2,
+  "frame_km": 2683,
+  "vertical_exaggeration": 36.3,
+  "model_unit_km": 147.6,
   "models": [
    {
     "id": "moz-lng",
     "kind": "lng",
     "notes": [
-     "moved 57.3 km inland to keep the footprint on mapped land"
+     "moved 25.8 km inland to keep the footprint on mapped land"
     ]
    }
   ],
   "report_only": [],
   "parts_outside_frame": [],
-  "reclaimed_land_km2": 3330.3,
-  "inset": null
+  "reclaimed_land_km2": 3330.9,
+  "inset": {
+   "corner": "br",
+   "model": "Mozambique LNG",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Nigeria",
@@ -979,7 +1064,11 @@
   ],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 1437.5,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Lekki Deep Sea Port",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Pakistan",
@@ -998,7 +1087,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 1772.1,
-  "inset": null
+  "inset": {
+   "corner": "br",
+   "model": "Gwadar Port and CPEC",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Panama",
@@ -1017,7 +1110,11 @@
   "report_only": [],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 1048.1,
-  "inset": null
+  "inset": {
+   "corner": "tr",
+   "model": "Panama Canal water project",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Peru",
@@ -1042,62 +1139,1300 @@
   ],
   "parts_outside_frame": [],
   "reclaimed_land_km2": 1129.9,
-  "inset": null
+  "inset": {
+   "corner": "bl",
+   "model": "Chancay Port",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Philippines",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/philippines.webp",
+  "frame_km": 2620,
+  "vertical_exaggeration": 35.8,
+  "model_unit_km": 144.1,
+  "models": [
+   {
+    "id": "nscr",
+    "kind": "rail",
+    "notes": [
+     "bearing from Clark to Calamba",
+     "section centred 36 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 8903.2,
+  "inset": {
+   "corner": "tr",
+   "model": "North-South Commuter Railway, Manila",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Qatar",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/qatar.webp",
+  "frame_km": 255,
+  "vertical_exaggeration": 11.2,
+  "model_unit_km": 14.0,
+  "models": [],
+  "report_only": [
+   {
+    "id": "art-gulf",
+    "name": "Gulf art hubs (Doha, Abu Dhabi, Dubai)",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 435.6,
+  "inset": null
  },
  {
   "country": "Saudi Arabia",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/saudi-arabia.webp",
+  "frame_km": 2523,
+  "vertical_exaggeration": 35.2,
+  "model_unit_km": 138.7,
+  "models": [
+   {
+    "id": "ksia",
+    "kind": "airport",
+    "notes": [
+     "bearing from runways 15/33 at King Khalid International"
+    ]
+   },
+   {
+    "id": "neom",
+    "kind": "towers",
+    "notes": []
+   }
+  ],
+  "report_only": [
+   {
+    "id": "riyadh-metro",
+    "name": "Riyadh Metro",
+    "why": "Too close to another modelled project at country scale; details in the report"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 4787.2,
+  "inset": {
+   "corner": "tr",
+   "model": "King Salman International Airport",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Serbia",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/serbia.webp",
+  "frame_km": 628,
+  "vertical_exaggeration": 17.5,
+  "model_unit_km": 34.6,
+  "models": [
+   {
+    "id": "bud-bel",
+    "kind": "rail",
+    "notes": [
+     "bearing from Belgrade to Subotica"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 368.9,
+  "inset": {
+   "corner": "bl",
+   "model": "Budapest-Belgrade railway",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Singapore",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/singapore.webp",
+  "frame_km": 54,
+  "vertical_exaggeration": 5.2,
+  "model_unit_km": 3.0,
+  "models": [
+   {
+    "id": "tuas",
+    "kind": "port",
+    "notes": []
+   }
+  ],
+  "report_only": [
+   {
+    "id": "art-sg",
+    "name": "Singapore art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 205.9,
+  "inset": {
+   "corner": "br",
+   "model": "Tuas Port",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "South Africa",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/south-africa.webp",
+  "frame_km": 2019,
+  "vertical_exaggeration": 31.5,
+  "model_unit_km": 111.1,
+  "models": [],
+  "report_only": [
+   {
+    "id": "art-za",
+    "name": "South African art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [
+   {
+    "lon": 37.74,
+    "lat": -46.9,
+    "km2": 275
+   },
+   {
+    "lon": 37.92,
+    "lat": -46.63,
+    "km2": 44
+   }
+  ],
+  "reclaimed_land_km2": 1818.0,
+  "inset": null
  },
  {
   "country": "South Korea",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/south-korea.webp",
+  "frame_km": 863,
+  "vertical_exaggeration": 20.6,
+  "model_unit_km": 47.5,
+  "models": [
+   {
+    "id": "gtx",
+    "kind": "rail",
+    "notes": [
+     "bearing from GTX-A Paju to Dongtan"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "art-kr",
+    "name": "Seoul art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [
+   {
+    "lon": 131.86,
+    "lat": 37.24,
+    "km2": 0
+   }
+  ],
+  "reclaimed_land_km2": 3476.0,
+  "inset": {
+   "corner": "br",
+   "model": "Seoul GTX express rail",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Sri Lanka",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/sri-lanka.webp",
+  "frame_km": 630,
+  "vertical_exaggeration": 15.7,
+  "model_unit_km": 34.7,
+  "models": [
+   {
+    "id": "hambantota",
+    "kind": "port",
+    "notes": []
+   },
+   {
+    "id": "port-city",
+    "kind": "towers",
+    "notes": [
+     "moved 3.5 km inland to keep the footprint on mapped land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 389.3,
+  "inset": {
+   "corner": "br",
+   "model": "Hambantota Port",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Switzerland",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/switzerland.webp",
+  "frame_km": 426,
+  "vertical_exaggeration": 5.6,
+  "model_unit_km": 23.5,
+  "models": [],
+  "report_only": [
+   {
+    "id": "art-ch",
+    "name": "Swiss art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 0.0,
+  "inset": null
  },
  {
   "country": "Tanzania",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/tanzania.webp",
+  "frame_km": 1710,
+  "vertical_exaggeration": 28.9,
+  "model_unit_km": 94.0,
+  "models": [
+   {
+    "id": "tazara",
+    "kind": "rail",
+    "notes": [
+     "bearing from Dar es Salaam to Kapiri Mposhi (line end points)"
+    ]
+   },
+   {
+    "id": "tz-sgr",
+    "kind": "rail",
+    "notes": [
+     "bearing from Morogoro to Dodoma"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1316.3,
+  "inset": {
+   "corner": "bl",
+   "model": "TAZARA railway upgrade",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "United Arab Emirates",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/united-arab-emirates.webp",
+  "frame_km": 560,
+  "vertical_exaggeration": 16.6,
+  "model_unit_km": 30.8,
+  "models": [
+   {
+    "id": "al-maktoum",
+    "kind": "airport",
+    "notes": [
+     "bearing from runway 12/30",
+     "moved 0.8 km inland to keep the footprint on mapped land"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "dubai-hsr",
+    "name": "Dubai High Speed Railway",
+    "why": "Too close to another modelled project at country scale; details in the report"
+   },
+   {
+    "id": "dubai-re",
+    "name": "Dubai housing market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1256.0,
+  "inset": {
+   "corner": "tl",
+   "model": "Al Maktoum International Airport expansion",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "United Kingdom",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/united-kingdom.webp",
+  "frame_km": 1740,
+  "vertical_exaggeration": 29.2,
+  "model_unit_km": 95.7,
+  "models": [
+   {
+    "id": "sizewell",
+    "kind": "nuclear",
+    "notes": [
+     "moved 16.7 km inland to keep the footprint on mapped land"
+    ]
+   },
+   {
+    "id": "hs2",
+    "kind": "rail",
+    "notes": [
+     "bearing from London Euston to Birmingham"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "art-uk",
+    "name": "London art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [
+   {
+    "lon": -13.69,
+    "lat": 57.6,
+    "km2": 0
+   }
+  ],
+  "reclaimed_land_km2": 7783.4,
+  "inset": {
+   "corner": "br",
+   "model": "Sizewell C nuclear plant",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "United States of America",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/united-states-of-america.webp",
+  "frame_km": 5758,
+  "vertical_exaggeration": 40.0,
+  "model_unit_km": 316.7,
+  "models": [
+   {
+    "id": "stargate",
+    "kind": "datacenter",
+    "notes": []
+   },
+   {
+    "id": "hudson-yards",
+    "kind": "towers",
+    "notes": []
+   },
+   {
+    "id": "cahsr",
+    "kind": "rail",
+    "notes": [
+     "bearing from Merced to Bakersfield"
+    ]
+   },
+   {
+    "id": "brightline-w",
+    "kind": "rail",
+    "notes": [
+     "bearing from Las Vegas to Rancho Cucamonga"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "jfk-t1",
+    "name": "JFK New Terminal One",
+    "why": "The model would not fit on mapped land near the site at country scale; details in the report"
+   },
+   {
+    "id": "hudson",
+    "name": "Hudson Tunnel Project",
+    "why": "Too close to another modelled project at country scale; details in the report"
+   },
+   {
+    "id": "safe-harbor",
+    "name": "Safe Harbor Marinas",
+    "why": "Market or portfolio record with no single physical site to depict"
+   },
+   {
+    "id": "art-us",
+    "name": "New York art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [
+   {
+    "lon": -152.0,
+    "lat": 63.09,
+    "km2": 1418457
+   },
+   {
+    "lon": -155.45,
+    "lat": 19.59,
+    "km2": 10558
+   },
+   {
+    "lon": -153.18,
+    "lat": 57.38,
+    "km2": 9370
+   },
+   {
+    "lon": -170.03,
+    "lat": 63.37,
+    "km2": 4606
+   },
+   {
+    "lon": -166.5,
+    "lat": 60.1,
+    "km2": 4156
+   },
+   {
+    "lon": -164.05,
+    "lat": 54.72,
+    "km2": 4074
+   },
+   {
+    "lon": -166.77,
+    "lat": 53.63,
+    "km2": 2681
+   },
+   {
+    "lon": -156.32,
+    "lat": 20.81,
+    "km2": 1930
+   },
+   {
+    "lon": -152.69,
+    "lat": 58.24,
+    "km2": 1880
+   },
+   {
+    "lon": -168.54,
+    "lat": 53.19,
+    "km2": 1764
+   },
+   {
+    "lon": -158.04,
+    "lat": 21.49,
+    "km2": 1571
+   },
+   {
+    "lon": -159.56,
+    "lat": 22.05,
+    "km2": 1466
+   },
+   {
+    "lon": -174.26,
+    "lat": 52.21,
+    "km2": 1031
+   },
+   {
+    "lon": 173.05,
+    "lat": 52.88,
+    "km2": 894
+   },
+   {
+    "lon": -147.38,
+    "lat": 60.09,
+    "km2": 808
+   },
+   {
+    "lon": -176.57,
+    "lat": 51.79,
+    "km2": 720
+   },
+   {
+    "lon": -157.01,
+    "lat": 21.14,
+    "km2": 693
+   },
+   {
+    "lon": -177.87,
+    "lat": 51.76,
+    "km2": 546
+   },
+   {
+    "lon": -173.45,
+    "lat": 52.09,
+    "km2": 471
+   },
+   {
+    "lon": -160.71,
+    "lat": 55.26,
+    "km2": 435
+   },
+   {
+    "lon": -146.35,
+    "lat": 60.37,
+    "km2": 415
+   },
+   {
+    "lon": -177.19,
+    "lat": 51.8,
+    "km2": 369
+   },
+   {
+    "lon": -156.9,
+    "lat": 20.83,
+    "km2": 366
+   },
+   {
+    "lon": -165.95,
+    "lat": 54.13,
+    "km2": 347
+   },
+   {
+    "lon": -172.79,
+    "lat": 60.45,
+    "km2": 323
+   },
+   {
+    "lon": -160.93,
+    "lat": 58.69,
+    "km2": 311
+   },
+   {
+    "lon": -153.21,
+    "lat": 57.1,
+    "km2": 297
+   },
+   {
+    "lon": 179.05,
+    "lat": 51.5,
+    "km2": 286
+   },
+   {
+    "lon": -160.05,
+    "lat": 55.09,
+    "km2": 276
+   },
+   {
+    "lon": 177.47,
+    "lat": 51.98,
+    "km2": 269
+   },
+   {
+    "lon": -147.72,
+    "lat": 60.34,
+    "km2": 261
+   },
+   {
+    "lon": 173.56,
+    "lat": 52.43,
+    "km2": 230
+   },
+   {
+    "lon": 179.64,
+    "lat": 51.96,
+    "km2": 222
+   },
+   {
+    "lon": -172.45,
+    "lat": 52.33,
+    "km2": 207
+   },
+   {
+    "lon": -160.14,
+    "lat": 21.9,
+    "km2": 194
+   },
+   {
+    "lon": -153.16,
+    "lat": 58.07,
+    "km2": 187
+   },
+   {
+    "lon": -154.64,
+    "lat": 56.51,
+    "km2": 187
+   },
+   {
+    "lon": -152.48,
+    "lat": 58.56,
+    "km2": 181
+   },
+   {
+    "lon": -170.69,
+    "lat": 52.63,
+    "km2": 178
+   },
+   {
+    "lon": -146.0,
+    "lat": 60.54,
+    "km2": 175
+   },
+   {
+    "lon": -169.85,
+    "lat": 52.83,
+    "km2": 162
+   },
+   {
+    "lon": -176.09,
+    "lat": 52.04,
+    "km2": 156
+   },
+   {
+    "lon": -162.33,
+    "lat": 54.91,
+    "km2": 154
+   },
+   {
+    "lon": -153.37,
+    "lat": 57.9,
+    "km2": 150
+   },
+   {
+    "lon": -154.22,
+    "lat": 56.56,
+    "km2": 148
+   },
+   {
+    "lon": -162.69,
+    "lat": 54.43,
+    "km2": 146
+   },
+   {
+    "lon": -165.54,
+    "lat": 54.2,
+    "km2": 143
+   },
+   {
+    "lon": -162.52,
+    "lat": 63.6,
+    "km2": 134
+   },
+   {
+    "lon": -155.64,
+    "lat": 55.84,
+    "km2": 130
+   },
+   {
+    "lon": -148.03,
+    "lat": 60.86,
+    "km2": 126
+   },
+   {
+    "lon": -156.61,
+    "lat": 20.55,
+    "km2": 119
+   },
+   {
+    "lon": -170.29,
+    "lat": 57.18,
+    "km2": 115
+   },
+   {
+    "lon": -176.34,
+    "lat": 51.8,
+    "km2": 114
+   },
+   {
+    "lon": -161.71,
+    "lat": 55.12,
+    "km2": 106
+   },
+   {
+    "lon": -160.42,
+    "lat": 55.31,
+    "km2": 96
+   },
+   {
+    "lon": -148.17,
+    "lat": 60.11,
+    "km2": 96
+   },
+   {
+    "lon": -166.21,
+    "lat": 53.78,
+    "km2": 95
+   },
+   {
+    "lon": -159.53,
+    "lat": 55.15,
+    "km2": 95
+   },
+   {
+    "lon": -157.15,
+    "lat": 56.56,
+    "km2": 89
+   },
+   {
+    "lon": -169.6,
+    "lat": 56.58,
+    "km2": 84
+   },
+   {
+    "lon": -165.08,
+    "lat": 54.1,
+    "km2": 84
+   },
+   {
+    "lon": -144.44,
+    "lat": 59.92,
+    "km2": 75
+   },
+   {
+    "lon": 178.53,
+    "lat": 51.94,
+    "km2": 75
+   },
+   {
+    "lon": -153.45,
+    "lat": 59.37,
+    "km2": 75
+   },
+   {
+    "lon": -147.91,
+    "lat": 60.02,
+    "km2": 73
+   },
+   {
+    "lon": -148.0,
+    "lat": 60.08,
+    "km2": 69
+   },
+   {
+    "lon": -176.12,
+    "lat": 51.83,
+    "km2": 68
+   },
+   {
+    "lon": -153.98,
+    "lat": 56.53,
+    "km2": 66
+   },
+   {
+    "lon": -160.21,
+    "lat": 55.42,
+    "km2": 65
+   },
+   {
+    "lon": -159.39,
+    "lat": 55.01,
+    "km2": 62
+   },
+   {
+    "lon": -151.97,
+    "lat": 60.43,
+    "km2": 61
+   },
+   {
+    "lon": -148.16,
+    "lat": 60.71,
+    "km2": 60
+   },
+   {
+    "lon": -145.17,
+    "lat": 60.36,
+    "km2": 60
+   },
+   {
+    "lon": -148.06,
+    "lat": 60.34,
+    "km2": 59
+   },
+   {
+    "lon": -178.8,
+    "lat": 51.79,
+    "km2": 58
+   },
+   {
+    "lon": -150.68,
+    "lat": 59.36,
+    "km2": 57
+   },
+   {
+    "lon": -170.12,
+    "lat": 52.75,
+    "km2": 49
+   },
+   {
+    "lon": -158.75,
+    "lat": 55.85,
+    "km2": 48
+   },
+   {
+    "lon": -152.45,
+    "lat": 57.93,
+    "km2": 45
+   },
+   {
+    "lon": -147.93,
+    "lat": 60.71,
+    "km2": 44
+   },
+   {
+    "lon": -151.84,
+    "lat": 58.23,
+    "km2": 42
+   },
+   {
+    "lon": -169.72,
+    "lat": 52.99,
+    "km2": 42
+   },
+   {
+    "lon": -171.26,
+    "lat": 52.49,
+    "km2": 42
+   },
+   {
+    "lon": -161.62,
+    "lat": 55.22,
+    "km2": 42
+   },
+   {
+    "lon": -170.07,
+    "lat": 52.89,
+    "km2": 41
+   },
+   {
+    "lon": -147.22,
+    "lat": 60.88,
+    "km2": 40
+   },
+   {
+    "lon": -176.03,
+    "lat": 51.88,
+    "km2": 39
+   },
+   {
+    "lon": -148.08,
+    "lat": 59.99,
+    "km2": 39
+   },
+   {
+    "lon": -159.26,
+    "lat": 54.91,
+    "km2": 38
+   },
+   {
+    "lon": -152.27,
+    "lat": 58.94,
+    "km2": 37
+   },
+   {
+    "lon": -147.42,
+    "lat": 60.67,
+    "km2": 36
+   },
+   {
+    "lon": -152.8,
+    "lat": 57.96,
+    "km2": 33
+   },
+   {
+    "lon": -165.29,
+    "lat": 54.07,
+    "km2": 33
+   },
+   {
+    "lon": -178.95,
+    "lat": 51.35,
+    "km2": 33
+   },
+   {
+    "lon": -161.39,
+    "lat": 55.19,
+    "km2": 33
+   },
+   {
+    "lon": -146.76,
+    "lat": 60.84,
+    "km2": 32
+   },
+   {
+    "lon": -147.42,
+    "lat": 60.26,
+    "km2": 31
+   },
+   {
+    "lon": -159.56,
+    "lat": 54.79,
+    "km2": 31
+   },
+   {
+    "lon": -166.54,
+    "lat": 66.13,
+    "km2": 31
+   },
+   {
+    "lon": -179.1,
+    "lat": 51.26,
+    "km2": 30
+   },
+   {
+    "lon": 178.32,
+    "lat": 51.8,
+    "km2": 30
+   },
+   {
+    "lon": -153.86,
+    "lat": 57.49,
+    "km2": 30
+   },
+   {
+    "lon": -152.86,
+    "lat": 58.31,
+    "km2": 28
+   },
+   {
+    "lon": -166.14,
+    "lat": 53.97,
+    "km2": 24
+   },
+   {
+    "lon": -141.5,
+    "lat": 69.74,
+    "km2": 24
+   },
+   {
+    "lon": -150.38,
+    "lat": 59.43,
+    "km2": 24
+   },
+   {
+    "lon": -152.59,
+    "lat": 60.14,
+    "km2": 23
+   },
+   {
+    "lon": -167.02,
+    "lat": 65.98,
+    "km2": 22
+   },
+   {
+    "lon": -162.44,
+    "lat": 54.39,
+    "km2": 21
+   },
+   {
+    "lon": -157.85,
+    "lat": 56.34,
+    "km2": 20
+   },
+   {
+    "lon": 175.94,
+    "lat": 52.36,
+    "km2": 19
+   },
+   {
+    "lon": -163.03,
+    "lat": 69.82,
+    "km2": 18
+   },
+   {
+    "lon": -149.12,
+    "lat": 70.52,
+    "km2": 18
+   },
+   {
+    "lon": -164.89,
+    "lat": 66.51,
+    "km2": 18
+   },
+   {
+    "lon": -167.69,
+    "lat": 65.78,
+    "km2": 17
+   },
+   {
+    "lon": -160.29,
+    "lat": 58.68,
+    "km2": 17
+   },
+   {
+    "lon": -175.9,
+    "lat": 51.98,
+    "km2": 16
+   },
+   {
+    "lon": -162.41,
+    "lat": 70.2,
+    "km2": 16
+   },
+   {
+    "lon": -159.33,
+    "lat": 55.79,
+    "km2": 15
+   },
+   {
+    "lon": -150.21,
+    "lat": 61.15,
+    "km2": 15
+   },
+   {
+    "lon": -173.09,
+    "lat": 60.66,
+    "km2": 15
+   },
+   {
+    "lon": -160.07,
+    "lat": 55.33,
+    "km2": 15
+   },
+   {
+    "lon": -165.93,
+    "lat": 66.29,
+    "km2": 14
+   },
+   {
+    "lon": -156.71,
+    "lat": 56.04,
+    "km2": 14
+   },
+   {
+    "lon": -160.4,
+    "lat": 58.72,
+    "km2": 14
+   },
+   {
+    "lon": 174.12,
+    "lat": 52.72,
+    "km2": 14
+   },
+   {
+    "lon": -156.8,
+    "lat": 56.19,
+    "km2": 13
+   },
+   {
+    "lon": -163.16,
+    "lat": 55.42,
+    "km2": 13
+   },
+   {
+    "lon": -162.7,
+    "lat": 70.01,
+    "km2": 13
+   },
+   {
+    "lon": -175.71,
+    "lat": 51.96,
+    "km2": 13
+   },
+   {
+    "lon": -151.84,
+    "lat": 59.15,
+    "km2": 13
+   },
+   {
+    "lon": -151.68,
+    "lat": 59.11,
+    "km2": 11
+   },
+   {
+    "lon": -151.46,
+    "lat": 59.12,
+    "km2": 10
+   },
+   {
+    "lon": -165.99,
+    "lat": 62.05,
+    "km2": 10
+   },
+   {
+    "lon": -163.18,
+    "lat": 69.59,
+    "km2": 10
+   },
+   {
+    "lon": -170.42,
+    "lat": 63.31,
+    "km2": 10
+   },
+   {
+    "lon": -161.65,
+    "lat": 70.33,
+    "km2": 9
+   },
+   {
+    "lon": -168.06,
+    "lat": 64.97,
+    "km2": 8
+   },
+   {
+    "lon": -166.11,
+    "lat": 66.24,
+    "km2": 7
+   },
+   {
+    "lon": -167.81,
+    "lat": 65.76,
+    "km2": 7
+   },
+   {
+    "lon": -152.04,
+    "lat": 58.94,
+    "km2": 7
+   },
+   {
+    "lon": -146.33,
+    "lat": 59.44,
+    "km2": 7
+   },
+   {
+    "lon": -165.58,
+    "lat": 66.39,
+    "km2": 7
+   },
+   {
+    "lon": -152.28,
+    "lat": 57.38,
+    "km2": 6
+   },
+   {
+    "lon": -168.92,
+    "lat": 65.76,
+    "km2": 6
+   },
+   {
+    "lon": -165.18,
+    "lat": 66.47,
+    "km2": 5
+   },
+   {
+    "lon": -164.59,
+    "lat": 63.05,
+    "km2": 4
+   },
+   {
+    "lon": -169.83,
+    "lat": 63.08,
+    "km2": 4
+   },
+   {
+    "lon": -170.87,
+    "lat": 63.42,
+    "km2": 3
+   },
+   {
+    "lon": -171.73,
+    "lat": 25.76,
+    "km2": 2
+   },
+   {
+    "lon": -178.29,
+    "lat": 28.39,
+    "km2": 1
+   },
+   {
+    "lon": -173.96,
+    "lat": 26.06,
+    "km2": 1
+   },
+   {
+    "lon": -168.0,
+    "lat": 25.01,
+    "km2": 1
+   },
+   {
+    "lon": -165.46,
+    "lat": 66.41,
+    "km2": 1
+   },
+   {
+    "lon": -171.12,
+    "lat": 63.61,
+    "km2": 1
+   },
+   {
+    "lon": -165.38,
+    "lat": 66.43,
+    "km2": 0
+   },
+   {
+    "lon": -164.7,
+    "lat": 23.58,
+    "km2": 0
+   },
+   {
+    "lon": -161.94,
+    "lat": 23.04,
+    "km2": 0
+   },
+   {
+    "lon": -169.46,
+    "lat": 63.37,
+    "km2": 0
+   },
+   {
+    "lon": -165.33,
+    "lat": 66.44,
+    "km2": 0
+   },
+   {
+    "lon": -151.42,
+    "lat": 59.61,
+    "km2": 0
+   },
+   {
+    "lon": -169.51,
+    "lat": 63.37,
+    "km2": 0
+   },
+   {
+    "lon": -171.08,
+    "lat": 63.6,
+    "km2": 0
+   },
+   {
+    "lon": -169.52,
+    "lat": 63.38,
+    "km2": 0
+   },
+   {
+    "lon": -165.13,
+    "lat": 66.48,
+    "km2": 0
+   },
+   {
+    "lon": -165.64,
+    "lat": 61.19,
+    "km2": 0
+   }
+  ],
+  "reclaimed_land_km2": 21306.8,
+  "inset": {
+   "corner": "tr",
+   "model": "Stargate data center, Abilene",
+   "hidden_outline_points": 0
+  }
  },
  {
   "country": "Vietnam",
-  "rendered": false
+  "rendered": true,
+  "file": "art/dioramas/vietnam.webp",
+  "frame_km": 2356,
+  "vertical_exaggeration": 34.0,
+  "model_unit_km": 129.6,
+  "models": [
+   {
+    "id": "long-thanh",
+    "kind": "airport",
+    "notes": [
+     "bearing from runway 07/25",
+     "moved 3.2 km inland to keep the footprint on mapped land"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "vn-hsr",
+    "name": "Vietnam North-South high-speed rail",
+    "why": "Record coordinate falls outside the mapped country; not depicted until the coordinate is checked"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 8724.8,
+  "inset": {
+   "corner": "br",
+   "model": "Long Thanh International Airport",
+   "hidden_outline_points": 0
+  }
  }
 ]
