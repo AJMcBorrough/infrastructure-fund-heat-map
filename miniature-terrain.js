@@ -162,11 +162,14 @@ async function makeCountryMiniature(d3, feature, records, texture, world){
   return rgba[(Math.floor(y)*width+Math.floor(x))*4+3]>230;
  };
  for(const asset of projects){
-  const [x,y]=projection([asset.lon,asset.lat]);
+  let [x,y]=projection([asset.lon,asset.lat]);
   if(!(x>=0&&x<width&&y>=0&&y<height))continue;
   const marine=/^(Port|Marina)/i.test(asset.sub);
-  // Port scenes may use the shoreline. Land projects need a mapped land anchor.
-  if(!marine&&!landAt(x,y))continue;
+  if(marine){
+   const shore=shorelineAnchor(x,y,landAt);
+   if(!shore)continue;
+   [x,y]=shore;
+  }else if(!landAt(x,y))continue;
   const group=new T.Group();
   buildInfrastructure(T,asset,group);
   const angle=portFacing(x,y,rgba,width,height);
@@ -216,4 +219,17 @@ function portFacing(x,y,rgba,width,height){
   }
  }
  return angle;
+}
+
+// Use a nearby mapped quay or coast for port artwork, without moving the tracked coordinates.
+function shorelineAnchor(x,y,landAt){
+ const directions=Array.from({length:16},(_,i)=>[Math.cos(i*Math.PI/8),Math.sin(i*Math.PI/8)]);
+ for(let radius=0;radius<=18;radius+=2){
+  for(const [dx,dy] of directions){
+   const px=x+dx*radius,py=y+dy*radius;
+   if(!landAt(px,py))continue;
+   if(directions.some(([sx,sy])=>!landAt(px+sx*4,py+sy*4)))return [px,py];
+  }
+ }
+ return null;
 }
