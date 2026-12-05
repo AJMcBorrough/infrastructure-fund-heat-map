@@ -62,7 +62,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 #globe .sphere{fill:url(#ocean);stroke:#86aabc;stroke-width:1}
-#globe .land-relief{mix-blend-mode:multiply;opacity:.52;pointer-events:none}
+#globe .c{stroke:#253f42;stroke-opacity:.76;stroke-width:.7;fill-opacity:.18} #globe .c.sel{stroke:#fff;stroke-opacity:1;stroke-width:1.6;fill-opacity:.11} #globe .grat{opacity:.22}
 #globe .marker{cursor:pointer}#globe .pictogram{font-size:13px;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#20313a}
 .country-picker{display:flex;gap:.6rem;align-items:center;padding:.65rem;font-size:.85rem}.country-picker select{color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:6px;padding:.3rem}
 #why figure{margin:.85rem 0}#why figure img,#why .country-outline{width:100%;display:block;border-radius:8px}#why .country-outline{background:#b3d3db}#why figcaption{font-size:.75rem;line-height:1.3;margin-top:.4rem}#why details{padding:.65rem 0;border-top:1px solid var(--edge)}#why summary{cursor:pointer;font-weight:600}#why summary small{display:block;margin:.25rem 0 0 1rem;font-weight:400}</style>
@@ -84,7 +84,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 <main class="band" style="padding-top:0"><div class="wrap">
 <div class="stage">
 <div class="globebox">
-<label class="country-picker">Country report <select id="country-picker"><option value="">Choose a country</option></select></label><svg id="globe" role="img" aria-label="Globe of real asset projects shaded hot to cold"></svg>
+<label class="country-picker">Country report <select id="country-picker"><option value="">Choose a country</option></select></label><svg id="globe" aria-describedby="terrain-credit" role="img" aria-label="Globe of real asset projects shaded hot to cold"></svg><small id="terrain-credit" class="muted">Terrain: <a href="https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/">Natural Earth</a></small>
 <div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="font-size:15px">⟲</button></div>
 <div class="legend" id="legend"></div>
 <p class="status" id="status">Loading the globe…</p>
@@ -106,6 +106,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 
+<script src="data/globe-terrain.js"></script>
 <script>
 {
 const CATS=[['all','All'],['infra','Infrastructure and transport'],['re','Real estate'],['art','Art market']];
@@ -158,12 +159,76 @@ let svg,proj,path,base,size,zoomB,lastT={x:0,y:0},spin=true,gC,gA,gP;
 function selectCountry(name){
  spin=false;sel={type:'c',n:name};$('#country-picker').value=name;drawCountries();drawPoints();drawWhy();
 }
+let terrainContext, terrainSource, terrainFrame;
+
+function attachTerrain(svg) {
+ const canvas = svg.append('foreignObject')
+  .attr('width','100%').attr('height','100%').attr('pointer-events','none')
+  .append('xhtml:canvas').style('display','block').style('width','100%').style('height','100%').node();
+ terrainContext = canvas.getContext('2d');
+ const image = new Image();
+ image.onload = () => {
+  const source = document.createElement('canvas');
+  source.width = image.naturalWidth;
+  source.height = image.naturalHeight;
+  const context = source.getContext('2d');
+  context.drawImage(image,0,0);
+  terrainSource = context.getImageData(0,0,source.width,source.height);
+  drawTerrain();
+ };
+ image.src = globeTerrainImage;
+}
+
+function drawTerrain() {
+ if (!terrainSource || !proj || !size) return;
+ const canvas = terrainContext.canvas;
+ const [,,viewWidth,viewHeight] = svg.node().getAttribute('viewBox').split(' ').map(Number);
+ const resolution = Math.min(1,420/Math.max(viewWidth,viewHeight));
+ const width = Math.max(1,Math.round(viewWidth*resolution));
+ const height = Math.max(1,Math.round(viewHeight*resolution));
+ if (canvas.width !== width || canvas.height !== height || !terrainFrame) {
+  canvas.width = width;
+  canvas.height = height;
+  terrainFrame = terrainContext.createImageData(width,height);
+ }
+ const output = terrainFrame.data;
+ const {width:sourceWidth,height:sourceHeight,data:source} = terrainSource;
+ const [cx,cy] = proj.translate();
+ const scale = proj.scale();
+ const [longitude,latitude] = proj.rotate().map(degrees=>degrees*Math.PI/180);
+ const cosLat = Math.cos(latitude), sinLat = Math.sin(latitude);
+ for (let y=0; y<height; y++) {
+  const north = (cy-(y+.5)*viewHeight/height)/scale;
+  for (let x=0; x<width; x++) {
+   const east = ((x+.5)*viewWidth/width-cx)/scale;
+   const offset = 4*(y*width+x);
+   const depthSquared = 1-east*east-north*north;
+   if (depthSquared <= 0) {output[offset+3]=0;continue}
+   const depth = Math.sqrt(depthSquared);
+   const worldLon = Math.atan2(east,depth*cosLat+north*sinLat)-longitude;
+   const worldLat = Math.asin(Math.max(-1,Math.min(1,north*cosLat-depth*sinLat)));
+   const u = Math.floor(((worldLon/(2*Math.PI)+1.5)%1)*sourceWidth);
+   const v = Math.min(sourceHeight-1,Math.floor((.5-worldLat/Math.PI)*sourceHeight));
+   const sample = 4*(v*sourceWidth+u);
+   const r=source[sample], g=source[sample+1], b=source[sample+2];
+   const light=.72+.24*depth-.10*east+.08*north;
+   const ocean=b>r+20 && b>=g && g>r+9;
+   output[offset]=light*(ocean?r*.29:r);
+   output[offset+1]=light*(ocean?g*.56:g);
+   output[offset+2]=light*(ocean?b*.78:b);
+   output[offset+3]=255;
+  }
+ }
+ terrainContext.putImageData(terrainFrame,0,0);
+}
+
 function setupGlobe(){
  svg=d3.select('#globe');
- svg.append('defs').html('<radialGradient id="ocean" cx="32%" cy="27%" r="76%"><stop stop-color="#d3eef4"/><stop offset=".72" stop-color="#8ab8cd"/><stop offset="1" stop-color="#5687a5"/></radialGradient><clipPath id="land-clip"><path id="land-outline"/></clipPath><filter id="relief" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .065" numOctaves="4" seed="18"/><feDiffuseLighting surfaceScale="7" lighting-color="white"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting></filter>');
+ svg.append('defs').html('<radialGradient id="ocean" cx="32%" cy="27%" r="76%"><stop stop-color="#d3eef4"/><stop offset=".72" stop-color="#8ab8cd"/><stop offset="1" stop-color="#5687a5"/></radialGradient>');
  svg.append('path').attr('class','sphere');
+ attachTerrain(svg);
  svg.append('path').attr('class','grat').datum(d3.geoGraticule10());
- gC=svg.append('g');svg.append('rect').attr('width','100%').attr('height','100%').attr('class','land-relief').attr('clip-path','url(#land-clip)').attr('filter','url(#relief)');gA=svg.append('g');gP=svg.append('g');
+ gC=svg.append('g');gA=svg.append('g');gP=svg.append('g');
  proj=d3.geoOrthographic().rotate([-20,-18]).precision(.5);path=d3.geoPath(proj);
  gC.selectAll('path').data(world.features).join('path').attr('class','c').on('click',(e,d)=>{e.stopPropagation();selectCountry(d.properties.name)}).append('title').text(d=>d.properties.name);
  zoomB=d3.zoom().scaleExtent([.9,10]).on('start',()=>{spin=false}).on('zoom',e=>{
@@ -191,12 +256,12 @@ function countryHeat(){const m={};for(const a of visible()){(m[a.country]=m[a.co
 function redraw(){
  svg.select('.sphere').attr('d',path({type:'Sphere'}));svg.select('.grat').attr('d',path);
  gC.selectAll('path').attr('d',path);
- svg.select('#land-outline').attr('d',path(world));
+ drawTerrain();
  gA.selectAll('path').attr('d',path);
  const c=proj.invert(proj.translate());
  gP.selectAll('g.marker').attr('transform',d=>{const p=proj([d.lon,d.lat]);return p?`translate(${p[0]},${p[1]})`:null}).attr('display',d=>c&&d3.geoDistance([d.lon,d.lat],c)<1.55?null:'none');
 }
-function drawCountries(){const h=countryHeat();gC.selectAll('path').style('fill',d=>shade(h[d.properties.name])).classed('sel',d=>sel&&sel.type==='c'&&sel.n===d.properties.name)}
+function drawCountries(){const h=countryHeat();gC.selectAll('path').style('fill',d=>h[d.properties.name]==null?'transparent':shade(h[d.properties.name])).classed('sel',d=>sel&&sel.type==='c'&&sel.n===d.properties.name)}
 function drawPoints(){
  const v=visible();
  gA.selectAll('path').data((led==='china'?v.filter(a=>a.led==='china'):[]),d=>d.id).join('path').attr('class','arc').datum(d=>({type:'LineString',coordinates:[BEIJING,[d.lon,d.lat]]}));
