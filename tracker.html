@@ -41,6 +41,8 @@ a{color:light-dark(#1f5fa8,#8fc0f5)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .status{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute);margin:6px 0 14px}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--mid);color:var(--ink)}
+.keybar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}.keyrow{display:flex;gap:6px;flex-wrap:wrap}.keyrow input{font:15px Inter,sans-serif;min-height:36px;border:1px solid var(--line);border-radius:18px;padding:0 14px;background:var(--card);color:var(--ink);width:15em}
+#pmsg{margin:0 0 10px;min-height:1em}
 .pill.live{background:var(--up);color:light-dark(#fff,#0b1317)}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:bottom}
@@ -48,7 +50,7 @@ th.num{text-align:right}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 .scroll{overflow-x:auto}
 /* prices */
-.pgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:20px;align-items:start}
 #ptbl tbody tr{cursor:pointer}#ptbl tbody tr:hover{background:var(--sea)}
 #ptbl tr.sel{box-shadow:inset 3px 0 0 var(--ink);background:var(--sea)}
 #ptbl tr.gh td{font-size:13px;color:var(--mute);font-weight:600;padding-top:16px;cursor:default;background:none;box-shadow:none}
@@ -85,10 +87,10 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 .pc a{font-size:13px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
 .empty{color:var(--mute);padding:30px 0;text-align:center}
-@media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static}}
+@media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static;order:-1}}
 @media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.hide-s{display:none}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
- #ptbl .nm{max-width:16ch}}
+ #ptbl .nm{max-width:14ch}#ptbl td,#ptbl th{padding:8px 5px}.fig{height:220px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -108,9 +110,13 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 <main class="band" style="padding-top:8px"><div class="wrap">
 
 <section id="p-prices" role="tabpanel" aria-labelledby="t-prices" hidden>
-<div class="status" id="pstatus">Loading prices…</div>
+<div class="keybar">
+<div class="status" id="pstatus">Loading…</div>
+<form class="keyrow" id="keyForm"><input id="key" type="password" placeholder="Twelve Data API key" autocomplete="off" aria-label="Twelve Data API key"><button type="submit" class="chip">Save key</button><button type="button" class="chip" id="refresh">Refresh</button></form>
+</div>
+<p class="small muted" id="pmsg" aria-live="polite"></p>
 <div class="pgrid">
-<div class="scroll"><table class="stack" id="ptbl"></table></div>
+<div class="scroll"><table id="ptbl"></table></div>
 <aside class="card detail" id="pdetail" aria-live="polite">
 <div class="readout" id="readout"></div>
 <div class="ranges" id="ranges"></div>
@@ -123,12 +129,12 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 </div>
 <details class="learn">
 <summary>How to read this tab</summary>
-<p><b>Price</b> is the latest price in the currency the stock trades in (HKD for Hong Kong, INR for India, and so on). Prices are delayed and refresh about every hour while US markets are open.</p>
-<p><b>1M and 12M</b> are price returns over the last month and year, in that local currency. They leave out dividends, so they understate what a holder actually earned.</p>
+<p><b>Price</b> is the latest daily closing price in the currency the stock trades in (HKD for Hong Kong, INR for India, and so on).</p>
+<p><b>1M and 12M</b> are price returns over the last month and year, in that local currency. They leave out dividends, so for high-paying infrastructure and REIT names they understate what a holder actually earned.</p>
 <p><b>vs world</b> is the 12-month return minus the return of ACWI, an ETF that holds about 2,500 stocks worldwide. A positive number means it beat global stocks; the CFA curriculum calls this excess or active return.</p>
-<p><b>Yield</b> is dividends paid over the last 12 months divided by today's price. Infrastructure and REITs often pay more than the market because their cash flows are steady.</p>
 <p><b>The chart</b> shows growth of 100: both lines start at 100 on the first day of the range, so you can compare the stock with global stocks at a glance.</p>
-<p>Where the data comes from: a free scheduled job on GitHub reads Yahoo Finance's public daily price data and saves it with this site. No account or key is needed. The list of names lives in <code>data/watchlist.json</code>. This is a learning tool, not investment advice.</p>
+<p><b>Where prices come from.</b> Your browser asks <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> directly, using your own free key (sign up at twelvedata.com, then paste the key above). The key is saved only in this browser and is never sent to this site. The free plan allows 8 names a minute and 800 a day, so the first load fills in over about five minutes; after that, prices are kept in this browser for 12 hours. The free plan covers US-listed stocks and ETFs; some names listed abroad (Hong Kong, India, Manila, Madrid, Mexico, Frankfurt) may need a paid plan and will say so. Twelve Data licenses the free plan for personal use, so each visitor uses their own key.</p>
+<p>The list of names lives in <code>data/watchlist.json</code>. This is a learning tool, not investment advice.</p>
 </details>
 </section>
 
@@ -159,7 +165,6 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 
 <script>
 {
-const PRICE_URLS=['https://raw.githubusercontent.com/AJMcBorrough/infrastructure-fund-heat-map/price-data/prices.json','data/prices.json'];
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
@@ -180,26 +185,28 @@ function showTab(t,push){tab=t;for(const k of TABS){$('p-'+k).hidden=k!==t;$('t-
  if(push)history.replaceState(null,'','#'+t+(t==='prices'&&prSel?'/'+prSel:''));if(t==='prices')draw()}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab,true)});
 document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=(TABS.indexOf(tab)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;showTab(TABS[i],true);$('t-'+TABS[i]).focus()});
-readHash();showTab(tab,false);
 
 /* ---------- prices ---------- */
 const RANGES=[['1M',1],['3M',3],['6M',6],['1Y',12]];
-let WL=null,PR=null,bench='ACWI',range='1Y',items=[],pts=[];
+const store={get(k,d){try{const v=localStorage.getItem('rat.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rat.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('rat.'+k)}catch(e){}}};
+const TTL=12*36e5;
+let WL=null,bench='ACWI',range='1Y',items=[],pts=[],key=store.get('key',''),cache=store.get('prices',{}),loading=false,timer=null,lastErr='';
 function backDate(last,months){const d=new Date(last+'T12:00:00');d.setMonth(d.getMonth()-months);return d.toISOString().slice(0,10)}
 function closeOn(v,date){let r=null;for(const x of v){if(x[0]<=date)r=x;else break}return r||v[0]}
 function retOver(v,months){if(!v||v.length<2)return null;const l=v[v.length-1],b=closeOn(v,backDate(l[0],months));if(months===12&&(new Date(l[0])-new Date(v[0][0]))/864e5<350)return null;return(l[1]/b[1]-1)*100}
-function stats(s){const d=PR?.symbols?.[s];const v=d?.closes;if(!v||v.length<2)return null;
- const l=v[v.length-1],p=v[v.length-2],cut=backDate(l[0],12),div=(d.divs||[]).filter(x=>x[0]>cut).reduce((a,x)=>a+x[1],0);
- return{v,cur:d.currency||'',last:l[1],date:l[0],day:(l[1]/p[1]-1)*100,m1:retOver(v,1),m12:retOver(v,12),yld:div?div/l[1]*100:0,ex:d.exchange||''}}
+function stats(s){const d=cache[s];const v=d?.v;if(!v||v.length<2)return null;
+ const l=v[v.length-1],p=v[v.length-2];
+ return{v,cur:d.cur||'',last:l[1],date:l[0],day:(l[1]/p[1]-1)*100,m1:retOver(v,1),m12:retOver(v,12),ex:d.ex||''}}
+function noData(it){const e=cache[it.s]?.err;if(e)return e;if(!key)return'Add a free key above';return loading?'Loading…':'No price yet'}
 function spark(v){const w=v.slice(-66).map(x=>x[1]),mn=Math.min(...w),mx=Math.max(...w),r=mx-mn||1;
  const p=w.map((y,i)=>(i/(w.length-1)*72).toFixed(1)+','+(22-(y-mn)/r*20).toFixed(1)).join(' ');
  return`<svg viewBox="0 0 72 24" aria-hidden="true"><polyline points="${p}" fill="none" stroke="${w[w.length-1]>=w[0]?'var(--up)':'var(--dn)'}" stroke-width="1.5"/></svg>`}
-function renderTable(){const b=stats(bench);let h='<thead><tr><th>Name</th><th class="num">Price</th><th class="num">Today</th><th class="num">1M</th><th class="num">12M</th><th class="num">vs world</th><th class="num">Yield</th><th class="hide-s">3 months</th></tr></thead><tbody>';
- for(const g of WL.groups){h+=`<tr class="gh"><td colspan="8">${esc(g.g)}</td></tr>`;
+function renderTable(){const b=stats(bench);let h='<thead><tr><th>Name</th><th class="num">Price</th><th class="num">Today</th><th class="num hide-s">1M</th><th class="num">12M</th><th class="num hide-s">vs world</th><th class="hide-s">3 months</th></tr></thead><tbody>';
+ for(const g of WL.groups){h+=`<tr class="gh"><td colspan="7">${esc(g.g)}</td></tr>`;
   for(const it of g.items){const s=stats(it.s),rel=s&&b&&s.m12!=null&&b.m12!=null&&it.s!==bench?s.m12-b.m12:null;
    h+=`<tr tabindex="0" data-s="${esc(it.s)}" class="${it.s===prSel?'sel':''}" aria-selected="${it.s===prSel}"><td><div class="tk">${esc(it.s)}</div><div class="nm" title="${esc(it.n)}">${esc(it.n)}</div></td>`+
-   (s?`<td class="num">${fmt(s.last)} <span class="small muted">${esc(s.cur)}</span></td><td class="num ${cls(s.day)}">${pct(s.day)}</td><td class="num ${cls(s.m1)}">${pct(s.m1)}</td><td class="num ${cls(s.m12)}">${pct(s.m12)}</td><td class="num ${cls(rel)}">${it.s===bench?'<span class="small muted">benchmark</span>':pp(rel)}</td><td class="num">${s.yld?fmt(s.yld,1)+'%':'–'}</td><td class="sp hide-s">${spark(s.v)}</td>`
-   :`<td class="num muted" colspan="7">${PR?'No price yet':'Loading…'}</td>`)+'</tr>'}}
+   (s?`<td class="num">${fmt(s.last)} <span class="small muted">${esc(s.cur)}</span></td><td class="num ${cls(s.day)}">${pct(s.day)}</td><td class="num hide-s ${cls(s.m1)}">${pct(s.m1)}</td><td class="num ${cls(s.m12)}">${pct(s.m12)}</td><td class="num hide-s ${cls(rel)}">${it.s===bench?'<span class="small muted">benchmark</span>':pp(rel)}</td><td class="sp hide-s">${spark(s.v)}</td>`
+   :`<td class="small muted" colspan="6">${esc(noData(it))}</td>`)+'</tr>'}}
  $('ptbl').innerHTML=h+'</tbody>'}
 function selItem(){return items.find(x=>x.s===prSel)}
 function renderDetail(){const it=selItem(),s=stats(prSel),b=stats(bench);if(!it)return;
@@ -207,13 +214,13 @@ function renderDetail(){const it=selItem(),s=stats(prSel),b=stats(bench);if(!it)
  let rc='';if(s){const m=RANGES.find(r=>r[0]===range)[1],r1=retOver(s.v,m),r2=it.s!==bench&&b?retOver(b.v,m):null;rc=`<span class="rchg">${range}: <b class="${cls(r1)}">${pct(r1)}</b>${r2!=null?` · world <b class="${cls(r2)}">${pct(r2)}</b>`:''}</span>`}
  $('ranges').innerHTML=RANGES.map(([r])=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===range}">${r}</button>`).join('')+rc;
  const rel=s&&b&&s.m12!=null&&b.m12!=null&&it.s!==bench?s.m12-b.m12:null;
- $('facts').innerHTML=s?`<div class="fact"><b class="${cls(s.m12)}">${pct(s.m12)}</b><span>12-month price return</span></div>`+(it.s!==bench?`<div class="fact"><b class="${cls(rel)}">${pp(rel)}</b><span>vs global stocks (ACWI)</span></div>`:'')+`<div class="fact"><b>${s.yld?fmt(s.yld,1)+'%':'None'}</b><span>dividend yield, last 12 months</span></div>`:'';
+ $('facts').innerHTML=s?`<div class="fact"><b class="${cls(s.m12)}">${pct(s.m12)}</b><span>12-month price return</span></div>`+(it.s!==bench?`<div class="fact"><b class="${cls(rel)}">${pp(rel)}</b><span>vs global stocks (ACWI)</span></div>`:'')+`<div class="fact"><b class="${cls(s.m1)}">${pct(s.m1)}</b><span>1-month price return</span></div>`:'';
  const links=(it.assets||[]).map(id=>{const a=ASSETS.find(x=>x.id===id);return`<a href="${globeLink(id)}">${esc(a?a.name:id)}</a>`}).join(', ');
  $('about').innerHTML=`<dt>What it is</dt><dd>${esc(it.what)}</dd><dt>Why it is on the list</dt><dd>${esc(it.why)}</dd><dt>CFA tie-in</dt><dd>${esc(it.cfa)}</dd>`+(links?`<dt>On the globe</dt><dd>${links}</dd>`:'');
  draw()}
 const svg=$('chart');
 function draw(){if(tab!=='prices')return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const s=stats(prSel),b=prSel!==bench?stats(bench):null;
- if(!s){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="15">${PR?'No price data for this name yet':'Loading prices…'}</text>`;pts=[];$('key').innerHTML='';return}
+ if(!s){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="15">${esc(noData(selItem()||{}))}</text>`;pts=[];$('key').innerHTML='';return}
  const m=RANGES.find(r=>r[0]===range)[1],start=backDate(s.v[s.v.length-1][0],m),w=s.v.filter(x=>x[0]>=start),base=closeOn(s.v,start)[1];
  const ser=w.map(x=>[x[0],x[1]/base*100,x[1]]);let bser=[];
  if(b){const bb=closeOn(b.v,start)[1];bser=b.v.filter(x=>x[0]>=start).map(x=>[x[0],x[1]/bb*100])}
@@ -237,12 +244,32 @@ $('ranges').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if
 function pick(s){prSel=s;renderTable();renderDetail();if(tab==='prices')history.replaceState(null,'','#prices/'+encodeURIComponent(s))}
 $('ptbl').addEventListener('click',e=>{const r=e.target.closest('tr[data-s]');if(r){pick(r.dataset.s);if(matchMedia('(max-width:960px)').matches)$('pdetail').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('ptbl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const r=e.target.closest('tr[data-s]');if(r){e.preventDefault();pick(r.dataset.s);$('ptbl').querySelector(`tr[data-s="${CSS.escape(r.dataset.s)}"]`)?.focus()}}});
-function renderStatus(){const el=$('pstatus');if(!PR){el.innerHTML='<span class="pill">Offline</span> Prices could not be loaded. The other tabs still work.';return}
- const up=new Date(PR.updated),age=(Date.now()-up)/36e5,live=age<30;
- const n=Object.keys(PR.symbols||{}).length,f=(PR.failed||[]).length;
- el.innerHTML=`<span class="pill ${live?'live':''}">${live?'Updated today':'Snapshot'}</span><span>Prices as of <b>${esc(up.toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}))}</b>, delayed, ${n} names${f?`, ${f} missing this run`:''}. Source: Yahoo Finance daily data via a free GitHub job.</span>`}
-async function loadPrices(){for(const u of PRICE_URLS){try{const j=await getJSON(u);if(j&&j.symbols){PR=j;break}}catch(e){}}
- renderStatus();renderTable();renderDetail()}
+function renderStatus(){const el=$('pstatus'),have=items.filter(it=>stats(it.s)).length;
+ if(!key){el.innerHTML=`<span class="pill">No key yet</span><span>Paste a free <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> key to load prices. It stays in this browser.</span>`;return}
+ const t=Math.max(0,...Object.values(cache).map(c=>c.t||0));
+ el.innerHTML=`<span class="pill ${have?'live':''}">${have?'Live':'Waiting'}</span><span>${have} of ${items.length} names priced${t?', fetched '+esc(new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}. Daily closes from Twelve Data.</span>`}
+function tdUrl(syms){return'https://api.twelvedata.com/time_series?interval=1day&outputsize=270&order=asc&symbol='+encodeURIComponent(syms.join(','))+'&apikey='+encodeURIComponent(key)}
+async function fetchBatch(batch){const r=await fetch(tdUrl(batch.map(it=>it.td)));const j=await r.json();
+ if(j.status==='error'&&(j.code===401||j.code===403||j.code===429||batch.length===1&&j.code!==400&&j.code!==404))throw Object.assign(new Error(j.message||'Request refused'),{code:j.code});
+ for(const it of batch){const d=batch.length===1?j:j[it.td];
+  if(d&&d.status==='ok'&&Array.isArray(d.values)&&d.values.length)cache[it.s]={t:Date.now(),cur:d.meta?.currency||'',ex:d.meta?.exchange||'',v:d.values.map(x=>[String(x.datetime).slice(0,10),+x.close]).filter(x=>isFinite(x[1]))};
+  else{const m=d?.message||'No data returned';cache[it.s]={t:Date.now(),err:/plan|upgrade|grow|pro\b|available starting/i.test(m)?'Not on the free plan':'No data: '+m.slice(0,80)}}}
+ store.set('prices',cache)}
+async function loadPrices(force){clearTimeout(timer);renderStatus();if(!key){renderTable();renderDetail();return}
+ const need=items.filter(it=>force||!cache[it.s]||Date.now()-cache[it.s].t>TTL);
+ const first=need.filter(it=>it.s===bench||it.s===prSel),rest=need.filter(it=>!first.includes(it)).sort((a,b)=>(a.intl?1:0)-(b.intl?1:0));
+ const q=[...first,...rest];if(!q.length){$('pmsg').textContent='';renderTable();renderDetail();return}
+ loading=true;renderTable();renderDetail();
+ try{await fetchBatch(q.slice(0,8));lastErr=''}
+ catch(e){loading=false;lastErr=e instanceof TypeError?'Could not reach Twelve Data. Check your connection, or this viewer may block outside data.':e.code===429?'Twelve Data rate limit reached; trying again in a minute.':'Twelve Data said: '+e.message;
+  $('pmsg').textContent=lastErr;renderStatus();renderTable();renderDetail();if(e.code===429)timer=setTimeout(()=>loadPrices(false),61e3);return}
+ const left=q.length-8;loading=left>0;
+ $('pmsg').textContent=left>0?`The free plan allows 8 names a minute: ${left} more will load in about a minute${left>8?', then the rest after that':''}. Leave this tab open.`:'';
+ renderStatus();renderTable();renderDetail();if(left>0)timer=setTimeout(()=>loadPrices(false),61e3)}
+$('key').value=key?'••••••••':'';
+$('key').addEventListener('focus',e=>{if(e.target.value.startsWith('•'))e.target.value=''});
+$('keyForm').addEventListener('submit',e=>{e.preventDefault();const v=$('key').value.trim();if(v&&!v.startsWith('•')){key=v;store.set('key',key);cache={};store.set('prices',cache);$('key').value='••••••••'}loadPrices(false)});
+$('refresh').addEventListener('click',()=>loadPrices(true));
 
 /* ---------- deals ---------- */
 let DEALS=[],dSt='All',dSec='All';
@@ -253,7 +280,7 @@ function renderDeals(){const secs=['All',...new Set(DEALS.map(d=>d.sector))];
  const v=DEALS.filter(d=>(dSt==='All'||d.status===dSt)&&(dSec==='All'||d.sector===dSec)).sort((a,b)=>b.date.localeCompare(a.date));
  const tot=v.reduce((a,d)=>a+(d.usd_bn||0),0),open=v.filter(d=>d.status!=='Closed').length;
  $('dtiles').innerHTML=`<div class="tile"><b>${v.length}</b><span>deals shown</span></div><div class="tile"><b>${bn(tot)}</b><span>disclosed value, US$</span></div><div class="tile"><b>${open}</b><span>not yet closed</span></div>`;
- $('dtbl').innerHTML='<thead><tr><th>Date</th><th>Deal</th><th>Buyer</th><th>Seller</th><th class="num">Value</th><th>Status</th><th>Source</th></tr></thead><tbody>'+v.map(d=>`<tr><td class="small" style="white-space:nowrap">${esc(dateTxt(d.date))}</td><td><b>${esc(d.name)}</b><div class="small muted">${esc(d.sector)} · ${esc(d.sub)} · ${esc(d.country==='United States of America'?'United States':d.country)}</div>${(d.assets||[]).map(id=>`<a class="small" href="${globeLink(id)}">See on globe</a>`).join(' ')}</td><td class="small">${esc(d.buyer)}</td><td class="small">${esc(d.seller)||'<span class="muted">Not on source page</span>'}</td><td class="num"><b>${bn(d.usd_bn)}</b><div class="small muted" style="white-space:normal;max-width:22ch;margin-left:auto">${esc(d.value_text)}</div></td><td><span class="st st-${esc(d.status)}">${esc(d.status)}</span>${d.next?`<div class="small muted">${esc(d.next)}</div>`:''}</td><td class="small">${safeUrl(d.source)?`<a href="${esc(d.source)}" rel="noopener" target="_blank">Link</a>`:''}</td></tr>`).join('')+'</tbody>';
+ $('dtbl').innerHTML='<thead><tr><th>Date</th><th>Deal</th><th>Buyer</th><th>Seller</th><th class="num">Value</th><th>Status</th><th>Source</th></tr></thead><tbody>'+v.map(d=>`<tr><td class="small" style="white-space:nowrap">${esc(dateTxt(d.date))}</td><td><b>${esc(d.name)}</b><div class="small muted">${esc(d.sector)} · ${esc(d.sub)} · ${esc(d.country==='United States of America'?'United States':d.country)}</div>${(d.assets||[]).map(id=>`<a class="small" href="${globeLink(id)}">See on globe</a>`).join(' ')}</td><td class="small">${esc(d.buyer)}</td><td class="small">${esc(d.seller)||'<span class="muted">Not on source page</span>'}</td><td class="num"><b>${d.usd_bn==null&&d.value_short?esc(d.value_short):bn(d.usd_bn)}</b><div class="small muted" style="white-space:normal;max-width:22ch;margin-left:auto">${esc(d.value_text)}</div></td><td><span class="st st-${esc(d.status)}">${esc(d.status)}</span>${d.next?`<div class="small muted">${esc(d.next)}</div>`:''}</td><td class="small">${safeUrl(d.source)?`<a href="${esc(d.source)}" rel="noopener" target="_blank">Link</a>`:''}</td></tr>`).join('')+'</tbody>';
  if(!v.length)$('dtbl').innerHTML='<tbody><tr><td class="empty">No deals match these filters.</td></tr></tbody>'}
 $('dstatus').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){dSt=b.dataset.st;renderDeals()}});
 $('dsector').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b){dSec=b.dataset.sec;renderDeals()}});
@@ -288,13 +315,14 @@ function renderStages(){chips($('scat'),'Asset',CATS.map(c=>c[1]),CATS.find(c=>c
 $('scat').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){sCat=CATS.find(c=>c[1]===b.dataset.cat)[0];renderStages()}});
 
 /* ---------- load ---------- */
+readHash();showTab(tab,false);
 (async()=>{
  const [wl,deals,funds,assets]=await Promise.all(['data/watchlist.json','data/deals.json','data/fund_closes.json','data/assets.json'].map(u=>getJSON(u).catch(e=>{console.error(e);return null})));
  WL=wl||{groups:[]};bench=WL.benchmark||'ACWI';items=WL.groups.flatMap(g=>g.items);if(!items.some(x=>x.s===prSel))prSel=items[0]?.s||null;
  ASSETS=assets?.assets||[];DEALS=deals?.deals||[];FUNDS=funds?.funds||[];
  $('dnote').textContent=deals?`Deals log as of ${dateTxt(deals.as_of)}. Values are as each source states them; "bn" is billions of US dollars unless noted.`:'The deals file could not be loaded.';
  renderTable();renderDetail();renderDeals();renderFunds();renderStages();
- await loadPrices();setInterval(loadPrices,15*60e3);
+ loadPrices(false);
 })();
 addEventListener('hashchange',()=>{readHash();showTab(tab,false);if(prSel&&items.length)pick(prSel)});
 }

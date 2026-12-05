@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-05 (tracker page)
+- New page `tracker.html` with four tabs: Listed prices, Deals log, Fund closes, Project stages. The globe and the tracker link to each other, and `index.html#asset=<id>` now opens the globe on that asset.
+- New data files: `data/watchlist.json` (33 listed stocks and ETFs, each linked to globe assets where relevant), `data/deals.json` (11 deals, each with a source link), `data/fund_closes.json` (11 fund closes, each with a source link).
+- Prices load in the visitor's browser from Twelve Data with their own free key (kept only in that browser). No prices are stored in the repo and none are made up.
+
 ## 2026-12-05 (bolder funding lines)
 - Funding lines are darker and thicker: US navy blue, Europe deep purple, China dark red, each with a thin white edge so they stand out over ocean and land.
 

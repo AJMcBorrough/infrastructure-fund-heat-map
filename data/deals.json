@@ -15,7 +15,8 @@
    "status": "Pending",
    "next": "Unitholder vote, court approval and competition clearance; close expected in the first half of 2027",
    "source": "https://www.buyoutdesk.com/deals/axia-real-assets-to-take-plaza-retail-reit-private-2026-11-30",
-   "assets": []
+   "assets": [],
+   "value_short": "C$1.3bn"
   },
   {
    "date": "2026-11",
@@ -111,7 +112,7 @@
    "date": "2025-11",
    "name": "Sizewell C nuclear plant financing",
    "buyer": "UK government, La Caisse, Centrica, EDF, Amber Infrastructure and lenders",
-   "seller": "",
+   "seller": "Not a sale (new financing)",
    "usd_bn": 50.0,
    "value_text": "About $50bn financing package",
    "sector": "Energy",
