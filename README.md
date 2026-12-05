@@ -1,0 +1,63 @@
+# Infrastructure Fund Heat Map
+
+A spinning globe of the world's biggest real assets: transport and infrastructure (Chinese-led and everyone else), real estate, and the art market. Each dot is one project, deal or market, colored hot to cold, with the owners behind it, the main driver, a CFA tie-in, and whether a secondaries angle exists.
+
+Built by AJ McBorrough as a learning project on real assets. All data comes from free public sources, with a link for every checked figure.
+
+## Run it
+
+It is a static site with no build step.
+
+- Open it locally: `python3 -m http.server` in this folder, then visit http://localhost:8000 (opening `index.html` straight from disk will not load the data files).
+- Publish it: GitHub Pages from the `main` branch, root folder. Pages on a private repository needs a paid GitHub plan; on the free plan, make the repository public first.
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The whole page: globe (d3 v7 from cdnjs), filters, why card, table |
+| `data/assets.json` | The data. **This is the source of truth.** Edit it directly |
+| `data/countries.json` | Country outlines (Natural Earth 1:110m via world-atlas). Do not edit |
+| `scripts/make_assets.py` | The one-time seed script that built the first version of `assets.json`. Do not rerun it: it would overwrite later edits |
+| `scripts/topo2geo.py` | Converts world-atlas TopoJSON to `countries.json` |
+| `CHANGELOG.md` | Dated log of data changes |
+| `AGENTS.md` | Rules for AI tools (Claude, ChatGPT/Codex) working in this repo |
+
+## Data fields (`data/assets.json`)
+
+Top level: `{"as_of": "YYYY-MM-DD", "note": "...", "assets": [ ... ]}`
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Short unique slug |
+| `name` | Display name |
+| `cat` | `infra` (transport and infrastructure), `re` (real estate) or `art` (art market) |
+| `led` | `china` for Chinese-led, `other` for everyone else |
+| `sub` | Type, e.g. Port, Rail, Airport, Energy, Data center, Residential, Auctions and dealers |
+| `region` | One of: North America, Latin America, Europe, Middle East, Africa, South Asia, East Asia, Southeast Asia, Oceania |
+| `country` | Must match a `name` in `countries.json` to shade the country (e.g. `United States of America`). Small places such as Singapore are not in the outline file; their dots still show |
+| `lon`, `lat` | Dot position |
+| `usd_bn` | Size in US$ billions, or `null` if not known in dollars |
+| `value_text` | Size as the source states it, in words |
+| `stage` | Planning, Under construction, Operating, Stalled, and so on |
+| `backer` | Short description of who is behind it |
+| `heat` | `hot`, `neutral` or `cold`: a judgment from recent news, not a model yet |
+| `driver` | One of: Trade route shift, Energy transition, AI and data demand, Interest rates, Policy or subsidy, Geopolitics, Tourism and wealth, Distress or forced sale |
+| `note` | One or two plain sentences for a beginner |
+| `cfa` | The CFA topic it illustrates |
+| `source` | https link for the size figure |
+| `verified` | `true` only if the `source` page states the figure |
+| `owners` | Owners or sponsors, with stakes where public |
+| `owners_source` | https link for the owners |
+| `owners_verified` | `true` only if that page names them |
+| `lps` | Major limited partners in the owning fund, only where a public disclosure names them; else `""` |
+| `sec` | `true` if part of the asset is held through private funds |
+| `secondary` | One or two sentences on the secondaries angle |
+
+## Rules
+
+1. Free public sources only. Never invent a number, owner or investor.
+2. Set `verified` or `owners_verified` to `true` only after opening a page that states the fact.
+3. Mark general patterns as general, not as known facts.
+4. Keep `data/assets.json` valid JSON. Check with `python3 -m json.tool data/assets.json > /dev/null`.
+5. Log every data change in `CHANGELOG.md`.

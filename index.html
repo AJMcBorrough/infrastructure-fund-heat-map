@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Assets Globe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a graphics-desk briefing, calm and exact, for a beginner analyst building a portfolio piece
+   IDEA: a globe you spin like a desk globe, with places running hot or cold like a weather map
+   PICTURE: the globe itself, countries shaded by heat, one small dot per asset, Belt and Road lines only for Chinese-led
+   COLOUR and TYPE: quiet sea and land, one diverging scale red hot to blue cold; Archivo + Inter
+   LAYOUT: modest title, globe with the why card beside it, the full table below */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f7,#0b1317);--sea:light-dark(#dfeaee,#10222b);--land:light-dark(#cfd7d5,#2a3a40);--edge:light-dark(#f5f7f7,#0b1317);--grat:light-dark(#c9d8dd,#1a3039);
+--ink:light-dark(#11201f,#e7eeee);--mute:light-dark(#52615e,#9fb0ae);--line:light-dark(#d5dddc,#24343a);--card:light-dark(#ffffff,#122127);
+--hot:#e0502b;--warm:#efa07c;--mid:light-dark(#a9b4b1,#5b6c71);--cool:#8db6e2;--cold:#2c74c9;--flow:light-dark(#7a1d10,#ffb199);--focus:#2c74c9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px}h3{font-size:18px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+.controls{display:flex;flex-direction:column;gap:10px;margin:18px 0 14px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grp>span{font-size:13px;color:var(--mute);width:64px}
+button{font:500 14px Inter,sans-serif;color:var(--ink)}
+.chip{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,tr:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+.globebox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+#globe{display:block;width:100%;aspect-ratio:1/1;max-height:76vh;margin:0 auto;touch-action:none;cursor:grab}
+#globe:active{cursor:grabbing}
+#globe .sphere{fill:var(--sea)}#globe .grat{fill:none;stroke:var(--grat);stroke-width:.6}
+#globe .c{fill:var(--land);stroke:var(--edge);stroke-width:.5;cursor:pointer}
+#globe .c.sel{stroke:var(--ink);stroke-width:1.4}
+#globe .arc{fill:none;stroke:var(--flow);stroke-width:1.2;stroke-opacity:.7;stroke-dasharray:3 3}
+#globe .pt{stroke:var(--card);stroke-width:1;cursor:pointer}#globe .pt.sel{stroke:var(--ink);stroke-width:2.6}
+.zoom{position:absolute;right:18px;top:18px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);padding:8px 6px 2px}
+.legend svg{vertical-align:-3px;margin-right:4px}
+.ramp{display:inline-flex;height:10px;width:120px;border-radius:5px;overflow:hidden;vertical-align:-1px;margin:0 6px}.ramp i{flex:1}
+.why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.why dl{margin:12px 0 0}.why dt{font-size:13px;color:var(--mute);margin-top:12px}.why dd{margin:2px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;margin:8px 6px 0 0;background:var(--sea)}
+.heat-hot{background:var(--hot);color:#fff}.heat-cold{background:var(--cold);color:#fff}.heat-neutral{background:var(--mid);color:var(--ink)}
+.val{font:700 26px/1.15 Archivo,sans-serif;margin-top:10px}
+.muted{color:var(--mute)}.small{font-size:13px}
+a{color:light-dark(#1f5fa8,#8fc0f5)}
+.todo{color:light-dark(#8a5a00,#f3c66b);font-weight:600}
+ul.mini{margin:8px 0 0;padding-left:18px}ul.mini li{margin:2px 0}
+.mini button{background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;border-bottom:1px solid var(--line);padding:8px}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.status{font-size:14px;color:var(--mute);padding:40px 0;text-align:center}
+.scroll{overflow-x:auto}
+@media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<h1>Where the world's biggest real assets are heating up</h1>
+<p class="lede">The largest transport and infrastructure projects, real estate and art markets in every region, whoever is behind them. Drag to spin the globe, scroll or pinch to zoom, and click a dot for the why.</p>
+<p class="small muted" id="asof"></p>
+<div class="controls">
+<div class="grp" id="cats"><span>Show</span></div>
+<div class="grp" id="leds"><span>Led by</span></div>
+<div class="grp" id="extra"><span>Owners</span><button class="chip" id="secbtn" aria-pressed="false">Held by private funds (secondaries angle)</button></div>
+<div class="grp" id="regions"><span>Fly to</span></div>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="stage">
+<div class="globebox">
+<svg id="globe" role="img" aria-label="Globe of real asset projects shaded hot to cold"></svg>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zreset" aria-label="Reset view" style="font-size:15px">⟲</button></div>
+<div class="legend" id="legend"></div>
+<p class="status" id="status">Loading the globe…</p>
+</div>
+<aside class="why" id="why" aria-live="polite"></aside>
+</div>
+
+<section style="margin-top:34px">
+<h2>All assets in view</h2>
+<p class="small muted">Sorted by region. "Checked" means the figure was confirmed on the linked page; "to verify" items are next on the research list. Hot and cold are a first judgment from recent news, not a model yet.</p>
+<div class="scroll"><table class="stack" id="tbl"></table></div>
+</section>
+<section style="margin-top:34px;border-top:1px solid var(--line);padding-top:18px;max-width:72ch">
+<h2>About</h2>
+<p>Built by AJ McBorrough as a learning project on real assets: where infrastructure, real estate and art money is going around the world, and why. Each asset links to the free public source its figures come from, and a research agent checks and updates the data every week.</p>
+<p class="small muted">Hot and cold labels are a judgment from recent news, not investment advice.</p>
+</section>
+</div></main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const CATS=[['all','All'],['infra','Infrastructure and transport'],['re','Real estate'],['art','Art market']];
+const LEDS=[['all','Everyone'],['other','Not Chinese-led'],['china','Chinese-led']];
+const CATNAME=Object.fromEntries(CATS);
+const REGIONS={'North America':[-98,40],'Latin America':[-68,-12],'Europe':[12,50],'Middle East':[45,26],'Africa':[20,2],'South Asia':[78,20],'East Asia':[122,34],'Southeast Asia':[110,5],'Oceania':[140,-27]};
+const BEIJING=[116.4,39.9];
+const HEATV={hot:1,neutral:0,cold:-1};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
+const heatCol=h=>h==='hot'?'var(--hot)':h==='cold'?'var(--cold)':'var(--mid)';
+const shade=v=>v==null?'var(--land)':v>=.6?'var(--hot)':v>=.2?'var(--warm)':v>-.2?'var(--mid)':v>-.6?'var(--cool)':'var(--cold)';
+let assets=[],world=null,cat='all',led='all',secOnly=false,sel=null;
+if(!window.d3){$('#status').textContent='The globe library could not load. Check your connection and reload.';}
+else init();
+
+async function init(){
+ try{
+  const [w,a]=await Promise.all([fetch('data/countries.json').then(r=>{if(!r.ok)throw new Error('countries '+r.status);return r.json()}),fetch('data/assets.json').then(r=>{if(!r.ok)throw new Error('assets '+r.status);return r.json()})]);
+  world=w;assets=(a.assets||[]).filter(x=>isFinite(+x.lon)&&isFinite(+x.lat));
+  $('#asof').textContent=`Data as of ${a.as_of||'?'} · ${assets.length} assets · ${assets.filter(x=>x.verified).length} figures checked against a source so far.`;
+  $('#status').remove();
+ }catch(e){$('#status').textContent='Could not load the data: '+e.message;return}
+ setupControls();setupGlobe();renderAll();
+}
+
+function setupControls(){
+ $('#cats').insertAdjacentHTML('beforeend',CATS.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===cat}">${esc(n)}</button>`).join(''));
+ $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;$('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;renderAll()});
+ $('#leds').insertAdjacentHTML('beforeend',LEDS.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===led}">${esc(n)}</button>`).join(''));
+ $('#leds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;led=b.dataset.k;$('#leds').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;renderAll()});
+ $('#secbtn').addEventListener('click',e=>{secOnly=!secOnly;e.currentTarget.setAttribute('aria-pressed',secOnly);sel=null;renderAll()});
+ $('#regions').insertAdjacentHTML('beforeend',Object.keys(REGIONS).map(r=>`<button class="chip" data-r="${esc(r)}">${esc(r)}</button>`).join(''));
+ $('#regions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;sel={type:'r',r};fly(REGIONS[r],2);drawWhy()});
+ $('#legend').innerHTML=`<span>Cold<span class="ramp"><i style="background:var(--cold)"></i><i style="background:var(--cool)"></i><i style="background:var(--mid)"></i><i style="background:var(--warm)"></i><i style="background:var(--hot)"></i></span>Hot</span><span>Each dot is one project, deal or market. Lines from Beijing appear when you pick Chinese-led.</span>`;
+}
+
+let svg,proj,path,base,size,zoomB,lastT={x:0,y:0},spin=true,gC,gA,gP;
+function setupGlobe(){
+ svg=d3.select('#globe');
+ svg.append('path').attr('class','sphere');
+ svg.append('path').attr('class','grat').datum(d3.geoGraticule10());
+ gC=svg.append('g');gA=svg.append('g');gP=svg.append('g');
+ proj=d3.geoOrthographic().rotate([-20,-18]).precision(.5);path=d3.geoPath(proj);
+ gC.selectAll('path').data(world.features).join('path').attr('class','c').on('click',(e,d)=>{e.stopPropagation();sel={type:'c',n:d.properties.name};drawCountries();drawPoints();drawWhy()}).append('title').text(d=>d.properties.name);
+ zoomB=d3.zoom().scaleExtent([.9,10]).on('start',()=>{spin=false}).on('zoom',e=>{
+  const t=e.transform;
+  if(e.sourceEvent&&e.sourceEvent.type!=='wheel'){const dx=t.x-lastT.x,dy=t.y-lastT.y,r=proj.rotate(),f=180/Math.PI/proj.scale();proj.rotate([r[0]+dx*f,Math.max(-85,Math.min(85,r[1]-dy*f)),r[2]])}
+  lastT={x:t.x,y:t.y};proj.scale(base*t.k);redraw()});
+ svg.call(zoomB).on('dblclick.zoom',null);
+ svg.on('click',()=>{if(sel){sel=null;drawCountries();drawPoints();drawWhy()}});
+ const size0=()=>{const w=svg.node().clientWidth;const h=svg.node().clientHeight||w;size=Math.min(w,h);svg.attr('viewBox',`0 0 ${w} ${h}`);proj.translate([w/2,h/2]);const k=base?proj.scale()/base:1;base=size/2-8;proj.scale(base*k);redraw()};
+ const ro=new ResizeObserver(size0);ro.observe(svg.node());size0();
+ $('#zin').onclick=()=>{spin=false;svg.transition().duration(300).call(zoomB.scaleBy,1.6)};
+ $('#zout').onclick=()=>{spin=false;svg.transition().duration(300).call(zoomB.scaleBy,1/1.6)};
+ $('#zreset').onclick=()=>{sel=null;svg.transition().duration(300).call(zoomB.scaleTo,1);fly([20,18],1);drawWhy()};
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){const timer=d3.timer(()=>{if(!spin){timer.stop();return}const r=proj.rotate();proj.rotate([r[0]+.12,r[1],r[2]]);redraw()})}
+}
+function fly(lonlat,k){
+ spin=false;const r0=proj.rotate(),r1=[-lonlat[0],-lonlat[1],0];
+ let d=r1[0]-r0[0];d=((d+540)%360)-180;const ip=d3.interpolate([r0[0],r0[1]],[r0[0]+d,r1[1]]);
+ d3.transition().duration(1000).tween('fly',()=>t=>{const v=ip(t);proj.rotate([v[0],v[1],0]);redraw()});
+ if(k)svg.transition().duration(1000).call(zoomB.scaleTo,k);
+}
+const visible=()=>assets.filter(a=>(cat==='all'||a.cat===cat)&&(led==='all'||a.led===led)&&(!secOnly||a.sec));
+function countryHeat(){const m={};for(const a of visible()){(m[a.country]=m[a.country]||[]).push(HEATV[a.heat]??0)}const o={};for(const k in m)o[k]=m[k].reduce((x,y)=>x+y,0)/m[k].length;return o}
+function redraw(){
+ svg.select('.sphere').attr('d',path({type:'Sphere'}));svg.select('.grat').attr('d',path);
+ gC.selectAll('path').attr('d',path);
+ gA.selectAll('path').attr('d',path);
+ const c=proj.invert(proj.translate());
+ gP.selectAll('circle').attr('transform',d=>{const p=proj([d.lon,d.lat]);return p?`translate(${p[0]},${p[1]})`:null}).attr('display',d=>c&&d3.geoDistance([d.lon,d.lat],c)<1.55?null:'none');
+}
+function drawCountries(){const h=countryHeat();gC.selectAll('path').style('fill',d=>shade(h[d.properties.name])).classed('sel',d=>sel&&sel.type==='c'&&sel.n===d.properties.name)}
+function drawPoints(){
+ const v=visible();
+ gA.selectAll('path').data((led==='china'?v.filter(a=>a.led==='china'):[]),d=>d.id).join('path').attr('class','arc').datum(d=>({type:'LineString',coordinates:[BEIJING,[d.lon,d.lat]]}));
+ gP.selectAll('circle').data(v,d=>d.id).join(en=>en.append('circle').attr('class','pt').attr('tabindex',0).on('click',(e,d)=>{e.stopPropagation();sel={type:'a',id:d.id};drawPoints();drawCountries();drawWhy()}).on('keydown',(e,d)=>{if(e.key==='Enter'){sel={type:'a',id:d.id};drawPoints();drawWhy()}}).call(s=>s.append('title')))
+  .attr('r',d=>sel&&sel.type==='a'&&sel.id===d.id?7:4.5)
+  .style('fill',d=>heatCol(d.heat)).classed('sel',d=>sel&&sel.type==='a'&&sel.id===d.id).select('title').text(d=>d.name);
+ redraw();
+}
+function itemCard(a){
+ const src=safeUrl(a.source);
+ return `<h3>${esc(a.name)}</h3><div class="small muted">${esc(a.country)} · ${esc(a.region)} · ${esc(CATNAME[a.cat])} · ${esc(a.sub)}${a.led==='china'?' · Chinese-led':''}</div>
+ <div class="val">${esc(a.value_text)}</div>
+ <span class="tag heat-${esc(a.heat)}">${esc(a.heat==='neutral'?'Neutral':a.heat==='hot'?'Hot':'Cold')}</span><span class="tag">${esc(a.stage)}</span>
+ <dl><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd><dt>CFA link</dt><dd>${esc(a.cfa)}</dd>
+ <dt>Source</dt><dd>${a.verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Checked source</a>`:src?`<span class="todo">To verify.</span> <a href="${esc(src)}" target="_blank" rel="noopener">Lead source</a>`:'<span class="todo">To verify.</span> Next on the research list.'}</dd></dl>`;
+}
+function listBtns(list){return `<ul class="mini">${list.map(a=>`<li><span class="dot" style="background:${heatCol(a.heat)}"></span><button data-id="${esc(a.id)}">${esc(a.name)}</button></li>`).join('')}</ul>`}
+function drawWhy(){
+ const w=$('#why'),v=visible();
+ if(sel&&sel.type==='a'){const a=assets.find(x=>x.id===sel.id);if(a){w.innerHTML=itemCard(a);return}}
+ if(sel&&sel.type==='c'){const l=v.filter(a=>a.country===sel.n);w.innerHTML=`<h3>${esc(sel.n)}</h3>`+(l.length?`<p class="muted small">${l.length} asset${l.length>1?'s':''} in view</p>`+listBtns(l):'<p class="muted">Nothing tracked here yet in this view.</p>');return}
+ if(sel&&sel.type==='r'){const l=v.filter(a=>a.region===sel.r);w.innerHTML=`<h3>${esc(sel.r)}</h3><p class="muted small">${l.length} assets · ${l.filter(a=>a.heat==='hot').length} hot · ${l.filter(a=>a.heat==='cold').length} cold</p>`+listBtns(l);return}
+ const hot=v.filter(a=>a.heat==='hot'),cold=v.filter(a=>a.heat==='cold');
+ w.innerHTML=`<h3>${esc(CATNAME[cat]==='All'?'Everything tracked':CATNAME[cat])}</h3><p class="muted small">${v.length} assets across ${new Set(v.map(a=>a.region)).size} regions. Pick a region to fly there, or click any dot.</p><dl><dt>Hot right now</dt><dd>${listBtns(hot.slice(0,6))}</dd><dt>Cold right now</dt><dd>${listBtns(cold.slice(0,6))}</dd></dl>`;
+}
+$('#why').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(!b)return;pickId(b.dataset.id)});
+function pickId(id){const a=assets.find(x=>x.id===id);if(!a)return;sel={type:'a',id};fly([a.lon,a.lat],Math.max(2.2,d3.zoomTransform(svg.node()).k));drawPoints();drawCountries();drawWhy()}
+function drawTable(){
+ const order=Object.keys(REGIONS),v=[...visible()].sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)||a.cat.localeCompare(b.cat)||(b.usd_bn||0)-(a.usd_bn||0));
+ $('#tbl').innerHTML=`<thead><tr><th>Asset</th><th>Region</th><th>Type</th><th>Size</th><th>Stage</th><th>Checked</th></tr></thead><tbody>`+v.map(a=>`<tr tabindex="0" data-id="${esc(a.id)}"><td><span class="dot" style="background:${heatCol(a.heat)}"></span>${esc(a.name)}<div class="small muted">${esc(a.country)}</div></td><td>${esc(a.region)}</td><td>${esc(CATNAME[a.cat])}${a.led==='china'?'<div class="small muted">Chinese-led</div>':''}</td><td>${esc(a.value_text)}</td><td>${esc(a.stage)}</td><td>${a.verified&&safeUrl(a.source)?`<a href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener">Checked</a>`:'<span class="todo">To verify</span>'}</td></tr>`).join('')+'</tbody>';
+}
+$('#tbl').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr[data-id]');if(!r)return;pickId(r.dataset.id);$('#globe').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#tbl').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr[data-id]');if(r)pickId(r.dataset.id)}});
+function renderAll(){drawCountries();drawPoints();drawWhy();drawTable()}
+}
+</script>
+</body>
+</html>
