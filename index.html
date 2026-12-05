@@ -71,7 +71,11 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 .country-detail-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .country-detail-header h2{margin:0}
 #country-detail figure{margin:0 0 22px}
-#country-detail figure img,#country-detail figure canvas{display:block;width:100%;height:auto;border-radius:10px}
+#country-detail figure img,#country-detail figure canvas,#country-detail .figure-frame svg{display:block;width:100%;height:auto;border-radius:10px}
+#country-detail .figure-frame{position:relative;aspect-ratio:16/10;background:#0f2f45;border-radius:10px;overflow:hidden}
+#country-detail .figure-frame img{width:100%;height:100%;object-fit:cover}
+#country-detail .render-badge{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:999px;background:#0d1f2bcc;color:#fff4d9;font:600 12px system-ui;letter-spacing:.02em}
+#country-detail figcaption .chip{margin-top:6px}
 #country-detail figcaption{font-size:.8rem;margin-top:6px;color:var(--ink)}
 #country-detail details{border-top:1px solid var(--edge);padding:.7rem 0}
 #country-detail summary{cursor:pointer;font-weight:600}
@@ -127,9 +131,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 <script src="data/country-scene-terrain.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="country-scenes.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-<script src="miniatures.js"></script>
-<script src="miniature-terrain.js"></script>
+<script src="art/dioramas/index.js"></script>
 <script>
 {
 const CATS=[['all','All'],['infra','Infrastructure and transport'],['re','Real estate'],['art','Art market']];
@@ -337,7 +339,6 @@ function itemCard(a){
 }
 function listBtns(list){return `<ul class="mini">${list.map(a=>`<li><span class="dot" style="background:${heatCol(a.heat)}"></span><button data-id="${esc(a.id)}">${esc(a.name)}</button></li>`).join('')}</ul>`}
 let detailedWorld, detailedTerrain, sceneResources;
-const miniatureFrames=new Map();
 
 function loadSceneResources(){
  if(sceneResources)return sceneResources;
@@ -376,41 +377,66 @@ function renderCountryDetail(name){
  renderMappedTerrain(name,records,body);
 }
 function renderMappedTerrain(name,records,container){
- const sceneWorld=detailedWorld||world;
- const feature=sceneWorld.features.find(f=>f.properties.name===name)||world.features.find(f=>f.properties.name===name);
+ const diorama=(typeof countryDioramas!=='undefined')?countryDioramas[name]:null;
  const figure=document.createElement('figure');
- const scene=makeCountryScene(d3,feature,records,detailedTerrain||terrainSource,sceneWorld);
- scene.setAttribute('aria-label',name+' infrastructure scene');
- figure.append(scene);
+ figure.className='country-figure';
  const caption=document.createElement('figcaption');
- caption.textContent='Loading satellite imagery and terrain…';
- figure.append(caption);
+ const frame=document.createElement('div');
+ frame.className='figure-frame';
+ figure.append(frame,caption);
  container.prepend(figure);
- loadSceneResources().then(()=>{
-  if(!figure.isConnected)return null;
-  const geometry=detailedWorld||world;
-  const country=geometry.features.find(f=>f.properties.name===name)||feature;
-  if(!miniatureFrames.has(name)){
-   miniatureFrames.set(name,makeCountryMiniature(d3,country,records,detailedTerrain||terrainSource,geometry)
-    .then(image=>{if(!image)miniatureFrames.delete(name);return image})
-    .catch(()=>{miniatureFrames.delete(name);return null}));
-  }
-  return miniatureFrames.get(name);
- }).then(frame=>{
-  if(!figure.isConnected)return;
-  if(frame){
-   const image=frame.cloneNode();
-   image.width=1440;image.height=932;
-   scene.replaceWith(image);
-   caption.replaceChildren('Mapped borders and illustrative infrastructure. Terrain: ');
-   const source=document.createElement('a');
-   source.href='https://www.mapzen.com/blog/terrain-tile-service/';
-   source.textContent='Mapzen Terrain Tiles';
-   const imagery=document.createElement('a');
-   imagery.href='https://www.earthdata.nasa.gov/data/projects/gibs';
-   imagery.textContent='NASA Blue Marble imagery';
-   caption.append(source,' · ',imagery,'.');
-  }else caption.textContent='Mapped terrain and borders. The 3D scene is unavailable in this browser.';
+ let mapped=null;
+ function showMapped(){
+  const sceneWorld=detailedWorld||world;
+  const feature=sceneWorld.features.find(f=>f.properties.name===name)||world.features.find(f=>f.properties.name===name);
+  const scene=makeCountryScene(d3,feature,records,detailedTerrain||terrainSource,sceneWorld);
+  scene.setAttribute('aria-label',name+' mapped terrain, borders and project locations');
+  return scene;
+ }
+ function mappedCaption(){
+  caption.replaceChildren('Mapped terrain view: country borders, terrain and the recorded project locations. Borders: ');
+  const ne=document.createElement('a');ne.href='https://www.naturalearthdata.com/';ne.textContent='Natural Earth';ne.target='_blank';ne.rel='noopener';
+  caption.append(ne,'.');
+ }
+ if(!diorama){
+  frame.append(showMapped());mappedCaption();
+  loadSceneResources().then(()=>{if(figure.isConnected){frame.replaceChildren(showMapped())}});
+  return;
+ }
+ const image=new Image();
+ image.src=diorama.file;image.width=1600;image.height=1000;image.decoding='async';
+ image.alt=`Rendered miniature of ${name}, built on mapped borders, coastline and elevation`;
+ const badge=document.createElement('span');badge.className='render-badge';badge.textContent='Rendered miniature';
+ frame.append(image,badge);
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='chip';toggle.textContent='View mapped terrain';
+ toggle.setAttribute('aria-pressed','false');
+ function miniCaption(){
+  caption.replaceChildren();
+  const p=document.createElement('span');
+  p.textContent=diorama.shown.length?`Shown as models: ${diorama.shown.join(', ')}. `:'No project in this country has a single site to model at this scale. ';
+  caption.append(p);
+  if(diorama.report.length){const r=document.createElement('span');r.textContent=`In the report only: ${diorama.report.join(', ')}. `;caption.append(r)}
+  if(diorama.inset){const i=document.createElement('span');i.textContent=`The corner inset is a close-up of ${diorama.inset}. `;caption.append(i)}
+  const c=document.createElement('span');c.className='muted';
+  c.append('Models are enlarged to about 5% of the frame so they read at country scale. Borders and coastline: ');
+  const ne=document.createElement('a');ne.href='https://www.naturalearthdata.com/';ne.textContent='Natural Earth';
+  const el=document.createElement('a');el.href='https://registry.opendata.aws/terrain-tiles/';el.textContent='Terrain Tiles';
+  const wc=document.createElement('a');wc.href='https://esa-worldcover.org/';wc.textContent='ESA WorldCover 2021 and Sentinel-2 composite (contains modified Copernicus Sentinel data)';
+  for(const x of [ne,el,wc]){x.target='_blank';x.rel='noopener'}
+  c.append(ne,'. Elevation: ',el,'. Surface: ',wc,'. Rendered in Blender.');
+  caption.append(c,' ',toggle);
+ }
+ miniCaption();
+ toggle.addEventListener('click',()=>{
+  const on=toggle.getAttribute('aria-pressed')!=='true';
+  toggle.setAttribute('aria-pressed',String(on));
+  toggle.textContent=on?'View rendered miniature':'View mapped terrain';
+  if(on){
+   mapped=mapped||showMapped();
+   frame.replaceChildren(mapped);
+   mappedCaption();caption.append(' ',toggle);
+   loadSceneResources().then(()=>{if(toggle.getAttribute('aria-pressed')==='true'&&figure.isConnected){mapped=showMapped();frame.replaceChildren(mapped)}});
+  }else{frame.replaceChildren(image,badge);miniCaption()}
  });
 }
 function openCountryDetail(name){

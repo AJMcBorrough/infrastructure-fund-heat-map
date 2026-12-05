@@ -1,0 +1,1103 @@
+[
+ {
+  "country": "Angola",
+  "rendered": true,
+  "file": "art/dioramas/angola.webp",
+  "frame_km": 2168,
+  "vertical_exaggeration": 32.6,
+  "model_unit_km": 119.3,
+  "models": [
+   {
+    "id": "lobito",
+    "kind": "rail",
+    "notes": [
+     "bearing from Lobito to Luau",
+     "section centred 60 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 775.0,
+  "inset": null
+ },
+ {
+  "country": "Australia",
+  "rendered": true,
+  "file": "art/dioramas/australia.webp",
+  "frame_km": 5501,
+  "vertical_exaggeration": 40.0,
+  "model_unit_km": 302.6,
+  "models": [
+   {
+    "id": "wsi",
+    "kind": "airport",
+    "notes": [
+     "bearing from runway 05/23",
+     "moved 121.0 km inland to keep the footprint on mapped land"
+    ]
+   },
+   {
+    "id": "darwin",
+    "kind": "port",
+    "notes": [
+     "quay set on the mapped shore 15.1 km from the record point"
+    ]
+   },
+   {
+    "id": "snowy2",
+    "kind": "dam",
+    "notes": []
+   },
+   {
+    "id": "srl",
+    "kind": "rail",
+    "notes": [
+     "bearing from Cheltenham to Box Hill (SRL East)",
+     "section centred 136 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "art-au",
+    "name": "Australian art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [
+   {
+    "lon": 158.89,
+    "lat": -54.61,
+    "km2": 118
+   }
+  ],
+  "reclaimed_land_km2": 17226.4,
+  "inset": null
+ },
+ {
+  "country": "Austria",
+  "rendered": true,
+  "file": "art/dioramas/austria.webp",
+  "frame_km": 678,
+  "vertical_exaggeration": 10.4,
+  "model_unit_km": 37.3,
+  "models": [
+   {
+    "id": "brenner",
+    "kind": "tunnel",
+    "notes": [
+     "portal: North portal in the Sill gorge, Innsbruck, bbt-se.com newsroom",
+     "bearing from Innsbruck north portal toward Fortezza"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 113.7,
+  "inset": null
+ },
+ {
+  "country": "Brazil",
+  "rendered": true,
+  "file": "art/dioramas/brazil.webp",
+  "frame_km": 6168,
+  "vertical_exaggeration": 40.0,
+  "model_unit_km": 339.3,
+  "models": [
+   {
+    "id": "santos-tunnel",
+    "kind": "tunnel",
+    "notes": [
+     "portal: gov.br/portos-e-aeroportos/pt-br/tunel-santos-guaruja",
+     "bearing from Santos (Macuco) toward Guaruja (Vicente de Carvalho)",
+     "section centred 78 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 11499.5,
+  "inset": null
+ },
+ {
+  "country": "Canada",
+  "rendered": true,
+  "file": "art/dioramas/canada.webp",
+  "frame_km": 6559,
+  "vertical_exaggeration": 40.0,
+  "model_unit_km": 360.8,
+  "models": [
+   {
+    "id": "lng-canada",
+    "kind": "lng",
+    "notes": [
+     "moved 72.2 km inland to keep the footprint on mapped land"
+    ]
+   },
+   {
+    "id": "gordie-howe",
+    "kind": "bridge",
+    "notes": []
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 39584.6,
+  "inset": null
+ },
+ {
+  "country": "China",
+  "rendered": true,
+  "file": "art/dioramas/china.webp",
+  "frame_km": 6160,
+  "vertical_exaggeration": 40.0,
+  "model_unit_km": 338.8,
+  "models": [
+   {
+    "id": "medog",
+    "kind": "dam",
+    "notes": []
+   }
+  ],
+  "report_only": [
+   {
+    "id": "ck-ports",
+    "name": "CK Hutchison global ports sale",
+    "why": "Corporate sale of a global port portfolio, not one site"
+   },
+   {
+    "id": "evergrande",
+    "name": "China property developers (Evergrande and peers)",
+    "why": "Market or portfolio record with no single physical site to depict"
+   },
+   {
+    "id": "art-cn",
+    "name": "Hong Kong and mainland China art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 19445.8,
+  "inset": null
+ },
+ {
+  "country": "Colombia",
+  "rendered": true,
+  "file": "art/dioramas/colombia.webp",
+  "frame_km": 2839,
+  "vertical_exaggeration": 34.5,
+  "model_unit_km": 156.2,
+  "models": [
+   {
+    "id": "bogota-metro",
+    "kind": "metro",
+    "notes": [
+     "bearing from Portal Americas to Calle 72 (Line 1 end stations)"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 4897.2,
+  "inset": null
+ },
+ {
+  "country": "Côte d'Ivoire",
+  "rendered": true,
+  "file": "art/dioramas/cote-divoire.webp",
+  "frame_km": 1016,
+  "vertical_exaggeration": 22.3,
+  "model_unit_km": 55.9,
+  "models": [
+   {
+    "id": "abidjan-metro",
+    "kind": "metro",
+    "notes": [
+     "bearing from Anyama to Port-Bouet (Line 1 end points)",
+     "section centred 6 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 586.2,
+  "inset": null
+ },
+ {
+  "country": "Denmark",
+  "rendered": true,
+  "file": "art/dioramas/denmark.webp",
+  "frame_km": 505,
+  "vertical_exaggeration": 15.7,
+  "model_unit_km": 27.8,
+  "models": [
+   {
+    "id": "fehmarn",
+    "kind": "tunnel",
+    "notes": [
+     "portal: Rodbyhavn tunnel portal and element factory, femern.com/the-construction/construction-site-at-robyhavn/",
+     "bearing from Rodbyhavn portal toward Puttgarden",
+     "section centred 8 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [
+   {
+    "lon": 14.9,
+    "lat": 55.15,
+    "km2": 596
+   }
+  ],
+  "reclaimed_land_km2": 1988.7,
+  "inset": null
+ },
+ {
+  "country": "Egypt",
+  "rendered": true,
+  "file": "art/dioramas/egypt.webp",
+  "frame_km": 1643,
+  "vertical_exaggeration": 28.4,
+  "model_unit_km": 90.4,
+  "models": [
+   {
+    "id": "egypt-cap",
+    "kind": "towers",
+    "notes": []
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1221.0,
+  "inset": null
+ },
+ {
+  "country": "Ethiopia",
+  "rendered": true,
+  "file": "art/dioramas/ethiopia.webp",
+  "frame_km": 1981,
+  "vertical_exaggeration": 26.7,
+  "model_unit_km": 109.0,
+  "models": [
+   {
+    "id": "gerd",
+    "kind": "dam",
+    "notes": []
+   },
+   {
+    "id": "addis-dji",
+    "kind": "rail",
+    "notes": [
+     "bearing from Addis Ababa to Dire Dawa"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1161.8,
+  "inset": null
+ },
+ {
+  "country": "France",
+  "rendered": true,
+  "file": "art/dioramas/france.webp",
+  "frame_km": 1512,
+  "vertical_exaggeration": 27.2,
+  "model_unit_km": 83.2,
+  "models": [
+   {
+    "id": "gpe",
+    "kind": "metro",
+    "notes": [
+     "bearing from Saint-Denis Pleyel to Villejuif (Line 15 arc, illustrative)"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "art-fr",
+    "name": "Paris art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [
+   {
+    "lon": -53.04,
+    "lat": 3.93,
+    "km2": 83542
+   },
+   {
+    "lon": 55.54,
+    "lat": -21.12,
+    "km2": 2588
+   },
+   {
+    "lon": -61.02,
+    "lat": 14.64,
+    "km2": 1101
+   },
+   {
+    "lon": -61.67,
+    "lat": 16.15,
+    "km2": 842
+   },
+   {
+    "lon": -61.44,
+    "lat": 16.36,
+    "km2": 635
+   },
+   {
+    "lon": 45.15,
+    "lat": -12.82,
+    "km2": 382
+   },
+   {
+    "lon": -61.26,
+    "lat": 15.94,
+    "km2": 152
+   },
+   {
+    "lon": -61.04,
+    "lat": 16.33,
+    "km2": 23
+   },
+   {
+    "lon": 45.28,
+    "lat": -12.78,
+    "km2": 13
+   },
+   {
+    "lon": -61.58,
+    "lat": 15.87,
+    "km2": 4
+   },
+   {
+    "lon": -61.63,
+    "lat": 15.86,
+    "km2": 4
+   }
+  ],
+  "reclaimed_land_km2": 2721.8,
+  "inset": null
+ },
+ {
+  "country": "Germany",
+  "rendered": true,
+  "file": "art/dioramas/germany.webp",
+  "frame_km": 1244,
+  "vertical_exaggeration": 24.7,
+  "model_unit_km": 68.4,
+  "models": [],
+  "report_only": [
+   {
+    "id": "vonovia",
+    "name": "Vonovia rental housing",
+    "why": "Market or portfolio record with no single physical site to depict"
+   },
+   {
+    "id": "art-de",
+    "name": "German art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1963.9,
+  "inset": null
+ },
+ {
+  "country": "Greece",
+  "rendered": true,
+  "file": "art/dioramas/greece.webp",
+  "frame_km": 1108,
+  "vertical_exaggeration": 23.3,
+  "model_unit_km": 60.9,
+  "models": [
+   {
+    "id": "piraeus",
+    "kind": "port",
+    "notes": [
+     "quay set on the mapped shore 3.0 km from the record point"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 2324.6,
+  "inset": null
+ },
+ {
+  "country": "India",
+  "rendered": true,
+  "file": "art/dioramas/india.webp",
+  "frame_km": 4528,
+  "vertical_exaggeration": 37.1,
+  "model_unit_km": 249.1,
+  "models": [
+   {
+    "id": "navi-mumbai",
+    "kind": "airport",
+    "notes": [
+     "bearing from runway 08/26",
+     "moved 124.5 km inland to keep the footprint on mapped land"
+    ]
+   },
+   {
+    "id": "vizhinjam",
+    "kind": "port",
+    "notes": []
+   },
+   {
+    "id": "mahsr",
+    "kind": "rail",
+    "notes": [
+     "bearing from Mumbai to Ahmedabad"
+    ]
+   },
+   {
+    "id": "del-mum-exp",
+    "kind": "road",
+    "notes": [
+     "bearing from Delhi to Mumbai"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "art-in",
+    "name": "Indian art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 10712.5,
+  "inset": null
+ },
+ {
+  "country": "Indonesia",
+  "rendered": true,
+  "file": "art/dioramas/indonesia.webp",
+  "frame_km": 5951,
+  "vertical_exaggeration": 40.0,
+  "model_unit_km": 327.3,
+  "models": [
+   {
+    "id": "nusantara",
+    "kind": "towers",
+    "notes": [
+     "moved 98.2 km inland to keep the footprint on mapped land"
+    ]
+   },
+   {
+    "id": "whoosh",
+    "kind": "rail",
+    "notes": [
+     "bearing from Jakarta to Bandung",
+     "section centred 16 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 25983.5,
+  "inset": null
+ },
+ {
+  "country": "Iraq",
+  "rendered": true,
+  "file": "art/dioramas/iraq.webp",
+  "frame_km": 1320,
+  "vertical_exaggeration": 25.4,
+  "model_unit_km": 72.6,
+  "models": [
+   {
+    "id": "dev-road",
+    "kind": "rail",
+    "notes": [
+     "bearing from Al Faw to the Turkish border at Faysh Khabur"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 983.1,
+  "inset": null
+ },
+ {
+  "country": "Italy",
+  "rendered": true,
+  "file": "art/dioramas/italy.webp",
+  "frame_km": 1847,
+  "vertical_exaggeration": 29.5,
+  "model_unit_km": 101.6,
+  "models": [
+   {
+    "id": "lyon-turin",
+    "kind": "tunnel",
+    "notes": [
+     "portal: Italian portal at Susa, fsitaliane.it/en/strategic-projects/turin-lyon-base-tunnel.html",
+     "bearing from Susa portal toward Saint-Jean-de-Maurienne"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 3294.7,
+  "inset": null
+ },
+ {
+  "country": "Japan",
+  "rendered": true,
+  "file": "art/dioramas/japan.webp",
+  "frame_km": 2533,
+  "vertical_exaggeration": 35.2,
+  "model_unit_km": 139.3,
+  "models": [
+   {
+    "id": "maglev",
+    "kind": "rail",
+    "notes": [
+     "bearing from Shinagawa to Nagoya"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "tokyo-offices",
+    "name": "Tokyo offices",
+    "why": "Market or portfolio record with no single physical site to depict"
+   },
+   {
+    "id": "art-jp",
+    "name": "Tokyo art market",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [
+   {
+    "lon": 127.91,
+    "lat": 26.49,
+    "km2": 1300
+   },
+   {
+    "lon": 129.39,
+    "lat": 28.32,
+    "km2": 680
+   },
+   {
+    "lon": 123.84,
+    "lat": 24.34,
+    "km2": 272
+   },
+   {
+    "lon": 128.95,
+    "lat": 27.8,
+    "km2": 230
+   },
+   {
+    "lon": 124.24,
+    "lat": 24.46,
+    "km2": 211
+   },
+   {
+    "lon": 125.31,
+    "lat": 24.8,
+    "km2": 156
+   },
+   {
+    "lon": 128.59,
+    "lat": 27.4,
+    "km2": 85
+   },
+   {
+    "lon": 129.24,
+    "lat": 28.14,
+    "km2": 84
+   },
+   {
+    "lon": 126.77,
+    "lat": 26.34,
+    "km2": 61
+   },
+   {
+    "lon": 129.98,
+    "lat": 28.32,
+    "km2": 53
+   },
+   {
+    "lon": 125.18,
+    "lat": 24.82,
+    "km2": 34
+   },
+   {
+    "lon": 142.16,
+    "lat": 26.67,
+    "km2": 31
+   },
+   {
+    "lon": 141.31,
+    "lat": 24.76,
+    "km2": 27
+   },
+   {
+    "lon": 131.24,
+    "lat": 25.85,
+    "km2": 26
+   },
+   {
+    "lon": 122.98,
+    "lat": 24.46,
+    "km2": 26
+   },
+   {
+    "lon": 142.23,
+    "lat": 27.07,
+    "km2": 22
+   },
+   {
+    "lon": 128.43,
+    "lat": 27.04,
+    "km2": 20
+   },
+   {
+    "lon": 127.97,
+    "lat": 27.05,
+    "km2": 16
+   },
+   {
+    "lon": 127.78,
+    "lat": 26.72,
+    "km2": 15
+   },
+   {
+    "lon": 127.35,
+    "lat": 26.19,
+    "km2": 15
+   },
+   {
+    "lon": 131.31,
+    "lat": 25.94,
+    "km2": 9
+   },
+   {
+    "lon": 141.29,
+    "lat": 25.43,
+    "km2": 8
+   },
+   {
+    "lon": 127.23,
+    "lat": 26.59,
+    "km2": 6
+   },
+   {
+    "lon": 142.19,
+    "lat": 27.17,
+    "km2": 6
+   },
+   {
+    "lon": 123.53,
+    "lat": 25.77,
+    "km2": 3
+   },
+   {
+    "lon": 153.95,
+    "lat": 24.3,
+    "km2": 3
+   },
+   {
+    "lon": 141.46,
+    "lat": 24.22,
+    "km2": 2
+   },
+   {
+    "lon": 142.19,
+    "lat": 27.61,
+    "km2": 2
+   },
+   {
+    "lon": 128.24,
+    "lat": 27.86,
+    "km2": 2
+   },
+   {
+    "lon": 153.98,
+    "lat": 24.29,
+    "km2": 1
+   },
+   {
+    "lon": 140.87,
+    "lat": 27.23,
+    "km2": 1
+   },
+   {
+    "lon": 142.11,
+    "lat": 27.72,
+    "km2": 1
+   },
+   {
+    "lon": 142.08,
+    "lat": 27.72,
+    "km2": 1
+   },
+   {
+    "lon": 123.6,
+    "lat": 25.74,
+    "km2": 0
+   },
+   {
+    "lon": 123.67,
+    "lat": 25.93,
+    "km2": 0
+   }
+  ],
+  "reclaimed_land_km2": 7306.3,
+  "inset": null
+ },
+ {
+  "country": "Kenya",
+  "rendered": true,
+  "file": "art/dioramas/kenya.webp",
+  "frame_km": 1546,
+  "vertical_exaggeration": 24.2,
+  "model_unit_km": 85.0,
+  "models": [
+   {
+    "id": "sgr",
+    "kind": "rail",
+    "notes": [
+     "bearing from Mombasa to Nairobi"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 902.8,
+  "inset": null
+ },
+ {
+  "country": "Kuwait",
+  "rendered": true,
+  "file": "art/dioramas/kuwait.webp",
+  "frame_km": 249,
+  "vertical_exaggeration": 11.0,
+  "model_unit_km": 13.7,
+  "models": [
+   {
+    "id": "mubarak",
+    "kind": "port",
+    "notes": [
+     "quay set on the mapped shore 2.1 km from the record point"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 547.1,
+  "inset": null
+ },
+ {
+  "country": "Laos",
+  "rendered": true,
+  "file": "art/dioramas/laos.webp",
+  "frame_km": 1367,
+  "vertical_exaggeration": 25.9,
+  "model_unit_km": 75.2,
+  "models": [
+   {
+    "id": "laos-rail",
+    "kind": "rail",
+    "notes": [
+     "bearing from Boten to Vientiane"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 2895.4,
+  "inset": null
+ },
+ {
+  "country": "Lithuania",
+  "rendered": true,
+  "file": "art/dioramas/lithuania.webp",
+  "frame_km": 429,
+  "vertical_exaggeration": 14.5,
+  "model_unit_km": 23.6,
+  "models": [
+   {
+    "id": "rail-baltica",
+    "kind": "rail",
+    "notes": [
+     "bearing from Kaunas to Panevezys"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 68.8,
+  "inset": null
+ },
+ {
+  "country": "Malaysia",
+  "rendered": true,
+  "file": "art/dioramas/malaysia.webp",
+  "frame_km": 2497,
+  "vertical_exaggeration": 35.0,
+  "model_unit_km": 137.3,
+  "models": [
+   {
+    "id": "ecrl",
+    "kind": "rail",
+    "notes": [
+     "bearing from Kota Bharu to Kuantan"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "forest-city",
+    "name": "Forest City",
+    "why": "The model would not fit on mapped land near the site at country scale; details in the report"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 15531.9,
+  "inset": null
+ },
+ {
+  "country": "Mexico",
+  "rendered": true,
+  "file": "art/dioramas/mexico.webp",
+  "frame_km": 3667,
+  "vertical_exaggeration": 40.0,
+  "model_unit_km": 201.7,
+  "models": [
+   {
+    "id": "tren-maya",
+    "kind": "rail",
+    "notes": [
+     "bearing from Merida to Cancun"
+    ]
+   },
+   {
+    "id": "interoceanic",
+    "kind": "rail",
+    "notes": [
+     "bearing from Coatzacoalcos to Salina Cruz"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "mx-industrial",
+    "name": "Northern Mexico industrial parks",
+    "why": "Market or portfolio record with no single physical site to depict"
+   },
+   {
+    "id": "art-mx",
+    "name": "Mexico City and Sao Paulo art markets",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 5837.6,
+  "inset": null
+ },
+ {
+  "country": "Morocco",
+  "rendered": true,
+  "file": "art/dioramas/morocco.webp",
+  "frame_km": 2293,
+  "vertical_exaggeration": 33.5,
+  "model_unit_km": 126.1,
+  "models": [],
+  "report_only": [
+   {
+    "id": "art-ma",
+    "name": "Marrakech and Lagos art scenes",
+    "why": "Market or portfolio record with no single physical site to depict"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 682.8,
+  "inset": null
+ },
+ {
+  "country": "Mozambique",
+  "rendered": true,
+  "file": "art/dioramas/mozambique.webp",
+  "frame_km": 2604,
+  "vertical_exaggeration": 35.7,
+  "model_unit_km": 143.2,
+  "models": [
+   {
+    "id": "moz-lng",
+    "kind": "lng",
+    "notes": [
+     "moved 57.3 km inland to keep the footprint on mapped land"
+    ]
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 3330.3,
+  "inset": null
+ },
+ {
+  "country": "Nigeria",
+  "rendered": true,
+  "file": "art/dioramas/nigeria.webp",
+  "frame_km": 1532,
+  "vertical_exaggeration": 27.4,
+  "model_unit_km": 84.2,
+  "models": [
+   {
+    "id": "lekki",
+    "kind": "port",
+    "notes": []
+   },
+   {
+    "id": "lagos-calabar",
+    "kind": "road",
+    "notes": [
+     "bearing from Lagos to Calabar",
+     "section centred 34 km along the route from the record point to stay on land"
+    ]
+   }
+  ],
+  "report_only": [
+   {
+    "id": "dangote",
+    "name": "Dangote refinery",
+    "why": "Too close to another modelled project at country scale; details in the report"
+   },
+   {
+    "id": "eko",
+    "name": "Eko Atlantic",
+    "why": "Too close to another modelled project at country scale; details in the report"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1437.5,
+  "inset": null
+ },
+ {
+  "country": "Pakistan",
+  "rendered": true,
+  "file": "art/dioramas/pakistan.webp",
+  "frame_km": 2146,
+  "vertical_exaggeration": 17.7,
+  "model_unit_km": 118.0,
+  "models": [
+   {
+    "id": "gwadar",
+    "kind": "port",
+    "notes": []
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1772.1,
+  "inset": null
+ },
+ {
+  "country": "Panama",
+  "rendered": true,
+  "file": "art/dioramas/panama.webp",
+  "frame_km": 780,
+  "vertical_exaggeration": 15.0,
+  "model_unit_km": 42.9,
+  "models": [
+   {
+    "id": "panama",
+    "kind": "dam",
+    "notes": []
+   }
+  ],
+  "report_only": [],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1048.1,
+  "inset": null
+ },
+ {
+  "country": "Peru",
+  "rendered": true,
+  "file": "art/dioramas/peru.webp",
+  "frame_km": 2919,
+  "vertical_exaggeration": 26.5,
+  "model_unit_km": 160.5,
+  "models": [
+   {
+    "id": "chancay",
+    "kind": "port",
+    "notes": []
+   }
+  ],
+  "report_only": [
+   {
+    "id": "lima-metro2",
+    "name": "Lima Metro Line 2",
+    "why": "Too close to another modelled project at country scale; details in the report"
+   }
+  ],
+  "parts_outside_frame": [],
+  "reclaimed_land_km2": 1129.9,
+  "inset": null
+ },
+ {
+  "country": "Philippines",
+  "rendered": false
+ },
+ {
+  "country": "Qatar",
+  "rendered": false
+ },
+ {
+  "country": "Saudi Arabia",
+  "rendered": false
+ },
+ {
+  "country": "Serbia",
+  "rendered": false
+ },
+ {
+  "country": "Singapore",
+  "rendered": false
+ },
+ {
+  "country": "South Africa",
+  "rendered": false
+ },
+ {
+  "country": "South Korea",
+  "rendered": false
+ },
+ {
+  "country": "Sri Lanka",
+  "rendered": false
+ },
+ {
+  "country": "Switzerland",
+  "rendered": false
+ },
+ {
+  "country": "Tanzania",
+  "rendered": false
+ },
+ {
+  "country": "United Arab Emirates",
+  "rendered": false
+ },
+ {
+  "country": "United Kingdom",
+  "rendered": false
+ },
+ {
+  "country": "United States of America",
+  "rendered": false
+ },
+ {
+  "country": "Vietnam",
+  "rendered": false
+ }
+]

@@ -1,0 +1,401 @@
+{
+ "bogota-metro": {
+  "from": "Portal Americas to Calle 72 (Line 1 end stations)",
+  "a": [
+   -74.19,
+   4.63
+  ],
+  "b": [
+   -74.06,
+   4.66
+  ]
+ },
+ "dubai-hsr": {
+  "from": "Abu Dhabi to Dubai",
+  "a": [
+   54.37,
+   24.45
+  ],
+  "b": [
+   55.27,
+   25.2
+  ]
+ },
+ "tazara": {
+  "from": "Dar es Salaam to Kapiri Mposhi (line end points)",
+  "a": [
+   39.27,
+   -6.8
+  ],
+  "b": [
+   28.68,
+   -13.96
+  ]
+ },
+ "sgr": {
+  "from": "Mombasa to Nairobi",
+  "a": [
+   39.67,
+   -4.05
+  ],
+  "b": [
+   36.82,
+   -1.29
+  ]
+ },
+ "addis-dji": {
+  "from": "Addis Ababa to Dire Dawa",
+  "a": [
+   38.75,
+   9.0
+  ],
+  "b": [
+   41.86,
+   9.6
+  ]
+ },
+ "bud-bel": {
+  "from": "Belgrade to Subotica",
+  "a": [
+   20.46,
+   44.8
+  ],
+  "b": [
+   19.67,
+   46.1
+  ]
+ },
+ "ecrl": {
+  "from": "Kota Bharu to Kuantan",
+  "a": [
+   102.24,
+   6.13
+  ],
+  "b": [
+   103.33,
+   3.8
+  ]
+ },
+ "whoosh": {
+  "from": "Jakarta to Bandung",
+  "a": [
+   106.87,
+   -6.24
+  ],
+  "b": [
+   107.6,
+   -6.94
+  ]
+ },
+ "laos-rail": {
+  "from": "Boten to Vientiane",
+  "a": [
+   101.67,
+   21.19
+  ],
+  "b": [
+   102.6,
+   17.97
+  ]
+ },
+ "tren-maya": {
+  "from": "Merida to Cancun",
+  "a": [
+   -89.62,
+   20.97
+  ],
+  "b": [
+   -86.85,
+   21.16
+  ]
+ },
+ "hs2": {
+  "from": "London Euston to Birmingham",
+  "a": [
+   -0.13,
+   51.53
+  ],
+  "b": [
+   -1.89,
+   52.48
+  ]
+ },
+ "gpe": {
+  "from": "Saint-Denis Pleyel to Villejuif (Line 15 arc, illustrative)",
+  "a": [
+   2.34,
+   48.92
+  ],
+  "b": [
+   2.37,
+   48.79
+  ]
+ },
+ "riyadh-metro": {
+  "from": "Riyadh Line 1 north to south",
+  "a": [
+   46.64,
+   24.81
+  ],
+  "b": [
+   46.72,
+   24.57
+  ]
+ },
+ "lobito": {
+  "from": "Lobito to Luau",
+  "a": [
+   13.54,
+   -12.35
+  ],
+  "b": [
+   22.23,
+   -10.7
+  ]
+ },
+ "mahsr": {
+  "from": "Mumbai to Ahmedabad",
+  "a": [
+   72.88,
+   19.08
+  ],
+  "b": [
+   72.57,
+   23.02
+  ]
+ },
+ "maglev": {
+  "from": "Shinagawa to Nagoya",
+  "a": [
+   139.74,
+   35.63
+  ],
+  "b": [
+   136.88,
+   35.17
+  ]
+ },
+ "nscr": {
+  "from": "Clark to Calamba",
+  "a": [
+   120.55,
+   15.18
+  ],
+  "b": [
+   121.17,
+   14.21
+  ]
+ },
+ "cahsr": {
+  "from": "Merced to Bakersfield",
+  "a": [
+   -120.48,
+   37.3
+  ],
+  "b": [
+   -119.02,
+   35.37
+  ]
+ },
+ "brightline-w": {
+  "from": "Las Vegas to Rancho Cucamonga",
+  "a": [
+   -115.17,
+   36.1
+  ],
+  "b": [
+   -117.59,
+   34.1
+  ]
+ },
+ "interoceanic": {
+  "from": "Coatzacoalcos to Salina Cruz",
+  "a": [
+   -94.45,
+   18.14
+  ],
+  "b": [
+   -95.2,
+   16.17
+  ]
+ },
+ "lima-metro2": {
+  "from": "Ate to Callao (Line 2 end points)",
+  "a": [
+   -76.92,
+   -12.03
+  ],
+  "b": [
+   -77.12,
+   -12.05
+  ]
+ },
+ "rail-baltica": {
+  "from": "Kaunas to Panevezys",
+  "a": [
+   23.9,
+   54.9
+  ],
+  "b": [
+   24.36,
+   55.73
+  ]
+ },
+ "dev-road": {
+  "from": "Al Faw to the Turkish border at Faysh Khabur",
+  "a": [
+   48.5,
+   29.97
+  ],
+  "b": [
+   42.4,
+   37.1
+  ]
+ },
+ "tz-sgr": {
+  "from": "Morogoro to Dodoma",
+  "a": [
+   37.66,
+   -6.82
+  ],
+  "b": [
+   35.74,
+   -6.17
+  ]
+ },
+ "lagos-calabar": {
+  "from": "Lagos to Calabar",
+  "a": [
+   3.4,
+   6.45
+  ],
+  "b": [
+   8.33,
+   4.96
+  ]
+ },
+ "abidjan-metro": {
+  "from": "Anyama to Port-Bouet (Line 1 end points)",
+  "a": [
+   -4.05,
+   5.49
+  ],
+  "b": [
+   -3.93,
+   5.25
+  ]
+ },
+ "del-mum-exp": {
+  "from": "Delhi to Mumbai",
+  "a": [
+   77.1,
+   28.4
+  ],
+  "b": [
+   72.9,
+   19.1
+  ]
+ },
+ "gtx": {
+  "from": "GTX-A Paju to Dongtan",
+  "a": [
+   126.78,
+   37.76
+  ],
+  "b": [
+   127.07,
+   37.2
+  ]
+ },
+ "vn-hsr": {
+  "from": "Hanoi to Ho Chi Minh City",
+  "a": [
+   105.85,
+   21.03
+  ],
+  "b": [
+   106.7,
+   10.8
+  ]
+ },
+ "srl": {
+  "from": "Cheltenham to Box Hill (SRL East)",
+  "a": [
+   145.05,
+   -37.96
+  ],
+  "b": [
+   145.12,
+   -37.82
+  ]
+ },
+ "wsi": {
+  "from": "runway 05/23",
+  "deg": 50
+ },
+ "navi-mumbai": {
+  "from": "runway 08/26",
+  "deg": 80
+ },
+ "al-maktoum": {
+  "from": "runway 12/30",
+  "deg": 120
+ },
+ "ksia": {
+  "from": "runways 15/33 at King Khalid International",
+  "deg": 150
+ },
+ "long-thanh": {
+  "from": "runway 07/25",
+  "deg": 70
+ },
+ "jfk-t1": {
+  "from": "runway 04/22",
+  "deg": 40
+ },
+ "fehmarn": {
+  "portal": [
+   11.35,
+   54.65
+  ],
+  "deg": 210,
+  "from": "Rodbyhavn portal toward Puttgarden",
+  "portal_src": "Rodbyhavn tunnel portal and element factory, femern.com/the-construction/construction-site-at-robyhavn/"
+ },
+ "brenner": {
+  "portal": [
+   11.4,
+   47.25
+  ],
+  "deg": 170,
+  "from": "Innsbruck north portal toward Fortezza",
+  "portal_src": "North portal in the Sill gorge, Innsbruck, bbt-se.com newsroom"
+ },
+ "lyon-turin": {
+  "portal": [
+   7.05,
+   45.14
+  ],
+  "deg": 280,
+  "from": "Susa portal toward Saint-Jean-de-Maurienne",
+  "portal_src": "Italian portal at Susa, fsitaliane.it/en/strategic-projects/turin-lyon-base-tunnel.html"
+ },
+ "hudson": {
+  "portal": [
+   -74.03,
+   40.77
+  ],
+  "deg": 110,
+  "from": "North Bergen portal toward Manhattan",
+  "portal_src": "New Jersey portal at Tonnelle Avenue, North Bergen, gatewayprogram.org"
+ },
+ "santos-tunnel": {
+  "portal": [
+   -46.3,
+   -23.97
+  ],
+  "deg": 80,
+  "from": "Santos (Macuco) toward Guaruja (Vicente de Carvalho)",
+  "portal_src": "gov.br/portos-e-aeroportos/pt-br/tunel-santos-guaruja"
+ }
+}
