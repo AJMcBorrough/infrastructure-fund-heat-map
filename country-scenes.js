@@ -1,5 +1,6 @@
 function makeCountryScene(d3, feature, records, texture, world) {
- const width=960,height=540;
+ const width=1200,height=740;
+ const tilt=.79, top=46, sampleScale=.75;
  const canvas=document.createElement('canvas');
  canvas.width=width;canvas.height=height;
  canvas.setAttribute('role','img');
@@ -7,49 +8,66 @@ function makeCountryScene(d3, feature, records, texture, world) {
  const ctx=canvas.getContext('2d');
  const center=feature?d3.geoCentroid(feature):[records[0]?.lon||0,records[0]?.lat||0];
  const projection=d3.geoAzimuthalEqualArea().rotate([-center[0],-center[1]]);
- if(feature)projection.fitExtent([[105,45],[855,760]],feature);
+ if(feature){
+  // Frame mainland Australia and Tasmania while retaining all mapped islands in the scene.
+  const framing=feature.properties.name==='Australia'&&feature.geometry.type==='MultiPolygon'
+   ?{type:'MultiPolygon',coordinates:feature.geometry.coordinates.filter(coordinates=>d3.geoArea({type:'Polygon',coordinates})>.001)}
+   :feature;
+  projection.fitExtent([[95,42],[1105,793]],framing);
+ }
  else projection.translate([width/2,390]).scale(7000);
  const outline=new Path2D(feature?d3.geoPath(projection)(feature):undefined);
- const tilt=.59;
+
  const water=ctx.createLinearGradient(0,0,0,height);
  water.addColorStop(0,'#adcfd6');water.addColorStop(1,'#5e9eb4');
  ctx.fillStyle=water;ctx.fillRect(0,0,width,height);
- ctx.save();ctx.translate(0,26);ctx.scale(1,tilt);
+ ctx.save();ctx.translate(0,top);ctx.scale(1,tilt);
  const scenePath=d3.geoPath(projection.clipAngle(89));
  const land=new Path2D(scenePath(world));
+ ctx.save();
+ ctx.shadowColor='#1d506483';ctx.shadowBlur=12;ctx.shadowOffsetY=9;
+ ctx.fillStyle='#518c97';ctx.fill(land);ctx.restore();
+ ctx.strokeStyle='#abd4d4';ctx.lineWidth=4;ctx.stroke(land);
  ctx.save();ctx.clip(land);
  ctx.fillStyle='#879873';ctx.fillRect(0,-50,width,950);
  if(texture){
-  const surface=document.createElement('canvas');surface.width=480;surface.height=460;
+  const surface=document.createElement('canvas');
+  surface.width=width*sampleScale;surface.height=Math.ceil(950*sampleScale);
   const paint=surface.getContext('2d');
-  paint.setTransform(.5,0,0,.5,0,20);paint.fill(land);
-  const frame=paint.getImageData(0,0,480,460),pixels=frame.data;
-  for(let y=0;y<460;y++)for(let x=0;x<480;x++){
-   const i=4*(480*y+x);if(!pixels[i+3])continue;
-   const [lon,lat]=projection.invert([2*x+1,2*y-39]);
+  paint.setTransform(sampleScale,0,0,sampleScale,0,40*sampleScale);paint.fill(land);
+  const frame=paint.getImageData(0,0,surface.width,surface.height),pixels=frame.data;
+  for(let y=0;y<surface.height;y++)for(let x=0;x<surface.width;x++){
+   const i=4*(surface.width*y+x);if(!pixels[i+3])continue;
+   const [lon,lat]=projection.invert([(x+.5)/sampleScale,(y+.5)/sampleScale-40]);
    if(!Number.isFinite(lon+lat)){pixels[i+3]=0;continue}
    const tx=Math.floor(((lon+540)%360)/360*texture.width),ty=Math.min(texture.height-1,Math.max(0,Math.floor((90-lat)/180*texture.height)));
    const t=4*(ty*texture.width+tx);
    const r=texture.data[t],g=texture.data[t+1],b=texture.data[t+2];
    // Keep coarse raster ocean pixels from spilling across vector coastlines.
    const oceanTint=b>r+24&&g>r+12;
-   pixels[i]=oceanTint?139:r;pixels[i+1]=oceanTint?152:g;pixels[i+2]=oceanTint?115:b;
+   const gray=.299*r+.587*g+.114*b;
+   pixels[i]=oceanTint?139:gray+(r-gray)*1.22;
+   pixels[i+1]=oceanTint?152:gray+(g-gray)*1.22;
+   pixels[i+2]=oceanTint?115:gray+(b-gray)*1.22;
   }
-  paint.putImageData(frame,0,0);ctx.drawImage(surface,0,-40,960,920);
+  paint.putImageData(frame,0,0);ctx.drawImage(surface,0,-40,width,surface.height/sampleScale);
  }
  ctx.fillStyle='#152e2340';
  const outside=new Path2D();outside.rect(0,-50,width,950);outside.addPath(outline);
  ctx.fill(outside,'evenodd');
  ctx.restore();
  ctx.strokeStyle='#f4edcc';ctx.lineWidth=2.2;ctx.stroke(outline);ctx.restore();
- const projects=records.filter(a=>a.cat==='infra').map(a=>({a,point:projection([a.lon,a.lat])}))
+ const projects=records.filter(a=>a.cat==='infra'&&!/global ports sale/i.test(a.name)).map(a=>({a,point:projection([a.lon,a.lat])}))
   .filter(({point})=>point.every(Number.isFinite)&&point[0]>=0&&point[0]<=width&&point[1]>=0&&point[1]<=height/tilt).sort((a,b)=>a.point[1]-b.point[1]);
- for(const {a,point:[x,y]} of projects)drawSceneProject(ctx,a.sub,x,26+y*tilt);
+ for(const {a,point:[x,y]} of projects){
+  const kind=/hydro|dam/i.test(a.name)?'Hydro':/wind/i.test(a.name)?'Wind':/solar/i.test(a.name)?'Solar':a.sub==='Energy'?'Power facility':a.sub;
+  drawSceneProject(ctx,kind,x,top+y*tilt);
+ }
  return canvas;
 }
 
 function drawSceneProject(ctx,type,x,y) {
- ctx.save();ctx.translate(x,y);
+ ctx.save();ctx.translate(x,y);ctx.scale(1.6,1.6);
  const poly=(points,fill)=>{
   ctx.beginPath();points.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));
   ctx.closePath();ctx.fillStyle=fill;ctx.fill();
@@ -58,10 +76,10 @@ function drawSceneProject(ctx,type,x,y) {
   ctx.beginPath();points.forEach(([px,py],i)=>i?ctx.lineTo(px,py):ctx.moveTo(px,py));
   ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
  };
- const block=(x,y,w,d,h,color)=>{
+ const block=(x,y,w,d,h,color,roof='#d9d0b9')=>{
   poly([[x,y],[x+w,y],[x+w,y-h],[x,y-h]],color);
   poly([[x+w,y],[x+w+d,y-d/2],[x+w+d,y-d/2-h],[x+w,y-h]],'#4f6060');
-  poly([[x,y-h],[x+w,y-h],[x+w+d,y-h-d/2],[x+d,y-h-d/2]],'#d9d0b9');
+  poly([[x,y-h],[x+w,y-h],[x+w+d,y-h-d/2],[x+d,y-h-d/2]],roof);
  };
  ctx.shadowColor='#213b4375';ctx.shadowBlur=6;ctx.shadowOffsetY=3;
  if(/Rail|Metro/i.test(type)){
@@ -69,17 +87,40 @@ function drawSceneProject(ctx,type,x,y) {
   for(let i=-28;i<30;i+=6)line([[i,-i*.5-5],[i+8,-i*.5+1]],'#a48a63',2);
   line([[-30,11],[33,-21]],'#e0ddd1',1.5);
   line([[-23,15],[40,-17]],'#e0ddd1',1.5);
-  for(let i=-22;i<=20;i+=14)block(i,-i*.5+1,9,6,6,'#b54b30');
- }else if(/Port|Marina|Canal/i.test(type)){
+  for(let i=-23;i<=19;i+=14){
+   const y=-i*.5+1;
+   block(i,y,12,6,7,'#c5cccb',i===-23?'#e7a44e':'#e4e7dc');
+   line([[i+1,y-4],[i+11,y-4]],'#273d4c',2);
+   line([[i+2,y-1],[i+10,y-1]],'#8a4234',1);
+  }
+ }else if(/^(Port|Marina|Canal)/i.test(type)){
   poly([[-24,4],[12,-14],[26,-7],[-10,11]],'#b4a28a');
   poly([[-13,14],[20,-3],[32,0],[26,9],[-6,24]],'#263f50');
-  for(let i=-7;i<17;i+=8)block(i,13-i*.5,6,4,5,'#a95739');
-  line([[-9,2],[-9,-17],[10,-25],[10,-12]],'#b27736',3);
+  for(let i=-7;i<17;i+=8){
+   block(i,13-i*.5,7,5,5,i===1?'#cb9e45':'#a95739');
+   block(i,8-i*.5,7,5,3,'#5e7f86');
+  }
+  block(20,6,5,5,8,'#e6e9df');
+  for(const shift of [0,13]){
+   line([[-14+shift,2],[-14+shift,-17],[9+shift,-25]],'#b27736',2.4);
+   line([[-9+shift,0],[-9+shift,-16],[9+shift,-25],[9+shift,-10]],'#dba85c',1.2);
+  }
  }else if(/Airport/i.test(type)){
   poly([[-33,13],[28,-21],[36,-16],[-24,18]],'#424f53');
   for(let i=-25;i<30;i+=10)line([[i,-i*.55-1],[i+5,-i*.55-4]],'#f3f1dd',1.5);
   block(2,12,17,8,8,'#8aa2a8');
- }else if(/Energy/i.test(type)){
+  line([[3,8],[16,8]],'#d9e6e4',1.4);
+  block(23,3,4,4,13,'#cbd6d4');
+  poly([[-12,13],[1,5],[3,5],[1,8],[6,9],[4,10],[-1,9],[-8,15]],'#faf7e9');
+ }else if(type==='Wind'){
+  for(const [px,py] of [[-17,5],[0,0],[17,-7]]){
+   line([[px,py],[px,py-20]],'#e2e9de',2);
+   line([[px-8,py-17],[px,py-20],[px+8,py-16]],'#eef0e5',1.3);
+   line([[px,py-20],[px+1,py-29]],'#eef0e5',1.3);
+  }
+ }else if(type==='Solar'){
+  for(let i=0;i<4;i++)poly([[-22+i*9,5],[i*9,-7],[i*9+5,-3],[-17+i*9,9]],'#395374');
+ }else if(type==='Hydro'){
   poly([[-21,2],[4,-15],[20,-8],[6,7]],'#468da1');
   poly([[-14,7],[17,-7],[19,3],[-12,16]],'#bcb7a5');
   line([[-14,7],[17,-7]],'#eee5d2',2);
