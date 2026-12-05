@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (bolder funding lines)
+- Funding lines are darker and thicker: US navy blue, Europe deep purple, China dark red, each with a thin white edge so they stand out over ocean and land.
+
 ## 2026-12-05 (funding lines)
 - Picking US, China or Europe under Int’l Development Led By now draws dashed funding lines to each project it backs: from Washington DC in blue, Beijing in dark red and Brussels in purple. Projects with more than one lead get a line from each side when that side is picked.
 
