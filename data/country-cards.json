@@ -1,0 +1,204 @@
+[
+  {
+    "country": "United States of America",
+    "assets": [
+      "hudson",
+      "stargate",
+      "safe-harbor",
+      "hudson-yards",
+      "art-us",
+      "cahsr",
+      "brightline-w",
+      "jfk-t1"
+    ],
+    "what": "Hudson Tunnel construction adds a new crossing and enables rehabilitation of the existing rail tunnel.",
+    "who": "Gateway Development Commission, federal and state partners, Amtrak.",
+    "why": "Rail redundancy protects a congested commuter and intercity link.",
+    "watch": "Watch funding disbursement, procurement and construction milestones.",
+    "source": "https://www.gatewayprogram.org/press-releases-public-statements.html"
+  },
+  {
+    "country": "Australia",
+    "assets": [
+      "darwin",
+      "wsi",
+      "art-au",
+      "srl",
+      "snowy2"
+    ],
+    "what": "Western Sydney International adds airport capacity outside the existing Sydney hub.",
+    "who": "The Commonwealth-owned airport company and its airline and freight partners.",
+    "why": "A new catchment and freight facility can change where logistics and commercial development cluster.",
+    "watch": "Watch airline schedules, freight utilization and surface access.",
+    "source": "https://www.wsiairport.com.au/celebrating-our-opening"
+  },
+  {
+    "country": "India",
+    "assets": [
+      "mahsr",
+      "art-in",
+      "navi-mumbai",
+      "vizhinjam",
+      "del-mum-exp"
+    ],
+    "what": "Vizhinjam is ramping up container transshipment.",
+    "who": "Kerala and Adani Ports through its project company.",
+    "why": "Capturing mainland transshipment activity could shift feeder routes and warehouse demand.",
+    "watch": "Watch terminal calls alongside transshipment volumes and inland connectivity.",
+    "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227667&lang=1&reg=1"
+  },
+  {
+    "country": "Nigeria",
+    "assets": [
+      "lekki",
+      "dangote",
+      "eko",
+      "lagos-calabar"
+    ],
+    "what": "Lekki adds deep-water container capacity near Lagos.",
+    "who": "Lekki Port project company, with China Harbour and Tolaram among participants.",
+    "why": "Larger vessel access can lower handling friction if the road and customs interfaces keep pace.",
+    "watch": "Compare vessel calls, truck turnaround and congestion at competing Lagos terminals.",
+    "source": "https://nigerianports.gov.ng/wp-content/uploads/2023/06/NPA-MAG-March-June-2023.pdf#page=14"
+  },
+  {
+    "country": "China",
+    "assets": [
+      "ck-ports",
+      "evergrande",
+      "art-cn",
+      "medog"
+    ],
+    "what": "Construction was announced for a large lower Yarlung Zangbo hydro development.",
+    "who": "Chinese central authorities and domestic project entities.",
+    "why": "Long-dated generation and transmission investment can reshape regional power supply and procurement.",
+    "watch": "Watch package awards, transmission approvals and downstream water issues.",
+    "source": "https://english.www.gov.cn/english.www.gov.cn/news/202507/19/content_WS687b6a8ac6d0868f4e8f4486.html"
+  },
+  {
+    "country": "Mexico",
+    "assets": [
+      "tren-maya",
+      "mx-industrial",
+      "art-mx",
+      "interoceanic"
+    ],
+    "what": "The Isthmus corridor pairs cross-country rail with Gulf and Pacific port connections.",
+    "who": "Mexico’s federal corridor authority and port and rail operators.",
+    "why": "A coast-to-coast logistics option can attract industrial projects if the transfer is commercially competitive.",
+    "watch": "Watch recurring cargo, transfer times and binding industrial leases.",
+    "source": "https://www.gob.mx/ciit/que-hacemos"
+  },
+  {
+    "country": "United Arab Emirates",
+    "assets": [
+      "dubai-hsr",
+      "dubai-re",
+      "al-maktoum"
+    ],
+    "what": "Dubai approved the Al Maktoum passenger terminal expansion.",
+    "who": "Dubai authorities and Dubai Aviation Engineering Projects.",
+    "why": "Long-run aviation capacity can pull freight, hotels and logistics toward Dubai South.",
+    "watch": "Watch phase awards, relative utilization and airline migration.",
+    "source": "https://www.protocol.dubai.ae/en/media-listing/news-events/mohammed-bin-rashid-approves-designs-start-of-work-on-new-aed128-billion-passenger-terminal-at-al-maktoum-international-airport/"
+  },
+  {
+    "country": "United Kingdom",
+    "assets": [
+      "hs2",
+      "art-uk",
+      "sizewell"
+    ],
+    "what": "Sizewell C advances a new nuclear generating project through a long construction cycle.",
+    "who": "The UK government and project investors including EDF.",
+    "why": "Firm generation and the regulated funding mechanism create different exposures for electricity customers, financiers and contractors.",
+    "watch": "Watch cost, financing draws and construction milestones.",
+    "source": "https://find-and-update.company-information.service.gov.uk/company/09284825/filing-history/MzU1MTEzODYwNGFkaXF6a2N4/document#page=35"
+  },
+  {
+    "country": "Saudi Arabia",
+    "assets": [
+      "riyadh-metro",
+      "neom",
+      "ksia"
+    ],
+    "what": "King Salman International Airport is planned as a major Riyadh hub.",
+    "who": "Public Investment Fund through the airport development company.",
+    "why": "Air connectivity supports Riyadh’s logistics, tourism and business-city ambitions.",
+    "watch": "Watch construction packages, seat capacity and actual passenger demand.",
+    "source": "https://www.pif.gov.sa/en/our-investments/our-portfolio/king-salman-international-airport/"
+  },
+  {
+    "country": "Japan",
+    "assets": [
+      "maglev",
+      "tokyo-offices",
+      "art-jp"
+    ],
+    "what": "JR Central revised the Shinagawa–Nagoya maglev cost estimate.",
+    "who": "Central Japan Railway Company.",
+    "why": "A second trunk link adds network redundancy, while construction inflation and delays can burden capital returns.",
+    "watch": "Watch water approvals, construction cost, funding and the opening schedule.",
+    "source": "https://global.jr-central.co.jp/en/company/ir/investor-meeting/2026/_pdf/im_2026_04.pdf#page=3"
+  },
+  {
+    "country": "Peru",
+    "assets": [
+      "chancay",
+      "lima-metro2"
+    ],
+    "what": "Chancay is building volumes alongside existing Peruvian gateways.",
+    "who": "COSCO’s terminal venture and Peruvian port authorities.",
+    "why": "Direct Asia services could divert calls and pull demand toward northern Lima logistics sites.",
+    "watch": "Compare Chancay with Callao using APN cargo tables, road access and lease data.",
+    "source": "https://piep.apn.gob.pe/storage/2026/11/Reporte-de-carga-Setiembre-2026.pdf#page=2"
+  },
+  {
+    "country": "Tanzania",
+    "assets": [
+      "tazara",
+      "tz-sgr"
+    ],
+    "what": "TAZARA concession plans put the Zambia–Tanzania rail link back in focus.",
+    "who": "The binational TAZARA authority and China Civil Engineering Construction Corporation.",
+    "why": "The corridor offers inland mineral producers access to the Indian Ocean alongside rival export routes.",
+    "watch": "Watch binding financing, rolling stock and tonnes moved before inferring a shift away from Lobito.",
+    "source": "https://www.tazarasite.com/tazara-concession-negotiations"
+  },
+  {
+    "country": "Ethiopia",
+    "assets": [
+      "addis-dji",
+      "gerd"
+    ],
+    "what": "The Grand Ethiopian Renaissance Dam has opened.",
+    "who": "Ethiopian state authorities and Ethiopian Electric Power.",
+    "why": "Incremental generation can improve industrial reliability and export capacity if grids and offtake can absorb it.",
+    "watch": "Watch actual dispatch, cross-border power sales and water diplomacy.",
+    "source": "https://www.ebc.et/english/Home/NewsDetails?NewsId=1445"
+  },
+  {
+    "country": "Sri Lanka",
+    "assets": [
+      "hambantota",
+      "port-city"
+    ],
+    "what": "Hambantota operates under a long concession while Colombo remains a separate gateway.",
+    "who": "China Merchants Port and Sri Lankan port stakeholders.",
+    "why": "Concession economics depend on terminal-specific cargo and services.",
+    "watch": "Watch vehicle transshipment, recurring calls and cash generation against concession terms.",
+    "source": "https://www.cmport.com.hk/UpFiles/File/2024-05/esg_report_2022_hipg_e.pdf#page=6"
+  },
+  {
+    "country": "Malaysia",
+    "assets": [
+      "ecrl",
+      "forest-city"
+    ],
+    "what": "The East Coast Rail Link is designed to connect Malaysia’s east and west coasts.",
+    "who": "Malaysia Rail Link and China Communications Construction Company.",
+    "why": "A freight route between ports can reshape terminal and warehouse demand if intermodal transfers are competitive.",
+    "watch": "Watch completion, commercial freight agreements and end-to-end rates.",
+    "source": "https://www.mrl.com.my/wp-content/uploads/2024/09/Press-Release-MRL-SDG-Sukuk-Framework-Achieves-Gold-Impact-Assessment-By-MARC-Ratings-Berhad-Copy.pdf#page=2"
+  }
+]
