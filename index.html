@@ -75,6 +75,9 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 #country-detail figcaption{font-size:.8rem;margin-top:6px;color:var(--ink)}
 #country-detail details{border-top:1px solid var(--edge);padding:.7rem 0}
 #country-detail summary{cursor:pointer;font-weight:600}
+.diorama-image{position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;border-radius:10px;background:#e4eaeb}
+#country-detail .diorama-image img{width:100%;height:100%;object-fit:cover;border-radius:0}
+#country-detail .diorama-image .diorama-quadrant{position:absolute;width:200%;height:200%;max-width:none;object-fit:fill}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -122,6 +125,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="country-scenes.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="country-artwork.js"></script>
 <script src="miniatures.js"></script>
 <script src="miniature-terrain.js"></script>
 <script>
@@ -337,10 +341,42 @@ function loadSceneResources(){
 
 function renderCountryDetail(name){
  const records=assets.filter(a=>a.country===name);
- const sceneWorld=detailedWorld||world;
- const feature=sceneWorld.features.find(f=>f.properties.name===name)||world.features.find(f=>f.properties.name===name);
  const body=$('#country-detail-body');
  countryReport(body,name);
+ const artwork=typeof countryArtwork!=='undefined'?countryArtwork[name]:null;
+ if(!artwork){renderMappedTerrain(name,records,body);return}
+ const [path,quadrant]=artwork;
+ const figure=document.createElement('figure');
+ const viewport=document.createElement('div');
+ viewport.className='diorama-image';
+ const image=new Image();
+ image.alt=name+' infrastructure diorama';
+ if(quadrant!==undefined){
+  image.className='diorama-quadrant';
+  image.style.left=quadrant%2===0?'0':'-100%';
+  image.style.top=quadrant<2?'0':'-100%';
+ }
+ image.onerror=()=>{
+  if(!figure.isConnected)return;
+  figure.remove();renderMappedTerrain(name,records,body);
+ };
+ image.src=path;
+ viewport.append(image);figure.append(viewport);
+ const caption=document.createElement('figcaption');
+ caption.textContent='Generated diorama. Terrain and projects are interpreted at miniature scale.';
+ figure.append(caption);
+ const options=document.createElement('details');
+ const summary=document.createElement('summary');
+ summary.textContent='View mapped terrain';
+ options.append(summary);
+ options.addEventListener('toggle',()=>{
+  if(options.open&&!options.querySelector('figure'))renderMappedTerrain(name,records,options);
+ });
+ body.prepend(figure,options);
+}
+function renderMappedTerrain(name,records,container){
+ const sceneWorld=detailedWorld||world;
+ const feature=sceneWorld.features.find(f=>f.properties.name===name)||world.features.find(f=>f.properties.name===name);
  const figure=document.createElement('figure');
  const scene=makeCountryScene(d3,feature,records,detailedTerrain||terrainSource,sceneWorld);
  scene.setAttribute('aria-label',name+' infrastructure scene');
@@ -348,7 +384,7 @@ function renderCountryDetail(name){
  const caption=document.createElement('figcaption');
  caption.textContent='Building the terrain and infrastructure scene…';
  figure.append(caption);
- body.prepend(figure);
+ if(container.tagName==='DETAILS')container.append(figure);else container.prepend(figure);
  loadSceneResources().then(()=>{
   if(!figure.isConnected)return null;
   const geometry=detailedWorld||world;
