@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-06 (tracker: no CFA tie-in)
-- Removed the CFA tie-in from the tracker's price detail card and from `data/watchlist.json`, at AJ's request.
+- Removed the CFA tie-in from the tracker's price detail card and from `data/watchlist.json`, and the "CFA link" row from the globe's asset cards, at AJ's request. The `cfa` field stays in `data/assets.json` but is no longer shown.
 
 ## 2026-12-05 (figure verification)
 - Checked 19 additional tracked figures against source documents. The audit accompanies 40 remaining records with leads and scope checks for the next pass. No ownership verification flags changed.

@@ -1,6 +1,6 @@
 # Infrastructure Fund Heat Map
 
-A spinning globe of the world's biggest real assets: transport and infrastructure (Chinese-led and everyone else), real estate, and the art market. Each dot is one project, deal or market, colored hot to cold, with the owners behind it, the main driver, a CFA tie-in, and whether a secondaries angle exists.
+A spinning globe of the world's biggest real assets: transport and infrastructure (Chinese-led and everyone else), real estate, and the art market. Each dot is one project, deal or market, colored hot to cold, with the owners behind it, the main driver, and whether a secondaries angle exists.
 
 Built by AJ McBorrough as a learning project on real assets. All data comes from free public sources, with a link for every checked figure.
 
@@ -49,7 +49,7 @@ Top level: `{"as_of": "YYYY-MM-DD", "note": "...", "assets": [ ... ]}`
 | `heat` | `hot`, `neutral` or `cold`: a judgment from recent news, not a model yet |
 | `driver` | One of: Trade route shift, Energy transition, AI and data demand, Interest rates, Policy or subsidy, Geopolitics, Tourism and wealth, Distress or forced sale |
 | `note` | One or two plain sentences for a beginner |
-| `cfa` | The CFA topic it illustrates |
+| `cfa` | The CFA topic it illustrates. Not shown on the page (removed Dec 6 at AJ's request); kept in the data only |
 | `source` | https link for the size figure |
 | `verified` | `true` only if the `source` page states the figure |
 | `owners` | Owners or sponsors, with stakes where public |
