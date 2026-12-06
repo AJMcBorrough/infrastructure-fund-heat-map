@@ -9,7 +9,6 @@
      "n": "iShares Global Infrastructure ETF",
      "what": "A basket of about 75 listed infrastructure owners worldwide: toll roads, airports, pipelines and utilities.",
      "why": "The simplest single read on listed infrastructure as a whole.",
-     "cfa": "Portfolio Management: using an ETF as a market proxy",
      "s": "IGF",
      "td": "IGF"
     },
@@ -17,7 +16,6 @@
      "n": "SPDR S&P Global Infrastructure ETF",
      "what": "A similar global basket to IGF, tracking a different index provider.",
      "why": "Compare it with IGF to see how index rules change returns.",
-     "cfa": "Equity: index construction",
      "s": "GII",
      "td": "GII"
     },
@@ -25,7 +23,6 @@
      "n": "Global X US Infrastructure Development ETF",
      "what": "US companies that build infrastructure: materials, machinery, engineering.",
      "why": "A bet on construction spending, not on owning finished assets.",
-     "cfa": "Economics: fiscal policy and capital spending",
      "s": "PAVE",
      "td": "PAVE"
     }
@@ -38,7 +35,6 @@
      "n": "International Container Terminal Services (ICTSI)",
      "what": "A Philippine company that runs container terminals in about 20 countries.",
      "why": "One of the few pure listed port operators, with many emerging-market terminals.",
-     "cfa": "Alternative Investments: infrastructure with volume risk",
      "s": "ICT",
      "td": "ICT:PSE",
      "intl": true
@@ -47,7 +43,6 @@
      "n": "China Merchants Port",
      "what": "A Chinese state-backed port operator with terminals across Asia, Africa and Europe.",
      "why": "Owns Hambantota and other Belt and Road terminals on the globe.",
-     "cfa": "Economics: capital flows and state-led investment",
      "assets": [
       "hambantota"
      ],
@@ -59,7 +54,6 @@
      "n": "COSCO Shipping Ports",
      "what": "The port arm of China's largest shipping group.",
      "why": "Owns 60% of Chancay in Peru and runs Piraeus in Greece.",
-     "cfa": "Economics: trade routes and capital flows",
      "assets": [
       "chancay",
       "piraeus"
@@ -72,7 +66,6 @@
      "n": "Adani Ports and SEZ",
      "what": "India's largest private port operator.",
      "why": "Owns the new Vizhinjam deep-water port on the globe.",
-     "cfa": "Equity: valuing a growth infrastructure company",
      "assets": [
       "vizhinjam"
      ],
@@ -84,7 +77,6 @@
      "n": "CK Hutchison",
      "what": "A Hong Kong conglomerate with ports, telecoms and retail.",
      "why": "The seller in the stalled $23bn global ports sale.",
-     "cfa": "Ethics and risk: deal and regulatory risk",
      "assets": [
       "ck-ports"
      ],
@@ -101,7 +93,6 @@
      "n": "Aena",
      "what": "Spain's state-controlled airport operator, the world's largest by passengers.",
      "why": "A regulated airport business: returns are set partly by the regulator.",
-     "cfa": "Alternative Investments: regulated infrastructure",
      "s": "AENA",
      "td": "AENA:BME",
      "intl": true
@@ -110,7 +101,6 @@
      "n": "Grupo Aeroportuario del Sureste (ASUR)",
      "what": "Runs Cancun and other airports in Mexico, Puerto Rico and Colombia.",
      "why": "Tourism-driven traffic, so it swings with travel demand.",
-     "cfa": "Equity: revenue drivers and cyclicality",
      "s": "ASURB",
      "td": "ASURB:BMV",
      "intl": true
@@ -119,7 +109,6 @@
      "n": "Ferrovial",
      "what": "A toll road and airport owner and builder, listed in Madrid and New York.",
      "why": "Leads the JFK New Terminal One build on the globe.",
-     "cfa": "Alternative Investments: concessions",
      "assets": [
       "jfk-t1"
      ],
@@ -135,7 +124,6 @@
      "n": "Equinix",
      "what": "The largest data center REIT, renting space where networks meet.",
      "why": "A direct read on AI and cloud demand for data centers.",
-     "cfa": "Alternatives (real estate): REIT valuation with FFO",
      "s": "EQIX",
      "td": "EQIX"
     },
@@ -143,7 +131,6 @@
      "n": "Digital Realty",
      "what": "A data center REIT focused on large leases to cloud companies.",
      "why": "Compare with Equinix: bigger leases, lower margins.",
-     "cfa": "Equity: comparing business models",
      "s": "DLR",
      "td": "DLR"
     },
@@ -151,7 +138,6 @@
      "n": "American Tower",
      "what": "A REIT that owns cell towers and leases space to mobile carriers.",
      "why": "Long contracted leases make it behave a bit like a bond.",
-     "cfa": "Fixed Income: rate sensitivity of long cash flows",
      "s": "AMT",
      "td": "AMT"
     },
@@ -159,7 +145,6 @@
      "n": "Pacer Data and Infrastructure Real Estate ETF",
      "what": "A basket of data center and tower REITs.",
      "why": "The whole digital real estate theme in one fund.",
-     "cfa": "Portfolio Management: sector ETFs",
      "s": "SRVR",
      "td": "SRVR"
     },
@@ -167,7 +152,6 @@
      "n": "Blue Owl Capital",
      "what": "An alternative asset manager with a large data center financing business.",
      "why": "Its real assets funds back the Stargate site in Abilene.",
-     "cfa": "Alternative Investments: manager economics and fees",
      "assets": [
       "stargate"
      ],
@@ -183,7 +167,6 @@
      "n": "NextEra Energy",
      "what": "The largest US utility and a top wind and solar builder.",
      "why": "Regulated utility plus renewables growth in one stock.",
-     "cfa": "Fixed Income: why utilities fall when rates rise",
      "s": "NEE",
      "td": "NEE"
     },
@@ -191,7 +174,6 @@
      "n": "Brookfield Renewable Partners",
      "what": "Owns hydro, wind and solar plants worldwide.",
      "why": "A listed version of what private infrastructure funds buy.",
-     "cfa": "Alternative Investments: contracted cash flows",
      "s": "BEP",
      "td": "BEP"
     },
@@ -199,7 +181,6 @@
      "n": "Alerian MLP ETF",
      "what": "US pipeline and storage partnerships.",
      "why": "Pipelines earn fees on volume, a high-yield part of infrastructure.",
-     "cfa": "Equity: dividend yield and payout",
      "s": "AMLP",
      "td": "AMLP"
     },
@@ -207,7 +188,6 @@
      "n": "American Water Works",
      "what": "The largest US listed water utility.",
      "why": "Water is the most regulated and steady kind of infrastructure.",
-     "cfa": "Alternative Investments: core infrastructure",
      "s": "AWK",
      "td": "AWK"
     },
@@ -215,7 +195,6 @@
      "n": "TotalEnergies",
      "what": "A French oil, gas and power major.",
      "why": "Operator and 26.5% owner of Mozambique LNG on the globe.",
-     "cfa": "Ethics and risk: political risk in big projects",
      "assets": [
       "moz-lng"
      ],
@@ -231,7 +210,6 @@
      "n": "Vanguard Real Estate ETF",
      "what": "Almost every US REIT in one fund.",
      "why": "The standard benchmark for listed US property.",
-     "cfa": "Alternatives (real estate): REITs vs direct property",
      "s": "VNQ",
      "td": "VNQ"
     },
@@ -239,7 +217,6 @@
      "n": "Vanguard Global ex-US Real Estate ETF",
      "what": "Listed property companies outside the US.",
      "why": "Shows how property abroad is doing, including currency moves.",
-     "cfa": "Economics: currency return in foreign assets",
      "s": "VNQI",
      "td": "VNQI"
     },
@@ -247,7 +224,6 @@
      "n": "iShares Global REIT ETF",
      "what": "REITs from the US and abroad together.",
      "why": "One global property number to compare with IGF.",
-     "cfa": "Portfolio Management: diversification",
      "s": "REET",
      "td": "REET"
     },
@@ -255,7 +231,6 @@
      "n": "Prologis",
      "what": "The world's largest owner of warehouses.",
      "why": "Rides trade and e-commerce, and owns Mexico industrial parks through FIBRA Prologis.",
-     "cfa": "Equity: growth vs income REITs",
      "assets": [
       "mx-industrial"
      ],
@@ -266,7 +241,6 @@
      "n": "Vonovia",
      "what": "Germany's largest landlord, with about half a million flats.",
      "why": "A big rate-sensitive housing owner on the globe.",
-     "cfa": "Fixed Income: leverage and interest rates",
      "assets": [
       "vonovia"
      ],
@@ -283,7 +257,6 @@
      "n": "MarineMax",
      "what": "A US boat dealer that also owns marinas.",
      "why": "Safe Harbor is now private under Blackstone, so this is the nearest listed marina name.",
-     "cfa": "Equity: finding a listed proxy for a private asset",
      "assets": [
       "safe-harbor"
      ],
@@ -299,7 +272,6 @@
      "n": "Blackstone",
      "what": "The largest alternative asset manager, big in real estate and infrastructure.",
      "why": "Bought Safe Harbor Marinas; its share price reflects fundraising and fees.",
-     "cfa": "Alternative Investments: fees and fund structure",
      "assets": [
       "safe-harbor"
      ],
@@ -310,7 +282,6 @@
      "n": "KKR",
      "what": "A private equity and infrastructure manager.",
      "why": "One of the largest infrastructure fund raisers.",
-     "cfa": "Alternative Investments: private fund life cycle",
      "s": "KKR",
      "td": "KKR"
     },
@@ -318,7 +289,6 @@
      "n": "Brookfield Asset Management",
      "what": "Manages Brookfield's infrastructure, renewables and property funds.",
      "why": "Raised some of the biggest infrastructure and transition funds on record.",
-     "cfa": "Alternative Investments: fee-related earnings",
      "s": "BAM",
      "td": "BAM"
     },
@@ -326,7 +296,6 @@
      "n": "BlackRock",
      "what": "The largest asset manager; owns Global Infrastructure Partners (GIP).",
      "why": "Leads the buyer group in the CK Hutchison ports deal.",
-     "cfa": "Portfolio Management: active vs passive managers",
      "assets": [
       "ck-ports"
      ],
@@ -337,7 +306,6 @@
      "n": "Carlyle",
      "what": "A private equity manager with an airport platform.",
      "why": "Backs JFK New Terminal One through its airport platform.",
-     "cfa": "Alternative Investments: private equity in infrastructure",
      "assets": [
       "jfk-t1"
      ],
@@ -353,7 +321,6 @@
      "n": "iShares MSCI ACWI ETF (global stocks)",
      "what": "About 2,500 large and mid-sized companies across developed and emerging markets.",
      "why": "The yardstick: every return above is compared with this one.",
-     "cfa": "Portfolio Management: benchmarks and excess return",
      "s": "ACWI",
      "td": "ACWI"
     }

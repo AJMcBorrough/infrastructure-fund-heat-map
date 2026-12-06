@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 (tracker: no CFA tie-in)
+- Removed the CFA tie-in from the tracker's price detail card and from `data/watchlist.json`, at AJ's request.
+
 ## 2026-12-05 (figure verification)
 - Checked 19 additional tracked figures against source documents. The audit accompanies 40 remaining records with leads and scope checks for the next pass. No ownership verification flags changed.
 ## 2026-12-05 (tracker page)
