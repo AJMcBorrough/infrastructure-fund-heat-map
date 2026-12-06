@@ -133,7 +133,7 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 <p><b>1M and 12M</b> are price returns over the last month and year, in that local currency. They leave out dividends, so for high-paying infrastructure and REIT names they understate what a holder actually earned.</p>
 <p><b>vs world</b> is the 12-month return minus the return of ACWI, an ETF that holds about 2,500 stocks worldwide. A positive number means it beat global stocks; this is called excess or active return.</p>
 <p><b>The chart</b> shows growth of 100: both lines start at 100 on the first day of the range, so you can compare the stock with global stocks at a glance.</p>
-<p><b>Where prices come from.</b> Your browser asks <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> directly, using your own free key (sign up at twelvedata.com, then paste the key above). The key is saved only in this browser and is never sent to this site. The free plan allows 8 names a minute and 800 a day, so the first load fills in over about five minutes; after that, prices are kept in this browser for 12 hours. The free plan covers US-listed stocks and ETFs; some names listed abroad (Hong Kong, India, Manila, Madrid, Mexico, Frankfurt) may need a paid plan and will say so. Twelve Data licenses the free plan for personal use, so each visitor uses their own key.</p>
+<p><b>Where prices come from.</b> Your browser asks <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> directly, using your own free key (sign up at twelvedata.com, then paste the key above). The key is saved only in this browser and is never sent to this site. The free plan allows 8 names a minute and 800 a day, so the first load fills in over about five minutes; after that, prices are kept in this browser for 12 hours. The free plan covers stocks and ETFs listed on US exchanges only. Where a company trades only abroad, the list uses a US-listed fund that holds a big share of it (marked "stand-in"), or links to a free quote page. Twelve Data licenses the free plan for personal use, so each visitor uses their own key.</p>
 <p><b>Before buying anything:</b> an ETF like IGF or VNQ spreads your money over many companies, while a single stock like Equinix rides on one. Check the fund's fees (expense ratio) and remember that names listed abroad add currency risk. The list of names lives in <code>data/watchlist.json</code>; add or remove names there. Not investment advice.</p>
 </details>
 </section>
@@ -197,7 +197,7 @@ function retOver(v,months){if(!v||v.length<2)return null;const l=v[v.length-1],b
 function stats(s){const d=cache[s];const v=d?.v;if(!v||v.length<2)return null;
  const l=v[v.length-1],p=v[v.length-2];
  return{v,cur:d.cur||'',last:l[1],date:l[0],day:(l[1]/p[1]-1)*100,m1:retOver(v,1),m12:retOver(v,12),ex:d.ex||''}}
-function noData(it){const e=cache[it.s]?.err;if(e)return e;if(!key)return'Add a free key above';return loading?'Loading…':'No price yet'}
+function noData(it){if(it.s&&!it.td)return'Not on the free plan';const e=cache[it.s]?.err;if(e)return e;if(!key)return'Add a free key above';return loading?'Loading…':'No price yet'}
 function spark(v){const w=v.slice(-66).map(x=>x[1]),mn=Math.min(...w),mx=Math.max(...w),r=mx-mn||1;
  const p=w.map((y,i)=>(i/(w.length-1)*72).toFixed(1)+','+(22-(y-mn)/r*20).toFixed(1)).join(' ');
  return`<svg viewBox="0 0 72 24" aria-hidden="true"><polyline points="${p}" fill="none" stroke="${w[w.length-1]>=w[0]?'var(--up)':'var(--dn)'}" stroke-width="1.5"/></svg>`}
@@ -206,7 +206,7 @@ function renderTable(){const b=stats(bench);let h='<thead><tr><th>Name</th><th c
   for(const it of g.items){const s=stats(it.s),rel=s&&b&&s.m12!=null&&b.m12!=null&&it.s!==bench?s.m12-b.m12:null;
    h+=`<tr tabindex="0" data-s="${esc(it.s)}" class="${it.s===prSel?'sel':''}" aria-selected="${it.s===prSel}"><td><div class="tk">${esc(it.s)}</div><div class="nm" title="${esc(it.n)}">${esc(it.n)}</div></td>`+
    (s?`<td class="num">${fmt(s.last)} <span class="small muted">${esc(s.cur)}</span></td><td class="num ${cls(s.day)}">${pct(s.day)}</td><td class="num hide-s ${cls(s.m1)}">${pct(s.m1)}</td><td class="num ${cls(s.m12)}">${pct(s.m12)}</td><td class="num hide-s ${cls(rel)}">${it.s===bench?'<span class="small muted">benchmark</span>':pp(rel)}</td><td class="sp hide-s">${spark(s.v)}</td>`
-   :`<td class="small muted" colspan="6">${esc(noData(it))}</td>`)+'</tr>'}}
+   :`<td class="small muted" colspan="6">${esc(noData(it))}${it.quote&&safeUrl(it.quote)?` · <a href="${esc(it.quote)}" rel="noopener" target="_blank">See price</a>`:''}</td>`)+'</tr>'}}
  $('ptbl').innerHTML=h+'</tbody>'}
 function selItem(){return items.find(x=>x.s===prSel)}
 function renderDetail(){const it=selItem(),s=stats(prSel),b=stats(bench);if(!it)return;
@@ -216,7 +216,7 @@ function renderDetail(){const it=selItem(),s=stats(prSel),b=stats(bench);if(!it)
  const rel=s&&b&&s.m12!=null&&b.m12!=null&&it.s!==bench?s.m12-b.m12:null;
  $('facts').innerHTML=s?`<div class="fact"><b class="${cls(s.m12)}">${pct(s.m12)}</b><span>12-month price return</span></div>`+(it.s!==bench?`<div class="fact"><b class="${cls(rel)}">${pp(rel)}</b><span>vs global stocks (ACWI)</span></div>`:'')+`<div class="fact"><b class="${cls(s.m1)}">${pct(s.m1)}</b><span>1-month price return</span></div>`:'';
  const links=(it.assets||[]).map(id=>{const a=ASSETS.find(x=>x.id===id);return`<a href="${globeLink(id)}">${esc(a?a.name:id)}</a>`}).join(', ');
- $('about').innerHTML=`<dt>What it is</dt><dd>${esc(it.what)}</dd><dt>Why it is on the list</dt><dd>${esc(it.why)}</dd>`+(links?`<dt>On the globe</dt><dd>${links}</dd>`:'');
+ $('about').innerHTML=`<dt>What it is</dt><dd>${esc(it.what)}</dd><dt>Why it is on the list</dt><dd>${esc(it.why)}</dd>`+(links?`<dt>On the globe</dt><dd>${links}</dd>`:'')+(!it.td&&it.quote&&safeUrl(it.quote)?`<dt>Price</dt><dd>Trades only outside the US, which the free price plan doesn't cover. <a href="${esc(it.quote)}" rel="noopener" target="_blank">See its price on Google Finance</a></dd>`:'');
  draw()}
 const svg=$('chart');
 function draw(){if(tab!=='prices')return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const s=stats(prSel),b=prSel!==bench?stats(bench):null;
@@ -244,10 +244,10 @@ $('ranges').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if
 function pick(s){prSel=s;renderTable();renderDetail();if(tab==='prices')history.replaceState(null,'','#prices/'+encodeURIComponent(s))}
 $('ptbl').addEventListener('click',e=>{const r=e.target.closest('tr[data-s]');if(r){pick(r.dataset.s);if(matchMedia('(max-width:960px)').matches)$('pdetail').scrollIntoView({behavior:'smooth',block:'start'})}});
 $('ptbl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const r=e.target.closest('tr[data-s]');if(r){e.preventDefault();pick(r.dataset.s);$('ptbl').querySelector(`tr[data-s="${CSS.escape(r.dataset.s)}"]`)?.focus()}}});
-function renderStatus(){const el=$('pstatus'),have=items.filter(it=>stats(it.s)).length;
+function renderStatus(){const el=$('pstatus'),have=items.filter(it=>stats(it.s)).length,tot=items.filter(it=>it.td).length;
  if(!key){el.innerHTML=`<span class="pill">No key yet</span><span>Paste a free <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> key to load prices. It stays in this browser.</span>`;return}
  const t=Math.max(0,...Object.values(cache).map(c=>c.t||0));
- el.innerHTML=`<span class="pill ${have?'live':''}">${have?'Live':'Waiting'}</span><span>${have} of ${items.length} names priced${t?', fetched '+esc(new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}. Daily closes from Twelve Data.</span>`}
+ el.innerHTML=`<span class="pill ${have?'live':''}">${have?'Live':'Waiting'}</span><span>${have} of ${tot} names priced${t?', fetched '+esc(new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}. Daily closes from Twelve Data.</span>`}
 function tdUrl(syms){return'https://api.twelvedata.com/time_series?interval=1day&outputsize=270&order=asc&symbol='+encodeURIComponent(syms.join(','))+'&apikey='+encodeURIComponent(key)}
 async function fetchBatch(batch){const r=await fetch(tdUrl(batch.map(it=>it.td)));const j=await r.json();
  if(j.status==='error'&&(j.code===401||j.code===403||j.code===429||batch.length===1&&j.code!==400&&j.code!==404))throw Object.assign(new Error(j.message||'Request refused'),{code:j.code});
@@ -256,7 +256,7 @@ async function fetchBatch(batch){const r=await fetch(tdUrl(batch.map(it=>it.td))
   else{const m=d?.message||'No data returned';cache[it.s]={t:Date.now(),err:/plan|upgrade|grow|pro\b|available starting/i.test(m)?'Not on the free plan':'No data: '+m.slice(0,80)}}}
  store.set('prices',cache)}
 async function loadPrices(force){clearTimeout(timer);renderStatus();if(!key){renderTable();renderDetail();return}
- const need=items.filter(it=>force||!cache[it.s]||Date.now()-cache[it.s].t>TTL);
+ const need=items.filter(it=>it.td&&(force||!cache[it.s]||Date.now()-cache[it.s].t>TTL));
  const first=need.filter(it=>it.s===bench||it.s===prSel),rest=need.filter(it=>!first.includes(it)).sort((a,b)=>(a.intl?1:0)-(b.intl?1:0));
  const q=[...first,...rest];if(!q.length){$('pmsg').textContent='';renderTable();renderDetail();return}
  loading=true;renderTable();renderDetail();

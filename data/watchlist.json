@@ -1,5 +1,5 @@
 {
- "note": "Listed stocks and funds the tracker follows. 's' is the ticker shown on the page; 'td' is the Twelve Data symbol (SYMBOL:EXCHANGE outside the US); 'intl' marks a non-US listing, which Twelve Data's free plan may not cover. 'assets' are ids in data/assets.json that this name links to on the globe.",
+ "note": "Listed stocks and funds on the tracker's prices tab. 's' is the ticker shown; 'td' is the Twelve Data symbol, which must be a US exchange listing for the free plan (it covers no OTC and no foreign exchanges). Where a name has no US listing and no fund holds a large share of it, 'td' is null and 'quote' links to a free quote page instead. 'assets' are ids in data/assets.json.",
  "benchmark": "ACWI",
  "groups": [
   {
@@ -32,12 +32,12 @@
    "g": "Ports",
    "items": [
     {
-     "n": "International Container Terminal Services (ICTSI)",
-     "what": "A Philippine company that runs container terminals in about 20 countries.",
-     "why": "One of the few pure listed port operators, with many emerging-market terminals.",
-     "s": "ICT",
-     "td": "ICT:PSE",
-     "intl": true
+     "s": "EPHE",
+     "td": "EPHE",
+     "n": "iShares MSCI Philippines ETF (stand-in for ICTSI)",
+     "what": "A fund of about 40 Philippine stocks. ICTSI, the Philippine container terminal operator, is its largest holding at about a quarter of the fund.",
+     "why": "ICTSI itself trades only in Manila, which the free price plan doesn't cover; this US-listed fund is the closest way to follow it.",
+     "assets": []
     },
     {
      "n": "China Merchants Port",
@@ -47,8 +47,8 @@
       "hambantota"
      ],
      "s": "0144.HK",
-     "td": "0144:HKEX",
-     "intl": true
+     "td": null,
+     "quote": "https://www.google.com/finance/quote/144:HKG"
     },
     {
      "n": "COSCO Shipping Ports",
@@ -59,8 +59,8 @@
       "piraeus"
      ],
      "s": "1199.HK",
-     "td": "1199:HKEX",
-     "intl": true
+     "td": null,
+     "quote": "https://www.google.com/finance/quote/1199:HKG"
     },
     {
      "n": "Adani Ports and SEZ",
@@ -70,19 +70,18 @@
       "vizhinjam"
      ],
      "s": "ADANIPORTS",
-     "td": "ADANIPORTS:NSE",
-     "intl": true
+     "td": null,
+     "quote": "https://www.google.com/finance/quote/ADANIPORTS:NSE"
     },
     {
-     "n": "CK Hutchison",
-     "what": "A Hong Kong conglomerate with ports, telecoms and retail.",
-     "why": "The seller in the stalled $23bn global ports sale.",
+     "s": "EWH",
+     "td": "EWH",
+     "n": "iShares MSCI Hong Kong ETF (stand-in for CK Hutchison)",
+     "what": "A fund of about 35 Hong Kong stocks. CK Hutchison is one of its top three holdings, at about 5.6%.",
+     "why": "CK Hutchison, the seller in the stalled $23bn ports sale, trades only in Hong Kong; this fund moves partly with it.",
      "assets": [
       "ck-ports"
-     ],
-     "s": "0001.HK",
-     "td": "0001:HKEX",
-     "intl": true
+     ]
     }
    ]
   },
@@ -90,20 +89,19 @@
    "g": "Airports and roads",
    "items": [
     {
-     "n": "Aena",
-     "what": "Spain's state-controlled airport operator, the world's largest by passengers.",
-     "why": "A regulated airport business: returns are set partly by the regulator.",
-     "s": "AENA",
-     "td": "AENA:BME",
-     "intl": true
+     "s": "PAC",
+     "td": "PAC",
+     "n": "Grupo Aeroportuario del Pacífico (stand-in for Aena)",
+     "what": "Runs Guadalajara, Tijuana and other airports in Mexico, plus two in Jamaica.",
+     "why": "Aena trades only in Madrid. PAC is a US-listed airport operator with the same kind of concession business.",
+     "assets": []
     },
     {
-     "n": "Grupo Aeroportuario del Sureste (ASUR)",
+     "n": "Grupo Aeroportuario del Sureste (ASUR), New York listing",
      "what": "Runs Cancun and other airports in Mexico, Puerto Rico and Colombia.",
      "why": "Tourism-driven traffic, so it swings with travel demand.",
-     "s": "ASURB",
-     "td": "ASURB:BMV",
-     "intl": true
+     "s": "ASR",
+     "td": "ASR"
     },
     {
      "n": "Ferrovial",
@@ -245,8 +243,8 @@
       "vonovia"
      ],
      "s": "VNA",
-     "td": "VNA:XETR",
-     "intl": true
+     "td": null,
+     "quote": "https://www.google.com/finance/quote/VNA:ETR"
     }
    ]
   },
