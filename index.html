@@ -64,7 +64,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 #globe .sphere{fill:url(#ocean);stroke:#86aabc;stroke-width:1}
-#globe .c{stroke:#253f42;stroke-opacity:.76;stroke-width:.7;fill-opacity:.18} #globe .c.sel{stroke:#fff;stroke-opacity:1;stroke-width:1.6;fill-opacity:.11} #globe .grat{opacity:.22}
+#globe .c{stroke:#253f42;stroke-opacity:.76;stroke-width:.7} #globe .c.sel{stroke:#fff;stroke-opacity:1;stroke-width:1.6} #globe .grat{opacity:.22}
 #globe .marker{cursor:pointer}#globe .pictogram{font-size:13px;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#20313a}
 .country-picker{display:flex;gap:.6rem;align-items:center;padding:.65rem;font-size:.85rem}.country-picker select{color:inherit;background:var(--card);border:1px solid var(--edge);border-radius:6px;padding:.3rem}
 #why figure{margin:.85rem 0}#why figure img,#why .country-outline{width:100%;display:block;border-radius:8px}#why .country-outline{background:#b3d3db}#why figcaption{font-size:.75rem;line-height:1.3;margin-top:.4rem}#why details{padding:.65rem 0;border-top:1px solid var(--edge)}#why summary{cursor:pointer;font-weight:600}#why summary small{display:block;margin:.25rem 0 0 1rem;font-weight:400}
@@ -332,7 +332,7 @@ function redraw(){
  }
  gP.selectAll('g.marker').attr('transform',d=>{const p=proj([d.lon,d.lat]);return p?`translate(${p[0]},${p[1]})`:null}).attr('display',d=>c&&d3.geoDistance([d.lon,d.lat],c)<1.55?null:'none');
 }
-function drawCountries(){const h=countryHeat();gC.selectAll('path').style('fill',d=>h[d.properties.name]==null?'transparent':shade(h[d.properties.name])).classed('sel',d=>sel&&sel.type==='c'&&sel.n===d.properties.name)}
+function drawCountries(){const h=countryHeat();gC.selectAll('path').style('fill',d=>h[d.properties.name]==null?'transparent':shade(h[d.properties.name])).style('fill-opacity',d=>{const v=h[d.properties.name];return v==null?0:Math.abs(v)<.2?.12:.2+.12*Math.min(1,Math.abs(v))}).classed('sel',d=>sel&&sel.type==='c'&&sel.n===d.properties.name)}
 function drawPoints(){
  const v=visible();
  gA.selectAll('path').data((ORIGIN[led]?v.filter(a=>a.lead.includes(led)).map(a=>({id:led+':'+a.id,type:'LineString',coordinates:[ORIGIN[led],[a.lon,a.lat]]})):[]),d=>d.id).join('path').attr('class','arc '+led).attr('d',path);
