@@ -93,7 +93,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
-<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a></nav>
+<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html">Estimator</a></nav>
 <h1>Where the world's biggest real assets are heating up</h1>
 <p class="lede">The largest transport and infrastructure projects, real estate and art markets in every region, whoever is behind them. Drag to spin the globe, scroll or pinch to zoom, and click a dot for the why.</p>
 <p class="small muted" id="asof"></p>
@@ -358,7 +358,7 @@ function secAngle(a){
  return `<div class="sec-angle"><span class="tag sec-flag sec-${esc(a.sec_flag||'none_known')}">${esc(SECFLAG[a.sec_flag]||SECFLAG.none_known)}</span>
  <table class="small sec-tbl">${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
  <p class="small">${esc(a.sec_flag_reason||'')}</p>
- <p class="small muted">${a.fund_verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Fund source</a>`:'<span class="todo">Fund details to verify</span>'}</p></div>`;
+ <p class="small"><a href="estimator.html?${new URLSearchParams({asset:a.id,strategy:a.cat==='re'?'real_estate':'infrastructure',...(a.vintage?{vintage:a.vintage}:{})}).toString().replace(/&/g,'&amp;')}">Estimate a secondary price</a></p><p class="small muted">${a.fund_verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Fund source</a>`:'<span class="todo">Fund details to verify</span>'}</p></div>`;
 }
 function itemCard(a){
  const src=safeUrl(a.source);

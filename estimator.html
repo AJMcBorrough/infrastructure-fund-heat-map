@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secondary Value Estimator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* A teaching model: what might a buyer pay for a stake in a private fund, and why.
+   Same palette and type as the globe and tracker. No libraries, no build step. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f7,#0b1317);--sea:light-dark(#dfeaee,#10222b);--ink:light-dark(#11201f,#e7eeee);--mute:light-dark(#52615e,#9fb0ae);
+--line:light-dark(#d5dddc,#24343a);--card:light-dark(#ffffff,#122127);--focus:#2c74c9;
+--up:light-dark(#0a7a3d,#3ccf7a);--dn:light-dark(#c4200f,#ff6b5a);--mid:light-dark(#a9b4b1,#5b6c71);
+--dist:light-dark(#1f6f8b,#5fb3d1);--call:light-dark(#a35a12,#e7a25c);--nav:light-dark(#11201f,#e7eeee)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:20px}h3{font-size:16px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+nav.top{display:flex;gap:6px;margin-bottom:14px;font-size:14px}
+nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a{color:light-dark(#1f5fa8,#8fc0f5)}
+a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.muted{color:var(--mute)}.small{font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+form.inputs{display:grid;gap:12px}
+form.inputs label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+form.inputs input,form.inputs select{font:15px Inter,sans-serif;min-height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.asset{background:var(--sea);border-radius:10px;padding:10px 12px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px 14px}.tile b{display:block;font:700 26px/1.15 Archivo,sans-serif;font-variant-numeric:tabular-nums}.tile span{font-size:13px;color:var(--mute)}
+.why{font-size:15px;max-width:75ch;margin:0 0 12px}
+svg{display:block;width:100%;height:auto}svg text{fill:var(--mute);font:12px Inter,sans-serif}svg .gl{stroke:var(--line)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:4px}.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:right;border-bottom:1px solid var(--line);padding:6px 8px}th:first-child{text-align:left}
+td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}td:first-child{text-align:left;color:var(--mute)}
+td.base{font-weight:700;background:var(--sea)}
+.scroll{overflow-x:auto}
+details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointer;font-weight:600;min-height:32px}details.learn p,details.learn li{color:var(--mute)}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<nav class="top" aria-label="Pages"><a href="index.html">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html" aria-current="page">Estimator</a></nav>
+<h1>Secondary value estimator</h1>
+<p class="lede">What might a buyer pay for a stake in a private fund, as a percent of its reported value (NAV)? This teaching model projects the fund's future cash flows, discounts them at the buyer's target return, and sets the answer next to what the market is paying. It is an estimate from simple assumptions, not a real price.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="grid">
+<aside class="card">
+<div class="asset" id="asset" hidden></div>
+<form class="inputs" id="f" style="margin-top:12px">
+<label>Strategy<select id="strategy"><option value="infrastructure">Infrastructure</option><option value="real_estate">Real estate</option><option value="buyout">Buyout</option><option value="venture">Venture</option><option value="credit">Credit</option></select></label>
+<label>Fund vintage (first close year)<input id="vintage" type="number" min="1990" max="2030" step="1"></label>
+<label>NAV of the stake today (US$ millions)<input id="nav" type="number" min="1" step="1"></label>
+<label>Unfunded commitment the buyer takes on (US$ millions)<input id="unf" type="number" min="0" step="1"></label>
+<label>Fund term (years)<input id="term" type="number" min="5" max="20" step="1"></label>
+<label>Yearly growth of the assets (%)<input id="growth" type="number" min="-10" max="30" step="0.5"></label>
+<label>Buyer's target return (IRR, %)<input id="target" type="number" min="1" max="40" step="0.5"></label>
+<label>Markdown the buyer applies to NAV (%)<input id="mark" type="number" min="0" max="80" step="1"></label>
+<label>Price to test (% of NAV)<input id="price" type="number" min="1" max="150" step="1"></label>
+</form>
+</aside>
+<section class="card" aria-live="polite">
+<div class="tiles" id="tiles"></div>
+<p class="why" id="why"></p>
+<h2>Projected cash flows to the buyer</h2>
+<p class="small muted" style="margin:2px 0 0">US$ millions a year: distributions received, capital calls paid, and the NAV left in the fund</p>
+<svg id="chart" role="img" aria-label="Projected yearly distributions, capital calls and NAV"></svg>
+<div class="key"><span><span class="sw" style="background:var(--dist)"></span>Distributions</span><span><span class="sw" style="background:var(--call)"></span>Capital calls</span><span><span class="sw" style="background:var(--nav);height:2px;vertical-align:4px"></span>NAV left</span></div>
+<h2 style="margin-top:22px">Price as % of NAV</h2>
+<p class="small muted" style="margin:2px 0 8px">How the price moves with the buyer's target return and how far it marks down NAV. Your inputs are the shaded cell.</p>
+<div class="scroll"><table id="sens"></table></div>
+</section>
+</div>
+
+<details class="learn">
+<summary>How this works, and its limits</summary>
+<p><b>The model.</b> A simplified, yearly version of the fund model published by Dean Takahashi and Seth Alexander of the Yale Investments Office ("Illiquid Alternative Asset Fund Modeling", <i>Journal of Portfolio Management</i>, 2002; summarised in <a href="https://arxiv.org/pdf/2207.07767" target="_blank" rel="noopener">this paper</a>). Each year the fund calls a share of the unfunded commitment (25% in year one, 33% in year two, then 50% of what is left, until halfway through the term, after which the rest is never called), the assets grow at the growth rate, and the fund pays out a share of NAV that rises with age: the larger of a yield and (age ÷ term) to the power of a "bow". By the end of the term everything is paid out. A fund already past its term is assumed to wind down over the next three years.</p>
+<p><b>The price</b> is today's value of all future distributions minus all future calls, discounted at the buyer's target return (cash flows land mid-year), divided by the reported NAV. A buyer who wants a higher return, or trusts the NAV less, pays less.</p>
+<p><b>Assumptions, not facts.</b> The default growth, bow, yield and term for each strategy are round illustrative numbers chosen for teaching, not taken from a source. Change them and watch the price move. Real buyers model each underlying company or asset, fees and carried interest, which this model leaves out (it treats NAV and cash flows as already net of fees).</p>
+<p><b>The market line</b> is Jefferies' latest average price for LP portfolios in that strategy, from the tracker's Secondaries tab. It is an average across many deals, not a price for this fund.</p>
+<p><b>Hot and cold.</b> When you open this page from a globe asset, its heat is shown. Whether hot assets sell at smaller discounts is a question to test with real deals, not a known rule.</p>
+</details>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap small muted" style="border-top:1px solid var(--line);padding-top:14px">Built by AJ McBorrough as a learning tool. Estimates from a simple model; nothing here is investment advice.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(n,d=0)=>n==null||!isFinite(n)?'–':n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const NOW=new Date().getFullYear();
+/* Illustrative teaching defaults, not sourced: growth g, bow b, yield y, term L (years) */
+const P={infrastructure:{n:'Infrastructure',g:8,b:2.5,y:.04,L:12},real_estate:{n:'Real estate',g:6,b:2.5,y:.03,L:10},buyout:{n:'Buyout',g:10,b:2.5,y:0,L:12},venture:{n:'Venture',g:12,b:5,y:0,L:12},credit:{n:'Credit',g:7,b:1.5,y:.08,L:8}};
+let MARKET=null,ASSET=null;
+
+function project(o){
+ const s=P[o.strategy],age=Math.max(0,NOW-o.vintage),Leff=Math.max(o.term,age+3),g=o.growth/100;
+ let nav=o.nav*(1-o.mark/100),unf=o.unf;const rows=[];
+ for(let k=1;k<=40;k++){const t=age+k;
+  const call=t>Math.ceil(o.term/2)?0:unf*(t<=1?.25:t<=2?1/3:.5);unf-=call;
+  const grown=nav*(1+g),rd=t>=Leff?1:Math.max(s.y,Math.pow(t/Leff,s.b));
+  const dist=rd*grown;nav=grown+call-dist;
+  rows.push({year:NOW+k,call,dist,nav:Math.max(0,nav)});
+  if(t>=Leff)break;
+ }
+ return rows}
+const pv=(rows,r)=>rows.reduce((a,x,i)=>a+(x.dist-x.call)/Math.pow(1+r,i+.5),0);
+function irr(rows,price){const f=r=>pv(rows,r)-price;let lo=-.9,hi=3;if(f(lo)*f(hi)>0)return null;for(let i=0;i<100;i++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}return(lo+hi)/2}
+function priceFor(o,target,mark){const rows=project({...o,mark});return pv(rows,target/100)/o.nav*100}
+
+function read(){return{strategy:$('strategy').value,vintage:+$('vintage').value||NOW-6,nav:Math.max(1,+$('nav').value||100),unf:Math.max(0,+$('unf').value||0),term:Math.min(20,Math.max(5,+$('term').value||P[$('strategy').value].L)),growth:isFinite(+$('growth').value)&&$('growth').value!==''?+$('growth').value:P[$('strategy').value].g,target:Math.max(1,+$('target').value||15),mark:Math.min(80,Math.max(0,+$('mark').value||0)),price:Math.max(1,+$('price').value||90)}}
+
+function render(){
+ const o=read(),s=P[o.strategy],rows=project(o),model=pv(rows,o.target/100)/o.nav*100;
+ const mk=MARKET&&MARKET[o.strategy]!=null?MARKET[o.strategy]:null;
+ const r=irr(rows,o.price/100*o.nav),dists=rows.reduce((a,x)=>a+x.dist,0),calls=rows.reduce((a,x)=>a+x.call,0),mult=dists/(o.price/100*o.nav+calls);
+ const age=Math.max(0,NOW-o.vintage);
+ $('tiles').innerHTML=`<div class="tile"><b>${fmt(model)}%</b><span>of NAV the model pays at a ${fmt(o.target,1)}% target return</span></div>`+
+  `<div class="tile"><b>${mk!=null?fmt(mk)+'%':'–'}</b><span>${mk!=null?`market average for ${esc(s.n.toLowerCase())}, ${esc(MARKET.period.toLowerCase())} (Jefferies)`:'no market average for this strategy yet'}</span></div>`+
+  `<div class="tile"><b>${r==null?'–':fmt(r*100,1)+'%'}</b><span>IRR if you pay ${fmt(o.price)}% of NAV</span></div>`+
+  `<div class="tile"><b>${isFinite(mult)?fmt(mult,2)+'x':'–'}</b><span>money multiple at that price</span></div>`;
+ const gap=mk!=null?model-mk:null;
+ let w=`${/^[aeiou]/i.test(s.n)?'An':'A'} ${esc(s.n.toLowerCase())} fund from ${esc(o.vintage)} is ${esc(age)} years into a ${esc(o.term)}-year life${age>=o.term?', so it is past its term and assumed to wind down over the next three years':''}. `;
+ w+=`At a ${fmt(o.target,1)}% target return the model would pay ${fmt(model)}% of NAV`;
+ if(gap!=null)w+=Math.abs(gap)<1.5?`, about the same as the ${fmt(mk)}% market average.`:gap<0?`, ${fmt(-gap)} points below the ${fmt(mk)}% market average: market buyers are accepting a lower return than ${fmt(o.target,1)}%, or expecting more growth.`:`, ${fmt(gap)} points above the ${fmt(mk)}% market average: recent buyers paid less, often a sign they doubt the reported NAV or expect slower growth. Try a NAV markdown.`;
+ else w+='.';
+ if(o.unf>0)w+=calls>.01?` The model expects US$${fmt(calls,1)} million of the US$${fmt(o.unf)} million unfunded to be called; those calls count against the price, because the buyer pays them.`:` The fund is past its investment period, so the model assumes the US$${fmt(o.unf)} million unfunded is never called.`;
+ if(ASSET)w+=` ${esc(ASSET.name)} is marked ${esc(ASSET.heat)} on the globe; whether that changes the discount is still an open question.`;
+ $('why').innerHTML=w;
+ drawChart(rows);
+ const T=[10,12,15,18,20],M=[0,10,20];if(!T.includes(o.target))T.push(o.target);if(!M.includes(o.mark))M.push(o.mark);T.sort((a,b)=>a-b);M.sort((a,b)=>a-b);
+ $('sens').innerHTML='<thead><tr><th>Target return</th>'+M.map(m=>`<th>NAV markdown ${fmt(m)}%</th>`).join('')+'</tr></thead><tbody>'+T.map(t=>'<tr><td>'+fmt(t,1)+'%</td>'+M.map(m=>`<td class="${t===o.target&&m===o.mark?'base':''}">${fmt(priceFor(o,t,m))}%</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+
+function drawChart(rows){
+ const W=640,H=260,L=44,R=12,T=14,B=30,n=rows.length,mx=Math.max(1,...rows.map(x=>Math.max(x.dist,x.nav))),mn=Math.max(...rows.map(x=>x.call),0);
+ const top=mx*1.08,bot=-Math.max(mn*1.2,top*.08),y=v=>T+(H-T-B)*(top-v)/(top-bot),bw=(W-L-R)/n;
+ const step=Math.pow(10,Math.floor(Math.log10(top/2))),tk=[];for(let t=Math.ceil(bot/step)*step;t<=top;t+=step)tk.push(t);
+ let g=tk.map(t=>`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${fmt(Math.abs(t)<1e-9?0:t)}</text>`).join('');
+ g+=`<line x1="${L}" x2="${W-R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mid)"/>`;
+ rows.forEach((x,i)=>{const cx=L+i*bw+bw*.15,w=bw*.7;
+  g+=`<rect x="${cx}" y="${y(x.dist)}" width="${w}" height="${Math.max(0,y(0)-y(x.dist))}" fill="var(--dist)"><title>${x.year}: distributions ${fmt(x.dist,1)}m</title></rect>`;
+  if(x.call>.01)g+=`<rect x="${cx}" y="${y(0)}" width="${w}" height="${Math.max(0,y(-x.call)-y(0))}" fill="var(--call)"><title>${x.year}: capital calls ${fmt(x.call,1)}m</title></rect>`;
+  if(n<=12||i%2===0)g+=`<text x="${cx+w/2}" y="${H-B+18}" text-anchor="middle">${x.year}</text>`});
+ g+=`<polyline fill="none" stroke="var(--nav)" stroke-width="2" points="${rows.map((x,i)=>`${L+i*bw+bw/2},${y(x.nav)}`).join(' ')}"/>`;
+ $('chart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('chart').innerHTML=g}
+
+function setDefaults(strategy){const s=P[strategy];$('term').value=s.L;$('growth').value=s.g;if(MARKET&&MARKET[strategy]!=null)$('price').value=MARKET[strategy]}
+
+(async()=>{
+ const q=new URLSearchParams(location.search),st=q.get('strategy');
+ $('strategy').value=P[st]?st:'infrastructure';$('vintage').value=+q.get('vintage')||NOW-6;$('nav').value=100;$('unf').value=10;$('target').value=15;$('mark').value=0;$('price').value=90;
+ try{const r=await fetch('data/secondaries.json',{cache:'no-cache'});const j=await r.json();MARKET=(j.pricing||[]).at(-1)||null}catch(e){MARKET=null}
+ const id=q.get('asset');
+ if(id){try{const r=await fetch('data/assets.json',{cache:'no-cache'});const j=await r.json();ASSET=(j.assets||[]).find(a=>a.id===id)||null}catch(e){ASSET=null}}
+ if(ASSET){const a=$('asset');a.hidden=false;a.innerHTML=`<b>${esc(ASSET.name)}</b><div class="small muted">${esc(ASSET.fund||ASSET.owners||'')}</div><a class="small" href="index.html#asset=${encodeURIComponent(ASSET.id)}">Back to the globe</a>${ASSET.vintage?'':'<div class="small muted">Fund vintage not known yet: the vintage below is an example.</div>'}`}
+ if(ASSET&&ASSET.vintage)$('vintage').value=ASSET.vintage;
+ setDefaults($('strategy').value);
+ $('strategy').addEventListener('change',()=>{setDefaults($('strategy').value);render()});
+ $('f').addEventListener('input',e=>{if(e.target.id!=='strategy')render()});
+ render();
+})();
+}
+</script>
+</body>
+</html>

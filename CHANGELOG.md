@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 (secondary value estimator)
+- New page `estimator.html`: enter a fund's strategy, vintage, NAV, unfunded commitment, term, growth, target return and NAV markdown, and it projects yearly calls, distributions and NAV with a simplified Takahashi-Alexander model, prices the stake as % of NAV, shows the IRR and multiple at a test price, and a sensitivity table. The latest market average comes from `data/secondaries.json`. Strategy defaults (growth, bow, yield, term) are round teaching numbers, not sourced, and the page says so.
+- Asset cards with a Secondary angle box link to it ("Estimate a secondary price"), and the globe and tracker nav bars link to it. No data files changed.
+
 ## 2026-12-06 (tracker: secondaries tab)
 - New "Secondaries" tab on `tracker.html`: tiles for the latest half-year, a stacked chart of LP-led and GP-led volume from H1 2024 to H1 2026, a chart of LP portfolio pricing as a percent of NAV by strategy (real estate and infrastructure highlighted), and the secondaries fund closes from `data/fund_closes.json`.
 - New data file `data/secondaries.json`. Every figure is from Jefferies' free Global Secondary Market Reviews ([Jan 2025](https://jefferies.com/wp-content/uploads/sites/4/2025/02/Jefferies-Global-Secondary-Market-Review-January-2025.pdf), [Jul 2025](https://www.jefferies.com/wp-content/uploads/sites/4/2025/08/Jefferies-Global-Secondary-Market-Review-July-2025.pdf), [FY2025 summary](https://www.jefferies.com/insights/the-big-picture/2025-global-secondary-market-review-another-record-breaking-year/), [Jul 2026](https://www.jefferies.com/wp-content/uploads/sites/4/2026/07/Jefferies-Global-Secondary-Market-Review-July-2026.pdf)). LP-led volume for H1 and H2 2024 and all of H2 2025 are worked out from stated totals and are marked `derived`. Infrastructure pricing appears only for mid 2026, the first period Jefferies broke it out.
