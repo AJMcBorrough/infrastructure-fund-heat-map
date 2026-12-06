@@ -75,7 +75,7 @@ function show(id){const w=W.find(x=>x.id===id)||W[0];if(!w)return;cur=w.id;const
  <p class="thesis">${esc(w.thesis)}</p>
  <div class="verdict"><b>${esc(w.verdict)}</b><span>${esc(w.verdict_reason)}</span></div>
  <h3>The asset</h3>
- <dl class="facts"><dt>Size</dt><dd>${esc(a.value_text)}${a.verified?link(a.source,'source'):' <span class="small muted">(to verify)</span>'}</dd><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Main driver</dt><dd>${esc(a.driver)}</dd></dl>
+ <dl class="facts"><dt>Key figure</dt><dd>${esc(a.value_text)}${a.verified?link(a.source,'source'):' <span class="small muted">(to verify)</span>'}</dd><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Main driver</dt><dd>${esc(a.driver)}</dd></dl>
  <h3>Owners and fund</h3>
  <dl class="facts"><dt>Owners</dt><dd>${esc(a.owners||a.backer)}${a.owners_verified?link(a.owners_source,'source'):' <span class="small muted">(to verify)</span>'}</dd><dt>Fund</dt><dd>${esc(a.fund||'Not identified yet')}${a.fund_verified?link(a.fund_source,'source'):''}</dd><dt>Manager</dt><dd>${esc(a.manager||'Not identified yet')}</dd><dt>Vintage</dt><dd>${a.vintage!=null?esc(a.vintage):'Not known'}</dd></dl>
  <h3>Secondary angle</h3>

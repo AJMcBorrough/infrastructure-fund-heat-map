@@ -49,7 +49,7 @@ button:focus-visible,tr:focus-visible{outline:3px solid var(--focus);outline-off
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;margin:8px 6px 0 0;background:var(--sea)}
 .tag.unchecked{background:transparent;border:1.5px dashed light-dark(#8a5a00,#f3c66b);color:light-dark(#8a5a00,#f3c66b);padding:1px 7px}
 .heat-hot{background:var(--hot);color:#fff}.heat-cold{background:var(--cold);color:#fff}.heat-neutral{background:var(--mid);color:var(--ink)}
-.val{font:700 26px/1.15 Archivo,sans-serif;margin-top:10px}
+.val{font:700 26px/1.15 Archivo,sans-serif;margin-top:10px}.val.long{font:600 17px/1.35 Archivo,sans-serif}
 .muted{color:var(--mute)}.small{font-size:13px}
 a{color:light-dark(#1f5fa8,#8fc0f5)}
 .todo{color:light-dark(#8a5a00,#f3c66b);font-weight:600}
@@ -119,7 +119,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 
 <section style="margin-top:34px">
 <h2>All assets in view</h2>
-<p class="small muted">Sorted by region. "Checked" means the figure was confirmed on the linked page; "to verify" items are next on the research list. Port traffic uses IMF PortWatch where comparable observations exist. Other asset labels use editorial judgment.</p>
+<p class="small muted">Sorted by region. "Checked" means the key figure was confirmed on the linked page. Most key figures are a cost or deal value; where the source gives none, it is another stated fact such as route length, capacity or vacancy; "to verify" items are next on the research list. Port traffic uses IMF PortWatch where comparable observations exist. Other asset labels use editorial judgment.</p>
 <div class="scroll"><table class="stack" id="tbl"></table></div>
 </section>
 <section style="margin-top:34px;border-top:1px solid var(--line);padding-top:18px;max-width:72ch">
@@ -180,14 +180,18 @@ async function init(){
    x.measuredTraffic=portTraffic.ports[x.id];
    x.heat=x.measuredTraffic.score==='steady'?'neutral':x.measuredTraffic.score;
   }
-  $('#asof').textContent=`Data as of ${a.as_of||'?'} · ${assets.length} assets · ${assets.filter(x=>x.verified).length} figures checked against a source so far. Ringed dots are still being verified.`;
+  $('#asof').textContent=`Data as of ${a.as_of||'?'} · ${assets.length} assets · ${(n=>n===assets.length?`all ${n} key figures checked against a source.`:`${n} key figures checked against a source so far. Ringed dots are still being verified.`)(assets.filter(x=>x.verified).length)}`;
+  if(assets.every(x=>x.verified))$('#chks').style.display='none';
   $('#status').remove();
  }catch(e){$('#status').textContent='Could not load the data: '+e.message;return}
  setupControls();setupGlobe();renderAll();
  const fromHash=()=>{const m=/^#asset=(.+)$/.exec(location.hash);if(m&&assets.some(a=>a.id===decodeURIComponent(m[1]))){pickId(decodeURIComponent(m[1]));$('#globe').scrollIntoView({block:'center'})}};
  fromHash();addEventListener('hashchange',fromHash);
  const picker=$('#country-picker');
- for(const name of [...new Set([...world.features.map(f=>f.properties.name),...assets.map(a=>a.country)])].sort()) picker.add(new Option(name,name));
+ const tracked=new Set(assets.map(a=>a.country));
+ const grp=(label,names)=>{const g=document.createElement('optgroup');g.label=label;for(const n of names)g.append(new Option(n,n));picker.append(g)};
+ grp('Countries with tracked assets',[...tracked].sort());
+ grp('Other countries',[...new Set(world.features.map(f=>f.properties.name))].filter(n=>!tracked.has(n)).sort());
  picker.onchange=()=>{
   if(!picker.value)return;
   const country=world.features.find(f=>f.properties.name===picker.value);
@@ -379,7 +383,7 @@ function itemCard(a){
   : 'Editorial heat';
  const heatLabel=traffic&&a.heat==='neutral'?'Steady':({neutral:'Neutral',hot:'Hot',cold:'Cold',unscored:'Unscored'})[a.heat];
  return `<h3>${esc(a.name)}</h3><div class="small muted">${esc(a.country)} · ${esc(a.region)} · ${esc(CATNAME[a.cat])} · ${esc(a.sub)}${a.lead.length?' · Led by '+esc(a.lead.map(k=>LEADNAME[k]).join(', ')):''}</div>
- <div class="val">${esc(a.value_text)}</div>
+ <div class="small muted" style="margin-top:10px">Key figure</div><div class="val${String(a.value_text||'').length>40?' long':''}" style="margin-top:2px">${esc(a.value_text)}</div>
  <span class="tag heat-${esc(a.heat)}">${esc(heatLabel)}</span><span class="tag">${esc(a.stage)}</span>${a.verified?'':'<span class="tag unchecked" title="The size figure has not been confirmed on a source page yet">Not yet verified</span>'}
  <p class="small muted">${trafficContext}</p><dl><dt>What is happening</dt><dd>${esc(a.note)}</dd>${why?`<dt>Why it matters</dt><dd>${esc(why.why)}${whyLinks}</dd>`:""}<dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}${a.sec?secAngle(a):''}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd>
  <dt>Source</dt><dd>${a.verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Checked source</a>`:src?`<span class="todo">To verify.</span> <a href="${esc(src)}" target="_blank" rel="noopener">Lead source</a>`:'<span class="todo">To verify.</span> Next on the research list.'}</dd></dl>`;
@@ -517,7 +521,7 @@ $('#why').addEventListener('click',e=>{const b=e.target.closest('button[data-id]
 function pickId(id){const a=assets.find(x=>x.id===id);if(!a)return;sel={type:'a',id};fly([a.lon,a.lat],Math.max(2.2,d3.zoomTransform(svg.node()).k));drawPoints();drawCountries();drawWhy()}
 function drawTable(){
  const order=Object.keys(REGIONS),v=[...visible()].sort((a,b)=>order.indexOf(a.region)-order.indexOf(b.region)||a.cat.localeCompare(b.cat)||(b.usd_bn||0)-(a.usd_bn||0));
- $('#tbl').innerHTML=`<thead><tr><th>Asset</th><th>Region</th><th>Type</th><th>Size</th><th>Stage</th><th>Checked</th></tr></thead><tbody>`+v.map(a=>`<tr tabindex="0" data-id="${esc(a.id)}"><td><span class="dot" style="background:${heatCol(a.heat)}"></span>${esc(a.name)}<div class="small muted">${esc(a.country)}</div></td><td>${esc(a.region)}</td><td>${esc(CATNAME[a.cat])}${a.led==='china'?'<div class="small muted">Chinese-led</div>':''}</td><td>${esc(a.value_text)}</td><td>${esc(a.stage)}</td><td>${a.verified&&safeUrl(a.source)?`<a href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener">Checked</a>`:'<span class="todo">To verify</span>'}</td></tr>`).join('')+'</tbody>';
+ $('#tbl').innerHTML=`<thead><tr><th>Asset</th><th>Region</th><th>Type</th><th>Key figure</th><th>Stage</th><th>Checked</th></tr></thead><tbody>`+v.map(a=>`<tr tabindex="0" data-id="${esc(a.id)}"><td><span class="dot" style="background:${heatCol(a.heat)}"></span>${esc(a.name)}<div class="small muted">${esc(a.country)}</div></td><td>${esc(a.region)}</td><td>${esc(CATNAME[a.cat])}${a.led==='china'?'<div class="small muted">Chinese-led</div>':''}</td><td>${esc(a.value_text)}</td><td>${esc(a.stage)}</td><td>${a.verified&&safeUrl(a.source)?`<a href="${esc(safeUrl(a.source))}" target="_blank" rel="noopener">Checked</a>`:'<span class="todo">To verify</span>'}</td></tr>`).join('')+'</tbody>';
 }
 $('#tbl').addEventListener('click',e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr[data-id]');if(!r)return;pickId(r.dataset.id);$('#globe').scrollIntoView({behavior:'smooth',block:'center'})});
 $('#tbl').addEventListener('keydown',e=>{if(e.key==='Enter'){const r=e.target.closest('tr[data-id]');if(r)pickId(r.dataset.id)}});
