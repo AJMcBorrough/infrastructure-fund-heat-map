@@ -114,13 +114,13 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 
 <section style="margin-top:34px">
 <h2>All assets in view</h2>
-<p class="small muted">Sorted by region. "Checked" means the figure was confirmed on the linked page; "to verify" items are next on the research list. Hot and cold are a first judgment from recent news, not a model yet.</p>
+<p class="small muted">Sorted by region. "Checked" means the figure was confirmed on the linked page; "to verify" items are next on the research list. Port traffic uses IMF PortWatch where comparable observations exist. Other asset labels use editorial judgment.</p>
 <div class="scroll"><table class="stack" id="tbl"></table></div>
 </section>
 <section style="margin-top:34px;border-top:1px solid var(--line);padding-top:18px;max-width:72ch">
 <h2>About</h2>
 <p>Built by AJ McBorrough as a learning project on real assets: where infrastructure, real estate and art money is going around the world, and why. Each asset links to the free public source its figures come from, and a research agent checks and updates the data every week.</p>
-<p class="small muted">Hot and cold labels are a judgment from recent news, not investment advice.</p>
+<p class="small muted">Port traffic compares estimated vessel calls over matched 90-day windows. Other heat labels use recent news.</p>
 </section>
 </div></main>
 
@@ -148,6 +148,7 @@ const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const heatCol=h=>h==='hot'?'var(--hot)':h==='cold'?'var(--cold)':'var(--mid)';
 const shade=v=>v==null?'var(--land)':v>=.6?'var(--hot)':v>=.2?'var(--warm)':v>-.2?'var(--mid)':v>-.6?'var(--cool)':'var(--cold)';
 let countryCards=new Map();
+let portTraffic={ports:{}};
 let assets=[],world=null,cat='all',led='all',secOnly=false,sel=null;
 if(!window.d3){$('#status').textContent='The globe library could not load. Check your connection and reload.';}
 else init();
@@ -156,12 +157,21 @@ async function init(){
  try{
   const [w,a]=await Promise.all([fetch('data/countries.json').then(r=>{if(!r.ok)throw new Error('countries '+r.status);return r.json()}),fetch('data/assets.json').then(r=>{if(!r.ok)throw new Error('assets '+r.status);return r.json()})]);
   const leads=await fetch('data/leads.json').then(r=>r.ok?r.json():{leads:{}}).catch(()=>({leads:{}}));
-  const cardData=await fetch('data/country-cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+  const [cardData,trafficData]=await Promise.all([
+   fetch('data/country-cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
+   fetch('data/port-traffic.json').then(r=>r.ok?r.json():{ports:{}}).catch(()=>({ports:{}}))
+  ]);
+  portTraffic=trafficData;
   countryCards=new Map(cardData.map(card=>[card.country,card]));
   world=w;
   if(!world.features.some(f=>f.properties.name==='Singapore'))world.features.push(singaporeSceneBoundary);
   assets=(a.assets||[]).filter(x=>isFinite(+x.lon)&&isFinite(+x.lat));
   for(const x of assets)x.lead=Array.isArray(leads.leads?.[x.id])?leads.leads[x.id]:(x.led==='china'?['china']:[]);
+  for(const x of assets){
+   if(!Object.hasOwn(portTraffic.ports,x.id))continue;
+   x.measuredTraffic=portTraffic.ports[x.id];
+   x.heat=x.measuredTraffic.score==='steady'?'neutral':x.measuredTraffic.score;
+  }
   $('#asof').textContent=`Data as of ${a.as_of||'?'} · ${assets.length} assets · ${assets.filter(x=>x.verified).length} figures checked against a source so far.`;
   $('#status').remove();
  }catch(e){$('#status').textContent='Could not load the data: '+e.message;return}
@@ -297,7 +307,7 @@ function fly(lonlat,k){
  if(k)svg.transition().duration(1000).call(zoomB.scaleTo,k);
 }
 const visible=()=>assets.filter(a=>(cat==='all'||a.cat===cat)&&(led==='all'||a.lead.includes(led))&&(!secOnly||a.sec));
-function countryHeat(){const m={};for(const a of visible()){(m[a.country]=m[a.country]||[]).push(HEATV[a.heat]??0)}const o={};for(const k in m)o[k]=m[k].reduce((x,y)=>x+y,0)/m[k].length;return o}
+function countryHeat(){const m={};for(const a of visible()){if(a.heat==="unscored")continue;(m[a.country]=m[a.country]||[]).push(HEATV[a.heat]??0)}const o={};for(const k in m)o[k]=m[k].reduce((x,y)=>x+y,0)/m[k].length;return o}
 function redraw(){
  svg.select('.sphere').attr('d',path({type:'Sphere'}));svg.select('.grat').attr('d',path);
  gC.selectAll('path').attr('d',path);
@@ -337,10 +347,16 @@ function drawPoints(){
 }
 function itemCard(a){
  const src=safeUrl(a.source);
+ const traffic=a.measuredTraffic;
+ const trafficContext=traffic?traffic.yoy_pct!=null
+  ? `IMF PortWatch · 90 days to ${esc(portTraffic.current_end)} · ${esc(traffic.recent_calls)} vs ${esc(traffic.prior_calls)} calls a year earlier (${esc(traffic.yoy_pct)}%)`
+  : `IMF PortWatch · ${esc(traffic.reason||'Insufficient comparable vessel calls')}`
+  : 'Editorial heat';
+ const heatLabel=traffic&&a.heat==='neutral'?'Steady':({neutral:'Neutral',hot:'Hot',cold:'Cold',unscored:'Unscored'})[a.heat];
  return `<h3>${esc(a.name)}</h3><div class="small muted">${esc(a.country)} · ${esc(a.region)} · ${esc(CATNAME[a.cat])} · ${esc(a.sub)}${a.lead.length?' · Led by '+esc(a.lead.map(k=>LEADNAME[k]).join(', ')):''}</div>
  <div class="val">${esc(a.value_text)}</div>
- <span class="tag heat-${esc(a.heat)}">${esc(a.heat==='neutral'?'Neutral':a.heat==='hot'?'Hot':'Cold')}</span><span class="tag">${esc(a.stage)}</span>
- <dl><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd><dt>CFA link</dt><dd>${esc(a.cfa)}</dd>
+ <span class="tag heat-${esc(a.heat)}">${esc(heatLabel)}</span><span class="tag">${esc(a.stage)}</span>
+ <p class="small muted">${trafficContext}</p><dl><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd><dt>CFA link</dt><dd>${esc(a.cfa)}</dd>
  <dt>Source</dt><dd>${a.verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Checked source</a>`:src?`<span class="todo">To verify.</span> <a href="${esc(src)}" target="_blank" rel="noopener">Lead source</a>`:'<span class="todo">To verify.</span> Next on the research list.'}</dd></dl>`;
 }
 function listBtns(list){return `<ul class="mini">${list.map(a=>`<li><span class="dot" style="background:${heatCol(a.heat)}"></span><button data-id="${esc(a.id)}">${esc(a.name)}</button></li>`).join('')}</ul>`}
