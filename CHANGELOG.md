@@ -2,6 +2,8 @@
 
 ## 2026-12-06 (port traffic and research notes)
 - Brought ChatGPT's PR 16 and PR 17 into main. They had been merged into other PR branches, not main. Port heat for six of ten ports now comes from IMF PortWatch vessel calls over matched 90-day windows, and asset cards show the counts (`data/port-traffic.json`, `scripts/refresh_port_traffic.py`). The research book and evidence records are now in `research/`. The CFA row stays removed, as decided in PR 20.
+## 2026-12-06 (tracker: free-plan swaps)
+- Twelve Data's free plan covers only US exchange listings (no OTC, no foreign exchanges), so foreign-only names are swapped: ICTSI to EPHE (ICTSI about 24% of it), CK Hutchison to EWH (about 5.6%), Aena to PAC (US-listed Mexican airport peer), ASUR to its NYSE listing ASR. China Merchants Port, COSCO Shipping Ports, Adani Ports and Vonovia have no good US stand-in, so they stay on the list with a link to a free quote page.
 
 ## 2026-12-06 (tracker: no CFA tie-in)
 - Removed the CFA tie-in from the tracker's price detail card and from `data/watchlist.json`, and the "CFA link" row from the globe's asset cards, at AJ's request. The `cfa` field stays in `data/assets.json` but is no longer shown.
