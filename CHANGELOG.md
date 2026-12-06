@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 (country shading)
+- Countries now carry a light heat tint: the average heat of the projects in view in each country (warm for hot, blue for cold), using IMF PortWatch scores for ports where they exist. Hot and cold countries are tinted at about 20 to 32% opacity, neutral ones at 12%, and countries with no tracked project stay clear, so the dots and funding lines stay in front.
+
 ## 2026-12-06 (port traffic and research notes)
 - Brought ChatGPT's PR 16 and PR 17 into main. They had been merged into other PR branches, not main. Port heat for six of ten ports now comes from IMF PortWatch vessel calls over matched 90-day windows, and asset cards show the counts (`data/port-traffic.json`, `scripts/refresh_port_traffic.py`). The research book and evidence records are now in `research/`. The CFA row stays removed, as decided in PR 20.
 ## 2026-12-06 (tracker: free-plan swaps)
