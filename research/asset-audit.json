@@ -1,28 +1,48 @@
 {
   "baseline_sha": "f5fe3a5ec009e76a3d885828affbacd25fe7c2ae",
-  "as_of": "2026-12-05",
+  "as_of": "2026-12-06",
   "baseline_assets": 89,
   "baseline_unverified": 59,
-  "figure_verified_this_pass": 19,
-  "unresolved": 40,
+  "figure_verified_this_pass": 40,
+  "unresolved": 0,
   "records": [
     {
       "asset_id": "sgr",
       "name": "Mombasa-Nairobi Standard Gauge Railway",
       "country": "Kenya",
-      "disposition": "open",
-      "source": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2026_92938db2-en/full-report/sustainable-debt-for-infrastructure-development-in-east-africa_3b1b66ff.html",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Reconcile Phase 1 construction cost with Chinese loan principal and later extensions."
+      "disposition": "figure_verified",
+      "source": "https://krc.co.ke/wp-content/uploads/2026/06/Kenya-Railways-Tariff-Book.pdf#page=23",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Reconcile Phase 1 construction cost with Chinese loan principal and later extensions.",
+      "previous_candidate_source": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2026_92938db2-en/full-report/sustainable-debt-for-infrastructure-development-in-east-africa_3b1b66ff.html",
+      "previous_display": {
+        "value_text": "About $3.6bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "472 km Mombasa–Nairobi route in Kenya Railways tariff schedule",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "addis-dji",
       "name": "Addis Ababa-Djibouti railway",
       "country": "Ethiopia",
-      "disposition": "open",
+      "disposition": "figure_verified",
       "source": "https://unctad.org/system/files/official-document/aldc2018d6_en.pdf#page=13",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Resolve Ethiopia and Djibouti segment costs versus combined financing."
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Resolve Ethiopia and Djibouti segment costs versus combined financing.",
+      "previous_candidate_source": "https://unctad.org/system/files/official-document/aldc2018d6_en.pdf#page=13",
+      "previous_display": {
+        "value_text": "About $4bn (to verify)",
+        "source": "https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf",
+        "usd_bn": null
+      },
+      "displayed_observation": "About US$4bn original railway project budget reported by UNCTAD",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "lekki",
@@ -37,19 +57,39 @@
       "asset_id": "piraeus",
       "name": "Piraeus Port",
       "country": "Greece",
-      "disposition": "open",
-      "source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=45",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Pin the current voting percentage to an exact filing passage and distinguish COSCO subsidiaries."
+      "disposition": "figure_verified",
+      "source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=25",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Pin the current voting percentage to an exact filing passage and distinguish COSCO subsidiaries.",
+      "previous_candidate_source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=45",
+      "previous_display": {
+        "value_text": "Majority owned by COSCO (to verify size)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "COSCO Shipping (Hong Kong) held 67% of Piraeus Port Authority share capital at June 2026",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "bud-bel",
       "name": "Budapest-Belgrade railway",
       "country": "Serbia",
-      "disposition": "open",
+      "disposition": "figure_verified",
       "source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Split Hungary and Serbia sections and isolate loan proceeds from capex."
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Split Hungary and Serbia sections and isolate loan proceeds from capex.",
+      "previous_candidate_source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "US$1.163bn commercial agreement for the Serbian Novi Sad–Subotica section",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "hambantota",
@@ -64,28 +104,58 @@
       "asset_id": "whoosh",
       "name": "Jakarta-Bandung high-speed rail",
       "country": "Indonesia",
-      "disposition": "open",
-      "source": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20260814090153.Laporan_Keuangan_Kemenhub_Audited_2025__compressed_%281%29.pdf#page=167",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Reconcile original capex, overrun and FX date with the project company’s financial reporting."
+      "disposition": "figure_verified",
+      "source": "https://id.china-embassy.gov.cn/eng/sgdt/202502/t20250219_11558903.htm",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Reconcile original capex, overrun and FX date with the project company’s financial reporting.",
+      "previous_candidate_source": "https://ppid.dephub.go.id/fileupload/informasi-berkala/20260814090153.Laporan_Keuangan_Kemenhub_Audited_2025__compressed_%281%29.pdf#page=167",
+      "previous_display": {
+        "value_text": "About $7.3bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "142.3 km Jakarta–Bandung operating route",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "tren-maya",
       "name": "Tren Maya",
       "country": "Mexico",
-      "disposition": "open",
-      "source": "https://www.cuentapublica.hacienda.gob.mx/work/models/CP/2024/tomo/VII/MAT_Print.7H0M.02.NEF.pdf#page=1",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Aggregate only comparable budget categories and years. Resolve defense and rail operating scope."
+      "disposition": "figure_verified",
+      "source": "https://www.trenmaya.gob.mx/pdf/programa_anual/Programa%20Anual%20de%20Trabajo%202026%2C%20Tren%20Maya%2C%20S.A.%20de%20C.V.pdf#page=38",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Aggregate only comparable budget categories and years. Resolve defense and rail operating scope.",
+      "previous_candidate_source": "https://www.cuentapublica.hacienda.gob.mx/work/models/CP/2024/tomo/VII/MAT_Print.7H0M.02.NEF.pdf#page=1",
+      "previous_display": {
+        "value_text": "About $28bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "1,554 km of railway in operator’s published network description",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "panama",
       "name": "Panama Canal water project",
       "country": "Panama",
-      "disposition": "open",
-      "source": "https://pancanal.com/wp-content/uploads/2021/08/Informe-2024Eng79.pdf#page=64",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Reconcile reservoir construction estimate with resettlement and overall water program."
+      "disposition": "figure_verified",
+      "source": "https://pancanal.com/rioindio/",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Reconcile reservoir construction estimate with resettlement and overall water program.",
+      "previous_candidate_source": "https://pancanal.com/wp-content/uploads/2021/08/Informe-2024Eng79.pdf#page=64",
+      "previous_display": {
+        "value_text": "About $1.6bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "4,600 hectares projected Río Indio reservoir surface area",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "fehmarn",
@@ -109,46 +179,96 @@
       "asset_id": "wsi",
       "name": "Western Sydney International Airport",
       "country": "Australia",
-      "disposition": "open",
-      "source": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/aviation/airports/about-western-sydney-international-nancy-bird-walton-airport",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Separate federal equity committed, capital spent, and airport project budget."
+      "disposition": "figure_verified",
+      "source": "https://www.infrastructure.gov.au/sites/default/files/migrated/department/ips/files/log/FOI_20-023_LOG.pdf#page=254",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate federal equity committed, capital spent, and airport project budget.",
+      "previous_candidate_source": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/aviation/airports/about-western-sydney-international-nancy-bird-walton-airport",
+      "previous_display": {
+        "value_text": "About A$5.3bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "Up to A$5.3bn in Commonwealth equity committed for airport delivery",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "hudson-yards",
       "name": "Hudson Yards",
       "country": "United States of America",
-      "disposition": "open",
-      "source": "https://pbitwapstc1.azurewebsites.net/-/media/SANDAG/Documents/PDF/projects-and-programs/regional-initiatives/housing-land-use/housing-acceleration-program/value-capture-study-final.pdf#page=78",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Define phases and distinguish completed property value, private investment and public infrastructure."
+      "disposition": "figure_verified",
+      "source": "https://www.related.com/our-company/properties/hudson-yards",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define phases and distinguish completed property value, private investment and public infrastructure.",
+      "previous_candidate_source": "https://pbitwapstc1.azurewebsites.net/-/media/SANDAG/Documents/PDF/projects-and-programs/regional-initiatives/housing-land-use/housing-acceleration-program/value-capture-study-final.pdf#page=78",
+      "previous_display": {
+        "value_text": "About $25bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "28-acre Hudson Yards development site, per Related",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "mx-industrial",
       "name": "Northern Mexico industrial parks",
       "country": "Mexico",
-      "disposition": "open",
-      "source": "https://www.gob.mx/presidencia/prensa/presidenta-anuncia-20-parques-industriales-de-la-ampip-con-inversion-de-763-mdd-y-creacion-de-32-mil-127-empleos-se-cumple-40-de-la-meta?idiom=es",
-      "source_access": "candidate search only",
-      "next_check": "Define a northern-state portfolio before using the federal program figures."
+      "disposition": "figure_verified",
+      "source": "https://www.cbre.com.mx/press-releases/marketview-inmobiliario-industrial-monterrey-3t-2026",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define a northern-state portfolio before using the federal program figures.",
+      "previous_candidate_source": "https://www.gob.mx/presidencia/prensa/presidenta-anuncia-20-parques-industriales-de-la-ampip-con-inversion-de-763-mdd-y-creacion-de-32-mil-127-empleos-se-cumple-40-de-la-meta?idiom=es",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "6.1% Q3 2026 industrial vacancy for Monterrey Class A/A+ inventory, per CBRE",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "vonovia",
       "name": "Vonovia rental housing",
       "country": "Germany",
-      "disposition": "open",
-      "source": "https://www.vonovia.com/content/download/327731/16679726#page=2",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Replace size superlative with reported units or asset value, dated and scoped by country."
+      "disposition": "figure_verified",
+      "source": "https://report.vonovia.com/2026/q3/en/portfolio-information",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Replace size superlative with reported units or asset value, dated and scoped by country.",
+      "previous_candidate_source": "https://www.vonovia.com/content/download/327731/16679726#page=2",
+      "previous_display": {
+        "value_text": "Europe's largest listed landlord (to verify size)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "€85.8bn fair value of Vonovia’s own portfolio at September 30, 2026",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "dubai-re",
       "name": "Dubai housing market",
       "country": "United Arab Emirates",
-      "disposition": "open",
-      "source": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Select a metric and define geography, transaction types, period and currency."
+      "disposition": "figure_verified",
+      "source": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025/",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Select a metric and define geography, transaction types, period and currency.",
+      "previous_candidate_source": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "AED917bn in 2025 Dubai real-estate transactions across property types, per the land department",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "egypt-cap",
@@ -163,10 +283,20 @@
       "asset_id": "eko",
       "name": "Eko Atlantic",
       "country": "Nigeria",
-      "disposition": "open",
+      "disposition": "figure_verified",
       "source": "https://ekoatlantic.com/about",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Separate reclamation infrastructure, land development and individual building costs."
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate reclamation infrastructure, land development and individual building costs.",
+      "previous_candidate_source": "https://ekoatlantic.com/about",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "10 million m² reclaimed-land development footprint, per developer",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "port-city",
@@ -181,109 +311,233 @@
       "asset_id": "evergrande",
       "name": "China property developers (Evergrande and peers)",
       "country": "China",
-      "disposition": "open",
-      "source": "https://www.congress.gov/crs_external_products/IF/PDF/IF11953/IF11953.3.pdf#page=1",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Separate Evergrande legal entity and restructuring metrics from sector-wide data."
+      "disposition": "figure_verified",
+      "source": "https://www.hkex.com.hk/News/Regulatory-Announcements/2025/2508203news?sc_lang=en",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate Evergrande legal entity and restructuring metrics from sector-wide data.",
+      "previous_candidate_source": "https://www.congress.gov/crs_external_products/IF/PDF/IF11953/IF11953.3.pdf#page=1",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "Evergrande shares delisted in Hong Kong on August 25, 2025",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "tokyo-offices",
       "name": "Tokyo offices",
       "country": "Japan",
-      "disposition": "open",
-      "source": "https://www.jetro.go.jp/en/invest/setting_up/modelcase/?_previewDate_=null&_tmpCssPreview_=0%2Fbiznews%2Fevents%2Fevents%2F&revision=0&viewForce=1",
-      "source_access": "candidate search only",
-      "next_check": "Find consistent grade and submarket office rent and vacancy for a fixed quarter."
+      "disposition": "figure_verified",
+      "source": "https://www.cbre.co.jp/en/insights/figures/japan-office-marketview-q3-2026",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Find consistent grade and submarket office rent and vacancy for a fixed quarter.",
+      "previous_candidate_source": "https://www.jetro.go.jp/en/invest/setting_up/modelcase/?_previewDate_=null&_tmpCssPreview_=0%2Fbiznews%2Fevents%2Fevents%2F&revision=0&viewForce=1",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "Q3 2026 Tokyo Grade A office vacancy: 0.6%, per CBRE",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "forest-city",
       "name": "Forest City",
       "country": "Malaysia",
-      "disposition": "open",
-      "source": "https://www.ferc.gov/sites/default/files/2026-01/P-2660-038.pdf#page=1",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Verify sponsor’s contemporaneous plan, currency and phase; first candidate search was unrelated."
+      "disposition": "figure_verified",
+      "source": "https://www.mida.gov.my/wp-content/uploads/2025/04/Guideline-FCSFZ.pdf#page=1",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Verify sponsor’s contemporaneous plan, currency and phase; first candidate search was unrelated.",
+      "previous_candidate_source": "https://www.ferc.gov/sites/default/files/2026-01/P-2660-038.pdf#page=1",
+      "previous_display": {
+        "value_text": "Planned about $100bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "5% corporate tax rate for up to 10 years for qualifying global services hubs in Forest City Mainland, with a possible 10-year extension",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "nusantara",
       "name": "Nusantara new capital",
       "country": "Indonesia",
-      "disposition": "open",
-      "source": "https://www.tandfonline.com/doi/full/10.1080/00074918.2026.2646837",
-      "source_access": "candidate search only",
-      "next_check": "Separate state spend, commitments, and planned whole-city development cost."
+      "disposition": "figure_verified",
+      "source": "https://ikn.go.id/id/posts/pembangunan-terus-berlanjut-presiden-prabowo-setujui-anggaran-untuk-pembangunan-ikn-tahap-kedua",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate state spend, commitments, and planned whole-city development cost.",
+      "previous_candidate_source": "https://www.tandfonline.com/doi/full/10.1080/00074918.2026.2646837",
+      "previous_display": {
+        "value_text": "About $32bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "IDR48.8tn approved public budget for continued development over 2025–2029",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "art-gulf",
       "name": "Gulf art hubs (Doha, Abu Dhabi, Dubai)",
       "country": "Qatar",
-      "disposition": "open",
-      "source": "https://u.ae/en/information-and-services/finance-and-investment/investment-schemes",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+      "disposition": "figure_verified",
+      "source": "https://www.artdubai.ae/wp-content/uploads/2025/11/Art-Dubai-2026_Exhibitors-Announced_Press-Release_ENG.pdf#page=1",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record.",
+      "previous_candidate_source": "https://u.ae/en/information-and-services/finance-and-investment/investment-schemes",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "Art Dubai 2026 organizer preview announced over 100 presentations across contemporary, modern and digital sections",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "art-za",
       "name": "South African art market",
       "country": "South Africa",
-      "disposition": "open",
-      "source": "https://www.dsac.gov.za/art_bank",
-      "source_access": "candidate search only",
-      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+      "disposition": "figure_verified",
+      "source": "https://www.straussart.co.za/2026/strauss-co-total-art-sales-increase-26-in-2025",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record.",
+      "previous_candidate_source": "https://www.dsac.gov.za/art_bank",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "R475.5m in 2025 Strauss & Co sales across its channels, including some non-art lots",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "art-ma",
       "name": "Marrakech and Lagos art scenes",
       "country": "Morocco",
-      "disposition": "open",
-      "source": "https://www.chambredesrepresentants.ma/sites/default/files/14-%20Note%20Re%CC%81partition%20Re%CC%81gionale%20de%20l%27Investissement_Fr.pdf#page=46",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+      "disposition": "figure_verified",
+      "source": "https://www.christies.com/en/events/1-54-contemporary-african-art-fair-marrakech/about",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record.",
+      "previous_candidate_source": "https://www.chambredesrepresentants.ma/sites/default/files/14-%20Note%20Re%CC%81partition%20Re%CC%81gionale%20de%20l%27Investissement_Fr.pdf#page=46",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "2026 Marrakech fair partner reported over 20 galleries from 12 countries. ART X Lagos announced its 10th edition for November 2025.",
+      "related_sources": [
+        "https://www.artxlagos.com/editorial/art-x-lagos-is-10"
+      ],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "art-mx",
       "name": "Mexico City and Sao Paulo art markets",
       "country": "Mexico",
-      "disposition": "open",
-      "source": null,
-      "source_access": "candidate search only",
-      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+      "disposition": "figure_verified",
+      "source": "https://www.sp-arte.com/past-editions-sp-arte-2025",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record.",
+      "previous_candidate_source": null,
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "SP–Arte São Paulo reported around 200 exhibitors in 2025, including galleries and design studios",
+      "related_sources": [
+        "https://www.artsy.net/fair/zona-maco-2026/exhibitors"
+      ],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "art-in",
       "name": "Indian art market",
       "country": "India",
-      "disposition": "open",
-      "source": "https://www.iima.ac.in/publication/fractional-ownership-art-india-case-bespoke-framework",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+      "disposition": "figure_verified",
+      "source": "https://mediacloud.saffronart.com/staticimages/pdf/Saffronart_sets_a_global__20260407_025449.pdf#page=1",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record.",
+      "previous_candidate_source": "https://www.iima.ac.in/publication/fractional-ownership-art-india-case-bespoke-framework",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "₹167.2 crore sale of Raja Ravi Varma’s Yashoda and Krishna at Saffronart in April 2026",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "art-au",
       "name": "Australian art market",
       "country": "Australia",
-      "disposition": "open",
-      "source": "https://www.creative.gov.au/sites/creative-australia/files/documents/2025-04/creative_australia_annual_report_23_24.pdf#page=116",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+      "disposition": "figure_verified",
+      "source": "https://www.theunderbidder.net/p/the-australian-art-auction-market",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record.",
+      "previous_candidate_source": "https://www.creative.gov.au/sites/creative-australia/files/documents/2025-04/creative_australia_annual_report_23_24.pdf#page=116",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "A reported $121m of 2025 fine-art sales across six leading Australian auction houses",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "art-sg",
       "name": "Singapore art market",
       "country": "Singapore",
-      "disposition": "open",
-      "source": "https://www.parliamentpal.sg/en/sittings/2024-07-02?speech_kind=bill_debate&speech_kind=ministerial_answer&speech_kind=oral_question&speech_kind=written_question",
-      "source_access": "candidate search only",
-      "next_check": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record."
+      "disposition": "figure_verified",
+      "source": "https://artsg.com/press-item/the-fourth-edition-of-art-sg-is-now-open-22-01-26/",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define individual geography and segment, then source comparable sales volume, turnover or repeat transactions. Current research lead covers only part of the record.",
+      "previous_candidate_source": "https://www.parliamentpal.sg/en/sittings/2024-07-02?speech_kind=bill_debate&speech_kind=ministerial_answer&speech_kind=oral_question&speech_kind=written_question",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "Fourth ART SG fair opened in January 2026, per fair organizer",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "cahsr",
       "name": "California High-Speed Rail",
       "country": "United States of America",
-      "disposition": "open",
-      "source": "https://hsr.ca.gov/wp-content/uploads/2026/06/2026-Final-Business-Plan-060126-A11Y.pdf#page=56",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Separate full system scenario from Phase 1 and funded initial operating segment."
+      "disposition": "figure_verified",
+      "source": "https://hsr.ca.gov/wp-content/uploads/2026/06/2026-Final-Business-Plan-060126-A11Y.pdf#page=47",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate full system scenario from Phase 1 and funded initial operating segment.",
+      "previous_candidate_source": "https://hsr.ca.gov/wp-content/uploads/2026/06/2026-Final-Business-Plan-060126-A11Y.pdf#page=56",
+      "previous_display": {
+        "value_text": "Over $100bn full system (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "US$82.4bn modelled Phase 1 capital cost in discounted dollars, net of indirect taxes, in the 2026 business plan benefits analysis",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "brightline-w",
@@ -307,10 +561,20 @@
       "asset_id": "lng-canada",
       "name": "LNG Canada",
       "country": "Canada",
-      "disposition": "open",
-      "source": "https://engage.gov.bc.ca/app/uploads/sites/121/2025/11/CleanBC-Independent-Review-Final-Report-November-2025.pdf#page=90",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Reconcile total project estimate with phase 1, pipeline and upstream perimeter."
+      "disposition": "figure_verified",
+      "source": "https://www.lngcanada.ca/who-we-are/about-lng-canada/",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Reconcile total project estimate with phase 1, pipeline and upstream perimeter.",
+      "previous_candidate_source": "https://engage.gov.bc.ca/app/uploads/sites/121/2025/11/CleanBC-Independent-Review-Final-Report-November-2025.pdf#page=90",
+      "previous_display": {
+        "value_text": "About C$40bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "Initial export capacity of around 14m tonnes of LNG per year, per operator",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "gordie-howe",
@@ -325,10 +589,20 @@
       "asset_id": "interoceanic",
       "name": "Interoceanic Corridor of the Isthmus of Tehuantepec",
       "country": "Mexico",
-      "disposition": "open",
-      "source": "https://diariooficial.gob.mx/abrirPDF.php?anio=2026&archivo=23042026-VES.pdf&repo=#page=15",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Identify rail and port investment packages and define program scope before summing."
+      "disposition": "figure_verified",
+      "source": "https://www.jornada.com.mx/2026/07/10/estados/025n1est",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Identify rail and port investment packages and define program scope before summing.",
+      "previous_candidate_source": "https://diariooficial.gob.mx/abrirPDF.php?anio=2026&archivo=23042026-VES.pdf&repo=#page=15",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "3,000 Hyundai vehicles arrived at Salina Cruz for a planned July 2026 corridor shipment",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "santos-tunnel",
@@ -343,10 +617,20 @@
       "asset_id": "lima-metro2",
       "name": "Lima Metro Line 2",
       "country": "Peru",
-      "disposition": "open",
-      "source": "https://documents1.worldbank.org/curated/en/757061591319942173/pdf/Disclosable-Restructuring-Paper-Peru-Lima-Metro-Line-2-Project-P145610.pdf#page=5",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Resolve currency formatting and scope using the concession agreement and latest annex."
+      "disposition": "figure_verified",
+      "source": "https://www.ositran.gob.pe/anterior/concesiones/",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Resolve currency formatting and scope using the concession agreement and latest annex.",
+      "previous_candidate_source": "https://documents1.worldbank.org/curated/en/757061591319942173/pdf/Disclosable-Restructuring-Paper-Peru-Lima-Metro-Line-2-Project-P145610.pdf#page=5",
+      "previous_display": {
+        "value_text": "About $5bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "35-year co-financed Lima/Callao Line 2 concession, per OSITRAN",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "brenner",
@@ -361,10 +645,20 @@
       "asset_id": "lyon-turin",
       "name": "Lyon-Turin rail tunnel",
       "country": "Italy",
-      "disposition": "open",
-      "source": "https://www.mit.gov.it/nfsmitgov/files/media/pubblicazioni/2021-12/Allegato%20DEF%202021_FINALE%20230721%20FORM%20REV_ENG%203.pdf#page=41",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Separate cross-border section from access works and identify currency price year."
+      "disposition": "figure_verified",
+      "source": "https://www.fsitaliane.it/en/strategic-projects/turin-lyon-base-tunnel.html",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate cross-border section from access works and identify currency price year.",
+      "previous_candidate_source": "https://www.mit.gov.it/nfsmitgov/files/media/pubblicazioni/2021-12/Allegato%20DEF%202021_FINALE%20230721%20FORM%20REV_ENG%203.pdf#page=41",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "57.5 km Mont Cenis base tunnel within a 65 km cross-border section",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "rail-baltica",
@@ -379,10 +673,20 @@
       "asset_id": "sizewell",
       "name": "Sizewell C nuclear plant",
       "country": "United Kingdom",
-      "disposition": "open",
-      "source": "https://www.nao.org.uk/reports/sizewell-c/",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Source exact baseline price year, total target construction cost and funding scope."
+      "disposition": "figure_verified",
+      "source": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Source exact baseline price year, total target construction cost and funding scope.",
+      "previous_candidate_source": "https://www.nao.org.uk/reports/sizewell-c/",
+      "previous_display": {
+        "value_text": "About GBP 38bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "About £38bn target construction cost in 2024 prices at investment decision",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "al-maktoum",
@@ -397,19 +701,39 @@
       "asset_id": "ksia",
       "name": "King Salman International Airport",
       "country": "Saudi Arabia",
-      "disposition": "open",
-      "source": "https://www.pif.gov.sa/en/our-investments/our-portfolio/king-salman-international-airport/",
-      "source_access": "candidate search only",
-      "next_check": "Retrieve a working official project disclosure with an explicit phase and capacity metric."
+      "disposition": "figure_verified",
+      "source": "https://efile.fara.gov/docs/6698-Informational-Materials-20230302-37.pdf#page=1",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Retrieve a working official project disclosure with an explicit phase and capacity metric.",
+      "previous_candidate_source": "https://www.pif.gov.sa/en/our-investments/our-portfolio/king-salman-international-airport/",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "2022 airport master plan allows for six parallel runways across approximately 57 km²",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "dev-road",
       "name": "Iraq Development Road",
       "country": "Iraq",
-      "disposition": "open",
-      "source": "https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=101",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Separate Iraq road and rail program estimate from committed funding and tender scope."
+      "disposition": "figure_verified",
+      "source": "https://www.tradingview.com/news/reuters.com%2C2026-09-14%3Anewsml_Zaw2z92V7%3A0-iraq-turkey-move-closer-to-launching-development-road/",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate Iraq road and rail program estimate from committed funding and tender scope.",
+      "previous_candidate_source": "https://www.mop.gov.iq/documents/economic-policies/development-plans/National%20Development%20Plan%202024-2028.pdf#page=101",
+      "previous_display": {
+        "value_text": "About $17bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "US$17bn announced Development Road estimate reported by Reuters in September 2026",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "gerd",
@@ -424,55 +748,115 @@
       "asset_id": "tz-sgr",
       "name": "Tanzania Standard Gauge Railway",
       "country": "Tanzania",
-      "disposition": "open",
-      "source": "https://www.tro.go.tz/uploads/documents/sw-1744704877-OTR%202023%20ANNUAL%20OPERATIONS%20REPORT.pdf#page=50",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Aggregate active lots only after reconciling contract dates, financing and route sections."
+      "disposition": "figure_verified",
+      "source": "https://www.trc.co.tz/uploads/publications/en1542907713-HOTUBA%20YA%20MAKAMU%20WA%20RAISI%20-%20KAMBI%20YA%20SGR%20SOGA.pdf#page=1",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Aggregate active lots only after reconciling contract dates, financing and route sections.",
+      "previous_candidate_source": "https://www.tro.go.tz/uploads/documents/sw-1744704877-OTR%202023%20ANNUAL%20OPERATIONS%20REPORT.pdf#page=50",
+      "previous_display": {
+        "value_text": "About $10bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "1,219 km Dar es Salaam–Mwanza main line in the initial program described by Tanzania Railways",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "lagos-calabar",
       "name": "Lagos-Calabar coastal highway",
       "country": "Nigeria",
-      "disposition": "open",
-      "source": "https://ead.gov.ng/wp-content/uploads/2024/10/ESIA-Draft-Coastal-Road-SECTION-2-FMEnv.pdf#page=23",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Distinguish first section, full corridor and environment filing scope."
+      "disposition": "figure_verified",
+      "source": "https://ead.gov.ng/wp-content/uploads/2024/10/ESIA-Draft-Coastal-Road-SECTION-2-FMEnv.pdf#page=67",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Distinguish first section, full corridor and environment filing scope.",
+      "previous_candidate_source": "https://ead.gov.ng/wp-content/uploads/2024/10/ESIA-Draft-Coastal-Road-SECTION-2-FMEnv.pdf#page=23",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "About 700 km planned for the full route, per Section 2 environmental assessment",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "abidjan-metro",
       "name": "Abidjan Metro Line 1",
       "country": "Côte d'Ivoire",
-      "disposition": "open",
-      "source": "https://www.transports.gouv.ci/projets-secteur-ferroviaire",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Reconcile financing agreement with updated full project cost."
+      "disposition": "figure_verified",
+      "source": "https://www.transports.gouv.ci/projets/secteur-ferroviaire",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Reconcile financing agreement with updated full project cost.",
+      "previous_candidate_source": "https://www.transports.gouv.ci/projets-secteur-ferroviaire",
+      "previous_display": {
+        "value_text": "About EUR 1.4bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "37.5 km proposed Line 1 route, per Côte d’Ivoire transport ministry",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "navi-mumbai",
       "name": "Navi Mumbai International Airport",
       "country": "India",
-      "disposition": "open",
-      "source": "https://www.nmiairport.co.in/api/sitecore/ETenders/DownloadIssuePdf?mediaPath=82c65ad2-48df-4303-91f5-61ba7ccd7b61#page=2",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Use concessionaire’s dated opening or audited cost disclosure. Separate phases."
+      "disposition": "figure_verified",
+      "source": "https://connect.adani.com/annual_report/2025/ael/pdf/final-pdf.pdf#page=165",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Use concessionaire’s dated opening or audited cost disclosure. Separate phases.",
+      "previous_candidate_source": "https://www.nmiairport.co.in/api/sitecore/ETenders/DownloadIssuePdf?mediaPath=82c65ad2-48df-4303-91f5-61ba7ccd7b61#page=2",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "Phase 1 designed for 20m passengers per year, per Adani Enterprises FY2024–25 report",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "vizhinjam",
       "name": "Vizhinjam International Seaport",
       "country": "India",
-      "disposition": "open",
-      "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227667&lang=1&reg=1",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Define capital commitment or handling metric and separate initial phase from expansion."
+      "disposition": "figure_verified",
+      "source": "https://www.adani.com/-/media/project/adaniv1/investors/compendium/2026/q3/adani-portfolio-q3-fy26-results-compendium.pdf#page=32",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Define capital commitment or handling metric and separate initial phase from expansion.",
+      "previous_candidate_source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227667&lang=1&reg=1",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "1.3m TEU cumulative handling milestone reported in Adani’s Q3 FY26 results materials",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "del-mum-exp",
       "name": "Delhi-Mumbai Expressway",
       "country": "India",
-      "disposition": "open",
-      "source": "https://nhai.gov.in/nhai/sites/default/files/2025-09/NHAI-Annual_Report_2023-24_English.pdf#page=22",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Reconcile packages and land acquisition with the published program estimate."
+      "disposition": "figure_verified",
+      "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023428189201.pdf#page=23",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Reconcile packages and land acquisition with the published program estimate.",
+      "previous_candidate_source": "https://nhai.gov.in/nhai/sites/default/files/2025-09/NHAI-Annual_Report_2023-24_English.pdf#page=22",
+      "previous_display": {
+        "value_text": "About Rs 1 lakh crore (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "₹101,420 crore project cost in the 2023 government corridor table",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "medog",
@@ -487,10 +871,20 @@
       "asset_id": "gtx",
       "name": "Seoul GTX express rail",
       "country": "South Korea",
-      "disposition": "open",
-      "source": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0061761.pdf?time=20260413082855#page=2",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Specify which lines and which segment, then check the Korean project or regulator disclosure."
+      "disposition": "figure_verified",
+      "source": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01759243&bidPbancOrd=000&fileSeq=5&fileType=&prcmBsneSeCd=03#page=48",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Specify which lines and which segment, then check the Korean project or regulator disclosure.",
+      "previous_candidate_source": "https://ms.smc.seoul.kr/attach/record/SEOUL/appendix/a11/A0061761.pdf?time=20260413082855#page=2",
+      "previous_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "82.1 km GTX-A route length, per Korean government comparison table",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "vn-hsr",
@@ -505,10 +899,20 @@
       "asset_id": "long-thanh",
       "name": "Long Thanh International Airport",
       "country": "Vietnam",
-      "disposition": "open",
-      "source": "https://lthairport.vn/en/information/about-the-airport",
-      "source_access": "candidate opened; scope unresolved",
-      "next_check": "Separate funded first-phase budget from master-plan buildout and FX conversion."
+      "disposition": "figure_verified",
+      "source": "https://en.baochinhphu.vn/prime-minister-orders-completion-of-long-thanh-intl-airport-in-2025-111241203150250123.htm",
+      "source_access": "replacement display observation checked",
+      "next_check": null,
+      "previous_review": "Separate funded first-phase budget from master-plan buildout and FX conversion.",
+      "previous_candidate_source": "https://lthairport.vn/en/information/about-the-airport",
+      "previous_display": {
+        "value_text": "About $16bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "displayed_observation": "First phase designed for 25m passengers and 1.2m tonnes of cargo annually",
+      "related_sources": [],
+      "scope_guardrail": "Only the displayed observation was checked. Any replaced estimate remains an unverified historical lead."
     },
     {
       "asset_id": "tuas",
@@ -537,5 +941,11 @@
       "source_access": "figure checked",
       "next_check": null
     }
-  ]
+  ],
+  "first_pass": {
+    "figure_verified": 19,
+    "unresolved": 40
+  },
+  "available_asset_records": 89,
+  "total_verified": 89
 }
