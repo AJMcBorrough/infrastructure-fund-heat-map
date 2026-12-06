@@ -93,7 +93,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
-<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html">Estimator</a></nav>
+<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html">Estimator</a><a href="writeups.html">Write-ups</a></nav>
 <h1>Where the world's biggest real assets are heating up</h1>
 <p class="lede">The largest transport and infrastructure projects, real estate and art markets in every region, whoever is behind them. Drag to spin the globe, scroll or pinch to zoom, and click a dot for the why.</p>
 <p class="small muted" id="asof"></p>
@@ -165,6 +165,7 @@ async function init(){
    fetch('data/port-traffic.json').then(r=>r.ok?r.json():{ports:{}}).catch(()=>({ports:{}}))
   ]);
   portTraffic=trafficData;
+  writeupIds=await fetch('data/writeups.json').then(r=>r.ok?r.json():{writeups:[]}).then(j=>new Set((j.writeups||[]).map(x=>x.id))).catch(()=>new Set());
   countryCards=new Map(cardData.map(card=>[card.country,card]));
   world=w;
   if(!world.features.some(f=>f.properties.name==='Singapore'))world.features.push(singaporeSceneBoundary);
@@ -352,13 +353,14 @@ function drawPoints(){
 }
 const SECFLAG={likely_gp_led:'Likely GP-led',possible_lp_sale:'Possible LP sale',recent_secondary:'Recent secondary',none_known:'No sale signal yet'};
 const FUNDTYPE={'closed-end':'Closed-end fund','open-ended':'Open-ended fund',listed:'Listed fund',unknown:'Fund type not known'};
+let writeupIds=new Set();
 function secAngle(a){
  const src=safeUrl(a.fund_source);
  const rows=[['Fund',a.fund||'Not identified yet'],['Manager',a.manager||'Not identified yet'],['Vintage',a.vintage!=null?String(a.vintage):'Not known'],['Type',FUNDTYPE[a.fund_type]||FUNDTYPE.unknown]];
  return `<div class="sec-angle"><span class="tag sec-flag sec-${esc(a.sec_flag||'none_known')}">${esc(SECFLAG[a.sec_flag]||SECFLAG.none_known)}</span>
  <table class="small sec-tbl">${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
  <p class="small">${esc(a.sec_flag_reason||'')}</p>
- <p class="small"><a href="estimator.html?${new URLSearchParams({asset:a.id,strategy:a.cat==='re'?'real_estate':'infrastructure',...(a.vintage?{vintage:a.vintage}:{})}).toString().replace(/&/g,'&amp;')}">Estimate a secondary price</a></p><p class="small muted">${a.fund_verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Fund source</a>`:'<span class="todo">Fund details to verify</span>'}</p></div>`;
+ <p class="small"><a href="estimator.html?${new URLSearchParams({asset:a.id,strategy:a.cat==='re'?'real_estate':'infrastructure',...(a.vintage?{vintage:a.vintage}:{})}).toString().replace(/&/g,'&amp;')}">Estimate a secondary price</a>${writeupIds.has(a.id)?` · <a href="writeups.html#${encodeURIComponent(a.id)}">Read the one-page write-up</a>`:''}</p><p class="small muted">${a.fund_verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Fund source</a>`:'<span class="todo">Fund details to verify</span>'}</p></div>`;
 }
 function itemCard(a){
  const src=safeUrl(a.source);
