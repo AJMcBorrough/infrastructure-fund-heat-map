@@ -213,13 +213,13 @@ sc = np.load(f'{D}/scatter.npz')
 def clear_of_models(p):
     keep = np.ones(len(p), bool)
     for m in S['models']:
-        dx = p[:, 0] - m['x']; dy = p[:, 1] - m['y']
+        dx = p[:, 0] - m['x']; dy = p[:, 1] - m['y']; mu = m.get('u', U)
         if m['kind'] in ('rail', 'road', 'metro', 'tunnel'):
             ca, sa = math.cos(m['rot']), math.sin(m['rot'])
             along = dx * ca + dy * sa; across = -dx * sa + dy * ca
-            keep &= ~((np.abs(along) < 0.75 * U) & (np.abs(across) < 0.06 * U))
+            keep &= ~((np.abs(along) < 0.75 * mu) & (np.abs(across) < 0.06 * mu))
         else:
-            keep &= np.hypot(dx, dy) > 0.62 * U
+            keep &= np.hypot(dx, dy) > 0.62 * mu
     return keep
 tk = clear_of_models(sc['trees']) if len(sc['trees']) else np.zeros(0, bool)
 tp = sc['trees'][tk]
@@ -345,7 +345,7 @@ def draped_strip(name, x, y, rot, length, width, lift, mat_, n=60):
 
 def build(m):
     k = m['kind']; x, y, rot = m['x'], m['y'], m['rot']
-    u = U
+    u = m.get('u', U)
     if k == 'airport':
         g = ground_z(x, y, rot, 0.55 * u, 0.3 * u)
         zt = float(g.max()) + u * 0.006; par = anchor(m['id'], x, y, rot, zt)
@@ -496,8 +496,35 @@ def build(m):
         for sx in (-0.15, 0.15):
             box('pylon', (0.01 * u, 0.04 * u, 0.12 * u), (sx * u, 0, 0.03 * u), WHITE, par)
 
+# half-sizes (in model units) of each model's footprint, as prep.py uses them for the land check
+FOOT = {'airport': (0.55, 0.32), 'datacenter': (0.3, 0.2), 'towers': (0.3, 0.3), 'refinery': (0.35, 0.25),
+        'nuclear': (0.3, 0.2), 'lng': (0.35, 0.25), 'plant': (0.3, 0.2), 'rail': (0.5, 0.06),
+        'metro': (0.3, 0.06), 'road': (0.5, 0.06), 'tunnel': (0.25, 0.06), 'dam': (0.25, 0.1),
+        'port': (0.35, 0.3), 'bridge': (0.32, 0.06)}
+HL_DARK = M('highlight_dark', (0.03, 0.02, 0.01), 0.5)
+HL = M('highlight', (1.0, 0.55, 0.06), 0.4, emit=2.2)
+
+def highlight(m):
+    # an amber ring around each project model so it stands out from the landscape
+    hw, hh = FOOT.get(m['kind'], (0.35, 0.3))
+    if m['kind'] in ('rail', 'metro', 'road', 'tunnel'):
+        hw *= m.get('len_frac', 1.0)
+    uu = m.get('u', U); hw = (hw + 0.1) * uu; hh = (hh + 0.1) * uu
+    t = np.linspace(0, 2 * math.pi, 160, endpoint=False)
+    c, s_ = np.cos(t), np.sin(t)
+    p = 0.35  # superellipse exponent: a rounded rectangle
+    ex = hw * np.sign(c) * np.abs(c) ** p; ey = hh * np.sign(s_) * np.abs(s_) ** p
+    ca, sa = math.cos(m['rot']), math.sin(m['rot'])
+    rx = m['x'] + ex * ca - ey * sa; ry = m['y'] + ex * sa + ey * ca
+    ring = np.c_[rx, ry]
+    w = BW * 0.85
+    border_curve('hl_dark_' + m['id'], [ring], w * 2.0, w * 1.0, HL_DARK)
+    border_curve('hl_' + m['id'], [ring], w, w * 2.6, HL)
+
 for m in S['models']:
     build(m)
+    if not INSET:
+        highlight(m)
 
 # ------------------------------------------------------------------ camera, light, render
 cam = bpy.data.cameras.new('cam'); cam.sensor_fit = 'HORIZONTAL'; cam.angle = S['hfov']
@@ -507,7 +534,7 @@ co.location = S['cam']; co.rotation_euler = (math.radians(90 - S['elev_deg']), 0
 if INSET:
     m = next(m for m in S['models'] if m['id'] == INSET)
     el = math.radians(42)
-    d = 1.15 * U / math.tan(S['hfov'] / 2)
+    d = 1.15 * m.get('u', U) / math.tan(S['hfov'] / 2)
     tz = float(zat(m['x'], m['y']))
     co.location = (m['x'], m['y'] - d * math.cos(el), tz + d * math.sin(el))
     co.rotation_euler = (math.radians(90 - 42), 0, 0)

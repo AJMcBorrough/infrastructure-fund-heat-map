@@ -23,8 +23,11 @@ Reclaimed land counts as land only where ESA WorldCover 2021 sees land that is a
   Far-flung territories are left out of the frame and listed in `coverage.json` (`parts_outside_frame`).
 - Vertical exaggeration grows with the square root of the frame width and is capped so the highest
   ranges stay under about 4.5% of the frame.
-- Project models use one size unit: 5.5% of the frame width. Airports, plants and new-city models must sit
-  fully on mapped land (moved inland by at most 0.55 units, otherwise left to the report). Port quays are put
+- Project models use one size unit: 7.5% of the frame width, and each model has an amber ring around it so
+  it stands out from the landscape. A model that would crowd a higher-priority neighbour or not fit on the
+  coast is tried at 85%, then at 73% (the earlier 5.5% size), before it is left to the report.
+  Airports, plants and new-city models must sit fully on mapped land (moved inland by no more than before,
+  otherwise left to the report). Port quays are put
   on the mapped shore with the ship on water. Rail and road sections follow the route bearing and must sit on
   land. Models that would overlap a higher-priority model at country scale, market and portfolio records,
   and buried tunnels without a sourced portal stay in the report only.
