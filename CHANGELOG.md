@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 (why card coverage)
+- Added sourced why cards for all 89 asset details and filled the 30 missing country briefs. Existing one-page write-ups remain available.
+
 ## 2026-12-06 (remaining source checks)
 - Sourced a precisely scoped observation for each of the 40 remaining unverified records. The tracker now has 89 checked display observations. Prior unverified estimates are retained in the audit, alongside scope and source details. The Piraeus ownership disclosure also records the two named shareholdings as of June 2026.
 

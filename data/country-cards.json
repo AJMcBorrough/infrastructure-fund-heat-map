@@ -18,19 +18,18 @@
     "source": "https://www.gatewayprogram.org/press-releases-public-statements.html"
   },
   {
-    "country": "Australia",
+    "country": "China",
     "assets": [
-      "darwin",
-      "wsi",
-      "art-au",
-      "srl",
-      "snowy2"
+      "ck-ports",
+      "evergrande",
+      "art-cn",
+      "medog"
     ],
-    "what": "Western Sydney International adds airport capacity outside the existing Sydney hub.",
-    "who": "The Commonwealth-owned airport company and its airline and freight partners.",
-    "why": "A new catchment and freight facility can change where logistics and commercial development cluster.",
-    "watch": "Watch airline schedules, freight utilization and surface access.",
-    "source": "https://www.wsiairport.com.au/celebrating-our-opening"
+    "what": "Construction was announced for a large lower Yarlung Zangbo hydro development.",
+    "who": "Chinese central authorities and domestic project entities.",
+    "why": "Long-dated generation and transmission investment can reshape regional power supply and procurement.",
+    "watch": "Watch package awards, transmission approvals and downstream water issues.",
+    "source": "https://english.www.gov.cn/english.www.gov.cn/news/202507/19/content_WS687b6a8ac6d0868f4e8f4486.html"
   },
   {
     "country": "India",
@@ -48,6 +47,32 @@
     "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227667&lang=1&reg=1"
   },
   {
+    "country": "Saudi Arabia",
+    "assets": [
+      "riyadh-metro",
+      "neom",
+      "ksia"
+    ],
+    "what": "King Salman International Airport is planned as a major Riyadh hub.",
+    "who": "Public Investment Fund through the airport development company.",
+    "why": "Air connectivity supports Riyadh’s logistics, tourism and business-city ambitions.",
+    "watch": "Watch construction packages, seat capacity and actual passenger demand.",
+    "source": "https://www.pif.gov.sa/en/our-investments/our-portfolio/king-salman-international-airport/"
+  },
+  {
+    "country": "United Arab Emirates",
+    "assets": [
+      "dubai-hsr",
+      "dubai-re",
+      "al-maktoum"
+    ],
+    "what": "Dubai approved the Al Maktoum passenger terminal expansion.",
+    "who": "Dubai authorities and Dubai Aviation Engineering Projects.",
+    "why": "Long-run aviation capacity can pull freight, hotels and logistics toward Dubai South.",
+    "watch": "Watch phase awards, relative utilization and airline migration.",
+    "source": "https://www.protocol.dubai.ae/en/media-listing/news-events/mohammed-bin-rashid-approves-designs-start-of-work-on-new-aed128-billion-passenger-terminal-at-al-maktoum-international-airport/"
+  },
+  {
     "country": "Nigeria",
     "assets": [
       "lekki",
@@ -62,18 +87,283 @@
     "source": "https://nigerianports.gov.ng/wp-content/uploads/2023/06/NPA-MAG-March-June-2023.pdf#page=14"
   },
   {
-    "country": "China",
+    "country": "Kenya",
     "assets": [
-      "ck-ports",
-      "evergrande",
-      "art-cn",
-      "medog"
+      "sgr"
     ],
-    "what": "Construction was announced for a large lower Yarlung Zangbo hydro development.",
-    "who": "Chinese central authorities and domestic project entities.",
-    "why": "Long-dated generation and transmission investment can reshape regional power supply and procurement.",
-    "watch": "Watch package awards, transmission approvals and downstream water issues.",
-    "source": "https://english.www.gov.cn/english.www.gov.cn/news/202507/19/content_WS687b6a8ac6d0868f4e8f4486.html"
+    "what": "The Mombasa–Nairobi railway links Kenya's main seaport and inland commercial center.",
+    "who": "China Exim Bank provided debt financing for the project.",
+    "why": "Its value to shippers depends on price, reliability and links to warehouses.",
+    "watch": "Track traffic carried by rail and compare it with road freight.",
+    "source": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2026_92938db2-en/full-report/sustainable-debt-for-infrastructure-development-in-east-africa_3b1b66ff.html"
+  },
+  {
+    "country": "Egypt",
+    "assets": [
+      "egypt-cap"
+    ],
+    "what": "The new capital's business district is a distinct project within Egypt's wider capital relocation.",
+    "who": "China State Construction Engineering is the contractor for the business district.",
+    "why": "Office supply only changes the commercial balance when agencies and tenants occupy it.",
+    "watch": "Track the CBD's actual use and transport from Cairo.",
+    "source": "https://english.cscec.com/Auxiliary_column/cscec/"
+  },
+  {
+    "country": "Indonesia",
+    "assets": [
+      "whoosh",
+      "nusantara"
+    ],
+    "what": "Whoosh provides a high-speed option between Jakarta and Bandung.",
+    "who": "The rail line was developed jointly by Indonesian and Chinese entities.",
+    "why": "Through travel times include transfers at both ends of the rail journey.",
+    "watch": "Watch frequency, passenger volumes and the cost of financing the line.",
+    "source": "https://id.china-embassy.gov.cn/eng/sgdt/202502/t20250219_11558903.htm"
+  },
+  {
+    "country": "Vietnam",
+    "assets": [
+      "vn-hsr",
+      "long-thanh"
+    ],
+    "what": "Vietnam's planned high-speed railway would link Hanoi and Ho Chi Minh City.",
+    "who": "The tracked activity centers on Vietnam North-South high-speed rail.",
+    "why": "It could shift medium-distance trips if trains connect well with city transport.",
+    "watch": "Watch procurement, construction phasing and the funding behind each stretch.",
+    "source": "https://en.baochinhphu.vn/national-assembly-approves-north-south-high-speed-railway-project-111241130155152578.htm"
+  },
+  {
+    "country": "Brazil",
+    "assets": [
+      "santos-tunnel"
+    ],
+    "what": "The proposed tunnel would connect Santos and Guarujá across the port channel.",
+    "who": "The tracked activity centers on Santos-Guaruja immersed tunnel.",
+    "why": "A fixed crossing could improve local trips while keeping shipping access clear.",
+    "watch": "Follow construction preparation and service plans on both shores.",
+    "source": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2025/09/maior-obra-do-novo-pac-leilao-do-tunel-santos-guaruja-atrai-investimentos-de-r-6-8-bilhoes"
+  },
+  {
+    "country": "United Kingdom",
+    "assets": [
+      "hs2",
+      "art-uk",
+      "sizewell"
+    ],
+    "what": "Sizewell C advances a new nuclear generating project through a long construction cycle.",
+    "who": "The UK government and project investors including EDF.",
+    "why": "Firm generation and the regulated funding mechanism create different exposures for electricity customers, financiers and contractors.",
+    "watch": "Watch cost, financing draws and construction milestones.",
+    "source": "https://find-and-update.company-information.service.gov.uk/company/09284825/filing-history/MzU1MTEzODYwNGFkaXF6a2N4/document#page=35"
+  },
+  {
+    "country": "Angola",
+    "assets": [
+      "lobito"
+    ],
+    "what": "The Lobito Corridor connects Angola's Atlantic coast with inland mineral routes.",
+    "who": "The US Development Finance Corporation and South Africa’s DBSA backed the railway financing.",
+    "why": "A usable alternative corridor can change freight times and bargaining power for shippers.",
+    "watch": "Track signed freight volumes and border reliability.",
+    "source": "https://www.trafigura.com/news-and-insights/press-releases/2025/lobito-atlantic-railway-secures-usd753-million-to-accelerate-development-in-angola/"
+  },
+  {
+    "country": "Australia",
+    "assets": [
+      "darwin",
+      "wsi",
+      "art-au",
+      "srl",
+      "snowy2"
+    ],
+    "what": "Western Sydney International adds airport capacity outside the existing Sydney hub.",
+    "who": "The Commonwealth-owned airport company and its airline and freight partners.",
+    "why": "A new catchment and freight facility can change where logistics and commercial development cluster.",
+    "watch": "Watch airline schedules, freight utilization and surface access.",
+    "source": "https://www.wsiairport.com.au/celebrating-our-opening"
+  },
+  {
+    "country": "Austria",
+    "assets": [
+      "brenner"
+    ],
+    "what": "The Brenner Base Tunnel adds a rail crossing through the Alps.",
+    "who": "The tracked activity centers on Brenner Base Tunnel.",
+    "why": "A lower-gradient route can make rail freight easier if approach lines have space.",
+    "watch": "Watch the tunnel and national approaches together.",
+    "source": "https://www.bbt-se.com/en/newsroom/detail/vom-tunnel-zum-bahnsystem-neuplanung-staerkt-sicherheit-des-infrastrukturprojekts-und-bringt-anpassung-von-bauzeiten-und-kosten/"
+  },
+  {
+    "country": "Canada",
+    "assets": [
+      "lng-canada",
+      "gordie-howe"
+    ],
+    "what": "The bridge adds another crossing between Windsor and Detroit.",
+    "who": "The tracked activity centers on Gordie Howe International Bridge.",
+    "why": "Border access matters to supply chains that move parts between factories in both countries.",
+    "watch": "Watch readiness and the introduction of regular freight traffic.",
+    "source": "https://gordiehoweinternationalbridge.com/project/statistics/"
+  },
+  {
+    "country": "Colombia",
+    "assets": [
+      "bogota-metro"
+    ],
+    "what": "Bogotá's first metro line adds a rail option on a busy urban axis.",
+    "who": "A Chinese-led consortium is building the line.",
+    "why": "Its value to passengers depends on integration with bus routes and access on foot.",
+    "watch": "Watch interchange construction and service frequency.",
+    "source": "https://www.scmp.com/news/china/article/3369839/bogota-mayor-presses-chinese-led-consortium-more-metro-workers-auditors-flag-delays"
+  },
+  {
+    "country": "Côte d'Ivoire",
+    "assets": [
+      "abidjan-metro"
+    ],
+    "what": "The first Abidjan metro line is planned along a north–south urban axis.",
+    "who": "The tracked activity centers on Abidjan Metro Line 1.",
+    "why": "A dependable service could improve access to jobs if connections and fares work for passengers.",
+    "watch": "Watch civil works and interchange plans.",
+    "source": "https://www.transports.gouv.ci/projets/secteur-ferroviaire"
+  },
+  {
+    "country": "Denmark",
+    "assets": [
+      "fehmarn"
+    ],
+    "what": "The Fehmarnbelt tunnel is designed to carry road and rail between Denmark and Germany.",
+    "who": "The tracked activity centers on Fehmarnbelt tunnel.",
+    "why": "It can shorten trips if connecting routes are ready to handle traffic.",
+    "watch": "Watch tunnel installation and rail works on both sides.",
+    "source": "https://femern.com/media/mkplpa3w/faktenblatt_presse_fehmarnbelt-tunnel_stand_juni_2024.pdf#page=2"
+  },
+  {
+    "country": "Ethiopia",
+    "assets": [
+      "addis-dji",
+      "gerd"
+    ],
+    "what": "The Grand Ethiopian Renaissance Dam has opened.",
+    "who": "Ethiopian state authorities and Ethiopian Electric Power.",
+    "why": "Incremental generation can improve industrial reliability and export capacity if grids and offtake can absorb it.",
+    "watch": "Watch actual dispatch, cross-border power sales and water diplomacy.",
+    "source": "https://www.ebc.et/english/Home/NewsDetails?NewsId=1445"
+  },
+  {
+    "country": "France",
+    "assets": [
+      "gpe",
+      "art-fr"
+    ],
+    "what": "Grand Paris Express adds orbital rail links around the capital region.",
+    "who": "The tracked activity centers on Grand Paris Express.",
+    "why": "It can improve suburb-to-suburb access without a transfer through central Paris.",
+    "watch": "Watch openings and changes in station-area access.",
+    "source": "https://www.journaldugeek.com/2026/09/27/mauvaise-nouvelle-pour-le-grand-paris-express/"
+  },
+  {
+    "country": "Germany",
+    "assets": [
+      "vonovia",
+      "art-de"
+    ],
+    "what": "Vonovia operates a large residential portfolio.",
+    "who": "The tracked activity centers on Vonovia rental housing.",
+    "why": "Rent regulation, upkeep and refinancing matter to the income it can retain.",
+    "watch": "Compare occupancy and operating income with changes in assessed property values.",
+    "source": "https://report.vonovia.com/2026/q3/en/portfolio-information"
+  },
+  {
+    "country": "Greece",
+    "assets": [
+      "piraeus"
+    ],
+    "what": "Piraeus handles container traffic at the entrance to the eastern Mediterranean.",
+    "who": "China’s COSCO Shipping owns a majority of the port authority.",
+    "why": "Ownership of the port authority and the use of its terminals are distinct measures of influence.",
+    "watch": "Watch competing routes, port calls and contracted terminal investment.",
+    "source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=25"
+  },
+  {
+    "country": "Iraq",
+    "assets": [
+      "dev-road"
+    ],
+    "what": "Iraq's Development Road is a proposed port-to-border transport corridor.",
+    "who": "The tracked activity centers on Iraq Development Road.",
+    "why": "It could give freight another route if neighboring connections and services are in place.",
+    "watch": "Watch signed contracts and committed financing.",
+    "source": "https://www.tradingview.com/news/reuters.com%2C2026-09-14%3Anewsml_Zaw2z92V7%3A0-iraq-turkey-move-closer-to-launching-development-road/"
+  },
+  {
+    "country": "Italy",
+    "assets": [
+      "lyon-turin"
+    ],
+    "what": "The Lyon–Turin works include a base tunnel between France and Italy.",
+    "who": "The tracked activity centers on Lyon-Turin rail tunnel.",
+    "why": "Its freight benefits depend on how well the cross-border link fits the wider network.",
+    "watch": "Track construction and connecting lines separately.",
+    "source": "https://www.fsitaliane.it/en/strategic-projects/turin-lyon-base-tunnel.html"
+  },
+  {
+    "country": "Japan",
+    "assets": [
+      "maglev",
+      "tokyo-offices",
+      "art-jp"
+    ],
+    "what": "JR Central revised the Shinagawa–Nagoya maglev cost estimate.",
+    "who": "Central Japan Railway Company.",
+    "why": "A second trunk link adds network redundancy, while construction inflation and delays can burden capital returns.",
+    "watch": "Watch water approvals, construction cost, funding and the opening schedule.",
+    "source": "https://global.jr-central.co.jp/en/company/ir/investor-meeting/2026/_pdf/im_2026_04.pdf#page=3"
+  },
+  {
+    "country": "Kuwait",
+    "assets": [
+      "mubarak"
+    ],
+    "what": "The first phase of Mubarak Al-Kabeer Port would add cargo facilities on Bubiyan Island.",
+    "who": "The tracked activity centers on Mubarak Al-Kabeer Port, phase 1.",
+    "why": "A port needs connecting road and trade services to attract recurring calls.",
+    "watch": "Watch construction and operating readiness separately.",
+    "source": "https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf"
+  },
+  {
+    "country": "Laos",
+    "assets": [
+      "laos-rail"
+    ],
+    "what": "The Laos–China railway gives landlocked Laos a rail connection to China.",
+    "who": "China Exim Bank financed part of the project.",
+    "why": "That changes the routing options for passengers and shippers.",
+    "watch": "Track border handling, service frequency and freight costs.",
+    "source": "https://china.aiddata.org/projects/85304"
+  },
+  {
+    "country": "Lithuania",
+    "assets": [
+      "rail-baltica"
+    ],
+    "what": "Rail Baltica would link Baltic rail networks more directly with the European system.",
+    "who": "The EU’s Connecting Europe Facility supports the build alongside national funding.",
+    "why": "Cross-border coordination matters because each completed section depends on the next.",
+    "watch": "Track operating sections and committed funds by country.",
+    "source": "https://www.railbaltica.org/news/rail-baltica-introduces-the-outcomes-of-the-updated-cost-benefit-analysis/"
+  },
+  {
+    "country": "Malaysia",
+    "assets": [
+      "ecrl",
+      "forest-city"
+    ],
+    "what": "The East Coast Rail Link is designed to connect Malaysia’s east and west coasts.",
+    "who": "Malaysia Rail Link and China Communications Construction Company.",
+    "why": "A freight route between ports can reshape terminal and warehouse demand if intermodal transfers are competitive.",
+    "watch": "Watch completion, commercial freight agreements and end-to-end rates.",
+    "source": "https://www.mrl.com.my/wp-content/uploads/2024/09/Press-Release-MRL-SDG-Sukuk-Framework-Achieves-Gold-Impact-Assessment-By-MARC-Ratings-Berhad-Copy.pdf#page=2"
   },
   {
     "country": "Mexico",
@@ -90,56 +380,48 @@
     "source": "https://www.gob.mx/ciit/que-hacemos"
   },
   {
-    "country": "United Arab Emirates",
+    "country": "Morocco",
     "assets": [
-      "dubai-hsr",
-      "dubai-re",
-      "al-maktoum"
+      "art-ma"
     ],
-    "what": "Dubai approved the Al Maktoum passenger terminal expansion.",
-    "who": "Dubai authorities and Dubai Aviation Engineering Projects.",
-    "why": "Long-run aviation capacity can pull freight, hotels and logistics toward Dubai South.",
-    "watch": "Watch phase awards, relative utilization and airline migration.",
-    "source": "https://www.protocol.dubai.ae/en/media-listing/news-events/mohammed-bin-rashid-approves-designs-start-of-work-on-new-aed128-billion-passenger-terminal-at-al-maktoum-international-airport/"
+    "what": "Marrakech and Lagos host fairs that connect regional artists with international audiences.",
+    "who": "The tracked activity centers on Marrakech and Lagos art scenes.",
+    "why": "The events can expand distribution for participating galleries.",
+    "watch": "Watch repeat attendance and reported sales separately in each city.",
+    "source": "https://www.christies.com/en/events/1-54-contemporary-african-art-fair-marrakech/about"
   },
   {
-    "country": "United Kingdom",
+    "country": "Mozambique",
     "assets": [
-      "hs2",
-      "art-uk",
-      "sizewell"
+      "moz-lng"
     ],
-    "what": "Sizewell C advances a new nuclear generating project through a long construction cycle.",
-    "who": "The UK government and project investors including EDF.",
-    "why": "Firm generation and the regulated funding mechanism create different exposures for electricity customers, financiers and contractors.",
-    "watch": "Watch cost, financing draws and construction milestones.",
-    "source": "https://find-and-update.company-information.service.gov.uk/company/09284825/filing-history/MzU1MTEzODYwNGFkaXF6a2N4/document#page=35"
+    "what": "Mozambique LNG would convert offshore gas into export cargoes.",
+    "who": "The tracked activity centers on Mozambique LNG.",
+    "why": "Plant completion, security and feedgas supply all affect when shipments can begin.",
+    "watch": "Watch financing and construction milestones separately.",
+    "source": "https://www.enr.com/articles/62538-20b-mozambique-lng-project-restarts-construction-after-four-year-security-halt"
   },
   {
-    "country": "Saudi Arabia",
+    "country": "Pakistan",
     "assets": [
-      "riyadh-metro",
-      "neom",
-      "ksia"
+      "gwadar"
     ],
-    "what": "King Salman International Airport is planned as a major Riyadh hub.",
-    "who": "Public Investment Fund through the airport development company.",
-    "why": "Air connectivity supports Riyadh’s logistics, tourism and business-city ambitions.",
-    "watch": "Watch construction packages, seat capacity and actual passenger demand.",
-    "source": "https://www.pif.gov.sa/en/our-investments/our-portfolio/king-salman-international-airport/"
+    "what": "Gwadar is a port in southwestern Pakistan tied to wider corridor plans.",
+    "who": "The tracked activity centers on Gwadar Port and CPEC.",
+    "why": "It needs dependable hinterland access and recurring freight to realize those plans.",
+    "watch": "Track cargo and vessel calls alongside announcements.",
+    "source": "https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf"
   },
   {
-    "country": "Japan",
+    "country": "Panama",
     "assets": [
-      "maglev",
-      "tokyo-offices",
-      "art-jp"
+      "panama"
     ],
-    "what": "JR Central revised the Shinagawa–Nagoya maglev cost estimate.",
-    "who": "Central Japan Railway Company.",
-    "why": "A second trunk link adds network redundancy, while construction inflation and delays can burden capital returns.",
-    "watch": "Watch water approvals, construction cost, funding and the opening schedule.",
-    "source": "https://global.jr-central.co.jp/en/company/ir/investor-meeting/2026/_pdf/im_2026_04.pdf#page=3"
+    "what": "The Río Indio project would create a reservoir supporting canal water supply.",
+    "who": "The tracked activity centers on Panama Canal water project.",
+    "why": "Water availability affects which ships can pass the canal and when.",
+    "watch": "Track permitting, local agreements and reservoir construction.",
+    "source": "https://pancanal.com/rioindio/"
   },
   {
     "country": "Peru",
@@ -154,28 +436,72 @@
     "source": "https://piep.apn.gob.pe/storage/2026/11/Reporte-de-carga-Setiembre-2026.pdf#page=2"
   },
   {
-    "country": "Tanzania",
+    "country": "Philippines",
     "assets": [
-      "tazara",
-      "tz-sgr"
+      "nscr"
     ],
-    "what": "TAZARA concession plans put the Zambia–Tanzania rail link back in focus.",
-    "who": "The binational TAZARA authority and China Civil Engineering Construction Corporation.",
-    "why": "The corridor offers inland mineral producers access to the Indian Ocean alongside rival export routes.",
-    "watch": "Watch binding financing, rolling stock and tonnes moved before inferring a shift away from Lobito.",
-    "source": "https://www.tazarasite.com/tazara-concession-negotiations"
+    "what": "The North–South Commuter Railway adds rail capacity around Metro Manila.",
+    "who": "The tracked activity centers on North-South Commuter Railway, Manila.",
+    "why": "Passengers benefit most when the line connects smoothly with local transport.",
+    "watch": "Watch operating segments and fares.",
+    "source": "https://gulfnews.com/world/asia/philippines/philippines-races-toward-2027-launch-of-north-south-commuter-railway-nscr-1.500693858"
   },
   {
-    "country": "Ethiopia",
+    "country": "Qatar",
     "assets": [
-      "addis-dji",
-      "gerd"
+      "art-gulf"
     ],
-    "what": "The Grand Ethiopian Renaissance Dam has opened.",
-    "who": "Ethiopian state authorities and Ethiopian Electric Power.",
-    "why": "Incremental generation can improve industrial reliability and export capacity if grids and offtake can absorb it.",
-    "watch": "Watch actual dispatch, cross-border power sales and water diplomacy.",
-    "source": "https://www.ebc.et/english/Home/NewsDetails?NewsId=1445"
+    "what": "Dubai, Abu Dhabi and Doha have different fairs and cultural institutions.",
+    "who": "The tracked activity centers on Gulf art hubs (Doha, Abu Dhabi, Dubai).",
+    "why": "Each can attract new audiences, with local results depending on repeat activity.",
+    "watch": "Compare participation across venues without treating it as regionwide turnover.",
+    "source": "https://www.artdubai.ae/wp-content/uploads/2025/11/Art-Dubai-2026_Exhibitors-Announced_Press-Release_ENG.pdf#page=1"
+  },
+  {
+    "country": "Serbia",
+    "assets": [
+      "bud-bel"
+    ],
+    "what": "The modernization covers several railway segments between the two capital cities.",
+    "who": "China Exim Bank financed parts of the Serbian works under separate agreements.",
+    "why": "Each section has its own contract and readiness date.",
+    "watch": "Cross-border schedules and bottlenecks will determine end-to-end benefits.",
+    "source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad"
+  },
+  {
+    "country": "Singapore",
+    "assets": [
+      "art-sg",
+      "tuas"
+    ],
+    "what": "Singapore is consolidating container handling at Tuas in phases.",
+    "who": "The tracked activity centers on Tuas Port.",
+    "why": "The terminal's performance depends on berth openings and the shift of existing traffic.",
+    "watch": "Compare terminal-level throughput with the planned mature capacity.",
+    "source": "https://www.mpa.gov.sg/maritime-singapore/port-of-the-future"
+  },
+  {
+    "country": "South Africa",
+    "assets": [
+      "art-za"
+    ],
+    "what": "South African auctions provide a public view of some collectible sales.",
+    "who": "The tracked activity centers on South African art market.",
+    "why": "Results at one auctioneer can be affected by lot mix and non-art items.",
+    "watch": "Compare similar works across sales before drawing a market-wide conclusion.",
+    "source": "https://www.straussart.co.za/2026/strauss-co-total-art-sales-increase-26-in-2025"
+  },
+  {
+    "country": "South Korea",
+    "assets": [
+      "art-kr",
+      "gtx"
+    ],
+    "what": "Korea's GTX program adds faster commuter routes serving the Seoul region.",
+    "who": "The tracked activity centers on Seoul GTX express rail.",
+    "why": "Time savings depend on open stations and connections with existing subways.",
+    "watch": "Follow service on individual lines before judging the whole network.",
+    "source": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01759243&bidPbancOrd=000&fileSeq=5&fileType=&prcmBsneSeCd=03#page=48"
   },
   {
     "country": "Sri Lanka",
@@ -190,15 +516,26 @@
     "source": "https://www.cmport.com.hk/UpFiles/File/2024-05/esg_report_2022_hipg_e.pdf#page=6"
   },
   {
-    "country": "Malaysia",
+    "country": "Switzerland",
     "assets": [
-      "ecrl",
-      "forest-city"
+      "art-ch"
     ],
-    "what": "The East Coast Rail Link is designed to connect Malaysia’s east and west coasts.",
-    "who": "Malaysia Rail Link and China Communications Construction Company.",
-    "why": "A freight route between ports can reshape terminal and warehouse demand if intermodal transfers are competitive.",
-    "watch": "Watch completion, commercial freight agreements and end-to-end rates.",
-    "source": "https://www.mrl.com.my/wp-content/uploads/2024/09/Press-Release-MRL-SDG-Sukuk-Framework-Achieves-Gold-Impact-Assessment-By-MARC-Ratings-Berhad-Copy.pdf#page=2"
+    "what": "Swiss fairs connect international buyers with established galleries.",
+    "who": "The tracked activity centers on Swiss art market.",
+    "why": "Art fair attendance can indicate reach while providing little direct evidence on prices.",
+    "watch": "Track confirmed sales and the participating dealer mix.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "country": "Tanzania",
+    "assets": [
+      "tazara",
+      "tz-sgr"
+    ],
+    "what": "TAZARA concession plans put the Zambia–Tanzania rail link back in focus.",
+    "who": "The binational TAZARA authority and China Civil Engineering Construction Corporation.",
+    "why": "The corridor offers inland mineral producers access to the Indian Ocean alongside rival export routes.",
+    "watch": "Watch binding financing, rolling stock and tonnes moved before inferring a shift away from Lobito.",
+    "source": "https://www.tazarasite.com/tazara-concession-negotiations"
   }
 ]
