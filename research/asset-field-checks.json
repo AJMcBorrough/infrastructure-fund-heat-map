@@ -1,0 +1,1523 @@
+{
+  "as_of": "2026-12-06",
+  "assets_checked": 40,
+  "records": [
+    {
+      "asset_id": "hudson-yards",
+      "country": "United States of America",
+      "display_figure": {
+        "status": "verified",
+        "observation": "28-acre Hudson Yards development site, per Related",
+        "source": "https://www.related.com/our-company/properties/hudson-yards"
+      },
+      "prior_display": {
+        "value_text": "About $25bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "28-acre Hudson Yards development site, per Related",
+          "source": "https://www.related.com/our-company/properties/hudson-yards",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "partial",
+          "observation": "Related identifies Oxford Properties Group as a partner for The Shops and Restaurants. That is a component-level relationship.",
+          "source": "https://www.related.com/our-company/properties/shops-and-restaurants-hudson-yards"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "cahsr",
+      "country": "United States of America",
+      "display_figure": {
+        "status": "verified",
+        "observation": "US$82.4bn modelled Phase 1 capital cost in discounted dollars, net of indirect taxes, in the 2026 business plan benefits analysis",
+        "source": "https://hsr.ca.gov/wp-content/uploads/2026/06/2026-Final-Business-Plan-060126-A11Y.pdf#page=47"
+      },
+      "prior_display": {
+        "value_text": "Over $100bn full system (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "partial",
+          "observation": "US$82.4bn modelled Phase 1 capital cost in discounted dollars, net of indirect taxes, in the 2026 business plan benefits analysis",
+          "source": "https://hsr.ca.gov/wp-content/uploads/2026/06/2026-Final-Business-Plan-060126-A11Y.pdf#page=47",
+          "scope_note": "This supports the reported scope only. Overall outturn cost remains unverified."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "verified",
+          "observation": "California authority identifies state Proposition 1A and greenhouse gas auction proceeds as major funding sources; federal grants have separate award histories.",
+          "source": "https://hsr.ca.gov/about/transparency-accountability/funding/"
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "evergrande",
+      "country": "China",
+      "display_figure": {
+        "status": "verified",
+        "observation": "Evergrande shares delisted in Hong Kong on August 25, 2025",
+        "source": "https://www.hkex.com.hk/News/Regulatory-Announcements/2025/2508203news?sc_lang=en"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "HKEX delisted the named company in liquidation on August 25, 2025. The observation does not cover other developers.",
+          "source": "https://www.hkex.com.hk/News/Regulatory-Announcements/2025/2508203news?sc_lang=en"
+        }
+      }
+    },
+    {
+      "asset_id": "art-in",
+      "country": "India",
+      "display_figure": {
+        "status": "verified",
+        "observation": "₹167.2 crore sale of Raja Ravi Varma’s Yashoda and Krishna at Saffronart in April 2026",
+        "source": "https://mediacloud.saffronart.com/staticimages/pdf/Saffronart_sets_a_global__20260407_025449.pdf#page=1"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "navi-mumbai",
+      "country": "India",
+      "display_figure": {
+        "status": "verified",
+        "observation": "Phase 1 designed for 20m passengers per year, per Adani Enterprises FY2024–25 report",
+        "source": "https://connect.adani.com/annual_report/2025/ael/pdf/final-pdf.pdf#page=165"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "Phase 1 designed for 20m passengers per year, per Adani Enterprises FY2024–25 report",
+          "source": "https://connect.adani.com/annual_report/2025/ael/pdf/final-pdf.pdf#page=165",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "Project company NMIAL reported Mumbai International Airport Limited as 74% holder and Maharashtra CIDCO as 26% holder in October 2024.",
+          "source": "https://www.nmiairport.co.in/api/sitecore/ETenders/DownloadIssuePdf?mediaPath=82c65ad2-48df-4303-91f5-61ba7ccd7b61#page=2"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "Adani dates the start of commercial operations to December 25, 2025.",
+          "source": "https://www.adani.com/newsroom/media-releases/chairman-gautam-adani-welcomes-first-passengers-as-navi-mumbai-international-airport-takes-flight"
+        }
+      }
+    },
+    {
+      "asset_id": "vizhinjam",
+      "country": "India",
+      "display_figure": {
+        "status": "verified",
+        "observation": "1.3m TEU cumulative handling milestone reported in Adani’s Q3 FY26 results materials",
+        "source": "https://www.adani.com/-/media/project/adaniv1/investors/compendium/2026/q3/adani-portfolio-q3-fy26-results-compendium.pdf#page=32"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "partial",
+          "observation": "1.3m TEU cumulative handling milestone reported in Adani’s Q3 FY26 results materials",
+          "source": "https://www.adani.com/-/media/project/adaniv1/investors/compendium/2026/q3/adani-portfolio-q3-fy26-results-compendium.pdf#page=32",
+          "scope_note": "The reported TEU observation is throughput. Design capacity remains unverified in this pass."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "Government of Keralam developed the landlord port; Adani Vizhinjam Port Private Limited is its PPP operating partner and VISL represents the state.",
+          "source": "https://vizhinjamport.in/"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "The port authority reports commercial operations began in 2024 and direct EXIM operations started in August 2026.",
+          "source": "https://vizhinjamport.in/"
+        }
+      }
+    },
+    {
+      "asset_id": "del-mum-exp",
+      "country": "India",
+      "display_figure": {
+        "status": "verified",
+        "observation": "₹101,420 crore project cost in the 2023 government corridor table",
+        "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023428189201.pdf#page=23"
+      },
+      "prior_display": {
+        "value_text": "About Rs 1 lakh crore (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "verified",
+          "observation": "₹101,420 crore project cost in the 2023 government corridor table",
+          "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023428189201.pdf#page=23"
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "NHAI created wholly owned DME Development Limited as the project vehicle and designated it concessionaire in its financing review.",
+          "source": "https://nhai.gov.in/nhai/sites/default/files/mix_file/DMEDL_Third-Party-Review.pdf#page=4"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "partial",
+          "observation": "The issuer-financing review documents a project in execution at the report date; it does not establish a current whole-route opening.",
+          "source": "https://nhai.gov.in/nhai/sites/default/files/mix_file/DMEDL_Third-Party-Review.pdf#page=4"
+        }
+      }
+    },
+    {
+      "asset_id": "ksia",
+      "country": "Saudi Arabia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "2022 airport master plan allows for six parallel runways across approximately 57 km²",
+        "source": "https://efile.fara.gov/docs/6698-Informational-Materials-20230302-37.pdf#page=1"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "2022 airport master plan allows for six parallel runways across approximately 57 km²",
+          "source": "https://efile.fara.gov/docs/6698-Informational-Materials-20230302-37.pdf#page=1",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "dubai-re",
+      "country": "United Arab Emirates",
+      "display_figure": {
+        "status": "verified",
+        "observation": "AED917bn in 2025 Dubai real-estate transactions across property types, per the land department",
+        "source": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025/"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "eko",
+      "country": "Nigeria",
+      "display_figure": {
+        "status": "verified",
+        "observation": "10 million m² reclaimed-land development footprint, per developer",
+        "source": "https://ekoatlantic.com/about"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "10 million m² reclaimed-land development footprint, per developer",
+          "source": "https://ekoatlantic.com/about",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "The developer names South Energyx Nigeria Limited, a Chagoury Group subsidiary, as developer, with Lagos State as a strategic partner.",
+          "source": "https://www.ekoatlantic.com/about"
+        },
+        "funder": {
+          "status": "verified",
+          "observation": "The developer identifies South Energyx Nigeria Limited as the private funder. Capital sources behind that entity are not itemized.",
+          "source": "https://www.ekoatlantic.com/about"
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "lagos-calabar",
+      "country": "Nigeria",
+      "display_figure": {
+        "status": "verified",
+        "observation": "About 700 km planned for the full route, per Section 2 environmental assessment",
+        "source": "https://ead.gov.ng/wp-content/uploads/2024/10/ESIA-Draft-Coastal-Road-SECTION-2-FMEnv.pdf#page=67"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "About 700 km planned for the full route, per Section 2 environmental assessment",
+          "source": "https://ead.gov.ng/wp-content/uploads/2024/10/ESIA-Draft-Coastal-Road-SECTION-2-FMEnv.pdf#page=67",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "sgr",
+      "country": "Kenya",
+      "display_figure": {
+        "status": "verified",
+        "observation": "472 km Mombasa–Nairobi route in Kenya Railways tariff schedule",
+        "source": "https://krc.co.ke/wp-content/uploads/2026/06/Kenya-Railways-Tariff-Book.pdf#page=23"
+      },
+      "prior_display": {
+        "value_text": "About $3.6bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "472 km Mombasa–Nairobi route in Kenya Railways tariff schedule",
+          "source": "https://krc.co.ke/wp-content/uploads/2026/06/Kenya-Railways-Tariff-Book.pdf#page=23",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "verified",
+          "observation": "The OECD describes Chinese loan financing for the Mombasa–Nairobi first phase; later extensions have separate financing.",
+          "source": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2026_92938db2-en/full-report/sustainable-debt-for-infrastructure-development-in-east-africa_3b1b66ff.html"
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "whoosh",
+      "country": "Indonesia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "142.3 km Jakarta–Bandung operating route",
+        "source": "https://id.china-embassy.gov.cn/eng/sgdt/202502/t20250219_11558903.htm"
+      },
+      "prior_display": {
+        "value_text": "About $7.3bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "142.3 km Jakarta–Bandung operating route",
+          "source": "https://id.china-embassy.gov.cn/eng/sgdt/202502/t20250219_11558903.htm",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "partial",
+          "observation": "ANTARA reported in September 2026 that the Finance Ministry was in the final stages of acquiring 60% of KCIC. The report does not confirm completion.",
+          "source": "https://en.antaranews.com/amp/news/431864/finance-ministry-to-acquire-60-percent-stake-in-whoosh-train-operator"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "nusantara",
+      "country": "Indonesia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "IDR48.8tn approved public budget for continued development over 2025–2029",
+        "source": "https://ikn.go.id/id/posts/pembangunan-terus-berlanjut-presiden-prabowo-setujui-anggaran-untuk-pembangunan-ikn-tahap-kedua"
+      },
+      "prior_display": {
+        "value_text": "About $32bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "partial",
+          "observation": "IDR48.8tn approved public budget for continued development over 2025–2029",
+          "source": "https://ikn.go.id/id/posts/pembangunan-terus-berlanjut-presiden-prabowo-setujui-anggaran-untuk-pembangunan-ikn-tahap-kedua",
+          "scope_note": "This supports the reported scope only. Overall outturn cost remains unverified."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "long-thanh",
+      "country": "Vietnam",
+      "display_figure": {
+        "status": "verified",
+        "observation": "First phase designed for 25m passengers and 1.2m tonnes of cargo annually",
+        "source": "https://en.baochinhphu.vn/prime-minister-orders-completion-of-long-thanh-intl-airport-in-2025-111241203150250123.htm"
+      },
+      "prior_display": {
+        "value_text": "About $16bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "First phase designed for 25m passengers and 1.2m tonnes of cargo annually",
+          "source": "https://en.baochinhphu.vn/prime-minister-orders-completion-of-long-thanh-intl-airport-in-2025-111241203150250123.htm",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "The airport industry body reports that ACV was preparing for commercial operations targeted for December 2026. A target does not confirm opening.",
+          "source": "https://www.aci-asiapac.aero/media-centre/news/acv-accelerates-preparations-for-long-thanh-international-airport-s-commercial-operations-in-late-2026"
+        }
+      }
+    },
+    {
+      "asset_id": "sizewell",
+      "country": "United Kingdom",
+      "display_figure": {
+        "status": "verified",
+        "observation": "About £38bn target construction cost in 2024 prices at investment decision",
+        "source": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision"
+      },
+      "prior_display": {
+        "value_text": "About GBP 38bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "verified",
+          "observation": "About £38bn target construction cost in 2024 prices at investment decision",
+          "source": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision"
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "DESNZ reported a 44.9% position while retaining accounting control after financial close.",
+          "source": "https://www.gov.uk/government/publications/desnz-annual-report-and-accounts-2025-to-2026/financial-statements"
+        },
+        "funder": {
+          "status": "verified",
+          "observation": "The government and private investors formally committed at final investment decision; the financing structure was finalized at November 4, 2025 financial close.",
+          "source": "https://www.gov.uk/government/publications/desnz-annual-report-and-accounts-2025-to-2026/financial-statements"
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "wsi",
+      "country": "Australia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "Up to A$5.3bn in Commonwealth equity committed for airport delivery",
+        "source": "https://www.infrastructure.gov.au/sites/default/files/migrated/department/ips/files/log/FOI_20-023_LOG.pdf#page=254"
+      },
+      "prior_display": {
+        "value_text": "About A$5.3bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "partial",
+          "observation": "Up to A$5.3bn in Commonwealth equity committed for airport delivery",
+          "source": "https://www.infrastructure.gov.au/sites/default/files/migrated/department/ips/files/log/FOI_20-023_LOG.pdf#page=254",
+          "scope_note": "This supports the reported scope only. Overall outturn cost remains unverified."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "The Australian government delivered the project through government-owned WSA Co Limited.",
+          "source": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/aviation/airports/about-western-sydney-international-nancy-bird-walton-airport"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "Passenger operations began October 25, 2026, and cargo operations began July 26, 2026.",
+          "source": "https://www.infrastructure.gov.au/infrastructure-transport-vehicles/aviation/airports/about-western-sydney-international-nancy-bird-walton-airport"
+        }
+      }
+    },
+    {
+      "asset_id": "art-au",
+      "country": "Australia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "A reported $121m of 2025 fine-art sales across six leading Australian auction houses",
+        "source": "https://www.theunderbidder.net/p/the-australian-art-auction-market"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "lng-canada",
+      "country": "Canada",
+      "display_figure": {
+        "status": "verified",
+        "observation": "Initial export capacity of around 14m tonnes of LNG per year, per operator",
+        "source": "https://www.lngcanada.ca/who-we-are/about-lng-canada/"
+      },
+      "prior_display": {
+        "value_text": "About C$40bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "Initial export capacity of around 14m tonnes of LNG per year, per operator",
+          "source": "https://www.lngcanada.ca/who-we-are/about-lng-canada/",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "The operator names Shell, PETRONAS, PetroChina, Mitsubishi Corporation and KOGAS as the venture participants.",
+          "source": "https://www.lngcanada.ca/news/lng-canada-announces-phase-2-final-investment-decision/"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "The expansion announcement confirms Phase 2 reached final investment decision; Phase 1 is a separate operating asset.",
+          "source": "https://www.lngcanada.ca/news/lng-canada-announces-phase-2-final-investment-decision/"
+        }
+      }
+    },
+    {
+      "asset_id": "abidjan-metro",
+      "country": "Côte d'Ivoire",
+      "display_figure": {
+        "status": "verified",
+        "observation": "37.5 km proposed Line 1 route, per Côte d’Ivoire transport ministry",
+        "source": "https://www.transports.gouv.ci/projets/secteur-ferroviaire"
+      },
+      "prior_display": {
+        "value_text": "About EUR 1.4bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "37.5 km proposed Line 1 route, per Côte d’Ivoire transport ministry",
+          "source": "https://www.transports.gouv.ci/projets/secteur-ferroviaire",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "Bouygues reports ongoing delivery work on Line 1; the design-build consortium is distinct from its financiers.",
+          "source": "https://www.bouygues-construction.com/en/sectors/mobility/metros/metro-abidjan"
+        }
+      }
+    },
+    {
+      "asset_id": "addis-dji",
+      "country": "Ethiopia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "About US$4bn original railway project budget reported by UNCTAD",
+        "source": "https://unctad.org/system/files/official-document/aldc2018d6_en.pdf#page=13"
+      },
+      "prior_display": {
+        "value_text": "About $4bn (to verify)",
+        "source": "https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf",
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "verified",
+          "observation": "About US$4bn original railway project budget reported by UNCTAD",
+          "source": "https://unctad.org/system/files/official-document/aldc2018d6_en.pdf#page=13"
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "verified",
+          "observation": "The Ethiopian government and China Exim Bank co-financed the Ethiopian section. This does not establish financing for the whole line.",
+          "source": "https://www.dpfza.gov.dj/facilities/inland-transport/rail"
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "Djibouti Ports and Free Zones Authority dates commercial operations to January 2018.",
+          "source": "https://www.dpfza.gov.dj/facilities/inland-transport/rail"
+        }
+      }
+    },
+    {
+      "asset_id": "vonovia",
+      "country": "Germany",
+      "display_figure": {
+        "status": "verified",
+        "observation": "€85.8bn fair value of Vonovia’s own portfolio at September 30, 2026",
+        "source": "https://report.vonovia.com/2026/q3/en/portfolio-information"
+      },
+      "prior_display": {
+        "value_text": "Europe's largest listed landlord (to verify size)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "piraeus",
+      "country": "Greece",
+      "display_figure": {
+        "status": "verified",
+        "observation": "COSCO Shipping (Hong Kong) held 67% of Piraeus Port Authority share capital at June 2026",
+        "source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=25"
+      },
+      "prior_display": {
+        "value_text": "Majority owned by COSCO (to verify size)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "COSCO Shipping (Hong Kong) held 67.00% and Hellenic Growth Fund held 7.14% of Piraeus Port Authority share capital at June 2026.",
+          "source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=75"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "dev-road",
+      "country": "Iraq",
+      "display_figure": {
+        "status": "verified",
+        "observation": "US$17bn announced Development Road estimate reported by Reuters in September 2026",
+        "source": "https://www.tradingview.com/news/reuters.com%2C2026-09-14%3Anewsml_Zaw2z92V7%3A0-iraq-turkey-move-closer-to-launching-development-road/"
+      },
+      "prior_display": {
+        "value_text": "About $17bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "partial",
+          "observation": "US$17bn announced Development Road estimate reported by Reuters in September 2026",
+          "source": "https://www.tradingview.com/news/reuters.com%2C2026-09-14%3Anewsml_Zaw2z92V7%3A0-iraq-turkey-move-closer-to-launching-development-road/",
+          "scope_note": "This supports the reported scope only. Overall outturn cost remains unverified."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "partial",
+          "observation": "In late November 2026 Turkish officials described negotiations and plans for works to start. That does not establish a notice to proceed or financial close.",
+          "source": "https://en.964media.com/56399/"
+        }
+      }
+    },
+    {
+      "asset_id": "lyon-turin",
+      "country": "Italy",
+      "display_figure": {
+        "status": "verified",
+        "observation": "57.5 km Mont Cenis base tunnel within a 65 km cross-border section",
+        "source": "https://www.fsitaliane.it/en/strategic-projects/turin-lyon-base-tunnel.html"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "57.5 km Mont Cenis base tunnel within a 65 km cross-border section",
+          "source": "https://www.fsitaliane.it/en/strategic-projects/turin-lyon-base-tunnel.html",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "TELT publishes active base-tunnel and above-ground construction progress as of November 2026.",
+          "source": "https://www.telt.eu/en/"
+        }
+      }
+    },
+    {
+      "asset_id": "tokyo-offices",
+      "country": "Japan",
+      "display_figure": {
+        "status": "verified",
+        "observation": "Q3 2026 Tokyo Grade A office vacancy: 0.6%, per CBRE",
+        "source": "https://www.cbre.co.jp/en/insights/figures/japan-office-marketview-q3-2026"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "forest-city",
+      "country": "Malaysia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "5% corporate tax rate for up to 10 years for qualifying global services hubs in Forest City Mainland, with a possible 10-year extension",
+        "source": "https://www.mida.gov.my/wp-content/uploads/2025/04/Guideline-FCSFZ.pdf#page=1"
+      },
+      "prior_display": {
+        "value_text": "Planned about $100bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The MIDA incentive guideline does not establish current site occupancy."
+        }
+      }
+    },
+    {
+      "asset_id": "tren-maya",
+      "country": "Mexico",
+      "display_figure": {
+        "status": "verified",
+        "observation": "1,554 km of railway in operator’s published network description",
+        "source": "https://www.trenmaya.gob.mx/pdf/programa_anual/Programa%20Anual%20de%20Trabajo%202026%2C%20Tren%20Maya%2C%20S.A.%20de%20C.V.pdf#page=38"
+      },
+      "prior_display": {
+        "value_text": "About $28bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "1,554 km of railway in operator’s published network description",
+          "source": "https://www.trenmaya.gob.mx/pdf/programa_anual/Programa%20Anual%20de%20Trabajo%202026%2C%20Tren%20Maya%2C%20S.A.%20de%20C.V.pdf#page=38",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "mx-industrial",
+      "country": "Mexico",
+      "display_figure": {
+        "status": "verified",
+        "observation": "6.1% Q3 2026 industrial vacancy for Monterrey Class A/A+ inventory, per CBRE",
+        "source": "https://www.cbre.com.mx/press-releases/marketview-inmobiliario-industrial-monterrey-3t-2026"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "art-mx",
+      "country": "Mexico",
+      "display_figure": {
+        "status": "verified",
+        "observation": "SP–Arte São Paulo reported around 200 exhibitors in 2025, including galleries and design studios",
+        "source": "https://www.sp-arte.com/past-editions-sp-arte-2025"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "interoceanic",
+      "country": "Mexico",
+      "display_figure": {
+        "status": "verified",
+        "observation": "3,000 Hyundai vehicles arrived at Salina Cruz for a planned July 2026 corridor shipment",
+        "source": "https://www.jornada.com.mx/2026/07/10/estados/025n1est"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "partial",
+          "observation": "3,000 Hyundai vehicles arrived at Salina Cruz for a planned July 2026 corridor shipment",
+          "source": "https://www.jornada.com.mx/2026/07/10/estados/025n1est",
+          "scope_note": "The report establishes arrival for a planned shipment; it does not establish full corridor operation."
+        }
+      }
+    },
+    {
+      "asset_id": "art-ma",
+      "country": "Morocco",
+      "display_figure": {
+        "status": "verified",
+        "observation": "2026 Marrakech fair partner reported over 20 galleries from 12 countries. ART X Lagos announced its 10th edition for November 2025.",
+        "source": "https://www.christies.com/en/events/1-54-contemporary-african-art-fair-marrakech/about"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "panama",
+      "country": "Panama",
+      "display_figure": {
+        "status": "verified",
+        "observation": "4,600 hectares projected Río Indio reservoir surface area",
+        "source": "https://pancanal.com/rioindio/"
+      },
+      "prior_display": {
+        "value_text": "About $1.6bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "4,600 hectares projected Río Indio reservoir surface area",
+          "source": "https://pancanal.com/rioindio/",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "verified",
+          "observation": "The Panama Canal Authority is the responsible project proponent for the Río Indio proposal.",
+          "source": "https://pancanal.com/rioindio/"
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "verified",
+          "observation": "The canal authority describes preparatory studies and a planned construction window of 2027–31, dependent on procurement.",
+          "source": "https://pancanal.com/rioindio/"
+        }
+      }
+    },
+    {
+      "asset_id": "lima-metro2",
+      "country": "Peru",
+      "display_figure": {
+        "status": "verified",
+        "observation": "35-year co-financed Lima/Callao Line 2 concession, per OSITRAN",
+        "source": "https://www.ositran.gob.pe/anterior/concesiones/"
+      },
+      "prior_display": {
+        "value_text": "About $5bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "art-gulf",
+      "country": "Qatar",
+      "display_figure": {
+        "status": "verified",
+        "observation": "Art Dubai 2026 organizer preview announced over 100 presentations across contemporary, modern and digital sections",
+        "source": "https://www.artdubai.ae/wp-content/uploads/2025/11/Art-Dubai-2026_Exhibitors-Announced_Press-Release_ENG.pdf#page=1"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "bud-bel",
+      "country": "Serbia",
+      "display_figure": {
+        "status": "verified",
+        "observation": "US$1.163bn commercial agreement for the Serbian Novi Sad–Subotica section",
+        "source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "partial",
+          "observation": "US$1.163bn commercial agreement for the Serbian Novi Sad–Subotica section",
+          "source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad",
+          "scope_note": "This supports the reported scope only. Overall outturn cost remains unverified."
+        },
+        "capacity": {
+          "status": "unverified",
+          "reason": "A reliable capacity observation for the whole tracked scope was not established in this pass."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "verified",
+          "observation": "Serbian ministry names China Exim Bank loans for separate Belgrade–Stara Pazova and Novi Sad–Subotica contracts.",
+          "source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad"
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "art-sg",
+      "country": "Singapore",
+      "display_figure": {
+        "status": "verified",
+        "observation": "Fourth ART SG fair opened in January 2026, per fair organizer",
+        "source": "https://artsg.com/press-item/the-fourth-edition-of-art-sg-is-now-open-22-01-26/"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "art-za",
+      "country": "South Africa",
+      "display_figure": {
+        "status": "verified",
+        "observation": "R475.5m in 2025 Strauss & Co sales across its channels, including some non-art lots",
+        "source": "https://www.straussart.co.za/2026/strauss-co-total-art-sales-increase-26-in-2025"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "capacity": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "owner": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "funder": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        },
+        "stage": {
+          "status": "not_applicable",
+          "reason": "This record represents a market or event benchmark rather than one financed project."
+        }
+      }
+    },
+    {
+      "asset_id": "gtx",
+      "country": "South Korea",
+      "display_figure": {
+        "status": "verified",
+        "observation": "82.1 km GTX-A route length, per Korean government comparison table",
+        "source": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01759243&bidPbancOrd=000&fileSeq=5&fileType=&prcmBsneSeCd=03#page=48"
+      },
+      "prior_display": {
+        "value_text": "(to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "82.1 km GTX-A route length, per Korean government comparison table",
+          "source": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01759243&bidPbancOrd=000&fileSeq=5&fileType=&prcmBsneSeCd=03#page=48",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "unverified",
+          "reason": "Funding evidence for the full tracked scope was not established in this pass. A contractor or operator is a separate role."
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    },
+    {
+      "asset_id": "tz-sgr",
+      "country": "Tanzania",
+      "display_figure": {
+        "status": "verified",
+        "observation": "1,219 km Dar es Salaam–Mwanza main line in the initial program described by Tanzania Railways",
+        "source": "https://www.trc.co.tz/uploads/publications/en1542907713-HOTUBA%20YA%20MAKAMU%20WA%20RAISI%20-%20KAMBI%20YA%20SGR%20SOGA.pdf#page=1"
+      },
+      "prior_display": {
+        "value_text": "About $10bn (to verify)",
+        "source": null,
+        "usd_bn": null
+      },
+      "fields": {
+        "cost": {
+          "status": "unverified",
+          "reason": "No source for a comparable full-project cost was established in this pass. Keep earlier estimates as research leads."
+        },
+        "capacity": {
+          "status": "verified",
+          "observation": "1,219 km Dar es Salaam–Mwanza main line in the initial program described by Tanzania Railways",
+          "source": "https://www.trc.co.tz/uploads/publications/en1542907713-HOTUBA%20YA%20MAKAMU%20WA%20RAISI%20-%20KAMBI%20YA%20SGR%20SOGA.pdf#page=1",
+          "scope_note": "Scope and unit are as printed. Route length or site footprint should not be used as throughput."
+        },
+        "owner": {
+          "status": "unverified",
+          "reason": "A current ownership or concession disclosure for the full tracked scope was not established in this pass."
+        },
+        "funder": {
+          "status": "verified",
+          "observation": "The finance ministry reports a US$1.2bn AfDB facility for Lot 6, Tabora–Kigoma; financing of that lot is distinct from the network budget.",
+          "source": "https://www.mof.go.tz/uploads/documents/en-1794196303-for%20publishing%20FIRST_QDR_2026_27.pdf#page=27"
+        },
+        "stage": {
+          "status": "unverified",
+          "reason": "The available material does not settle the current stage of the full tracked scope."
+        }
+      }
+    }
+  ]
+}
