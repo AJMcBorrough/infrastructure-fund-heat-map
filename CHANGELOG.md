@@ -83,3 +83,6 @@
 - First version in this repository: 89 assets across 9 regions (infrastructure and transport, real estate, art market).
 - 17 size figures and 7 owner lists checked against linked sources; the rest are marked to verify.
 - Added owners, LPs and secondaries-angle fields, and the "Held by private funds" filter.
+
+## 2026-12-06 (field verification follow-up)
+- Audited cost, capacity, ownership, funding and stage for the 40 assets from the remaining-source-check batch. Attached separate evidence and exceptions by field, and corrected verified ownership or operating details where public sources supported them.
