@@ -1,5 +1,7 @@
 # Changelog
 
+## 2026-12-05 (figure verification)
+- Checked 19 additional tracked figures against source documents. The audit accompanies 40 remaining records with leads and scope checks for the next pass. No ownership verification flags changed.
 ## 2026-12-05 (tracker page)
 - New page `tracker.html` with four tabs: Listed prices, Deals log, Fund closes, Project stages. The globe and the tracker link to each other, and `index.html#asset=<id>` now opens the globe on that asset.
 - New data files: `data/watchlist.json` (33 listed stocks and ETFs, each linked to globe assets where relevant), `data/deals.json` (11 deals, each with a source link), `data/fund_closes.json` (11 fund closes, each with a source link).
