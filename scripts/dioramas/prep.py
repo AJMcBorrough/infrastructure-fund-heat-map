@@ -32,7 +32,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 GEO = os.environ.get('GEO_DIR', '/tmp/geo')
 CACHE = os.environ.get('TILE_CACHE', '/tmp/tilecache')
 # model unit as a share of frame width: one size rule for every country's project models
-MODEL_UNIT = float(os.environ.get('MODEL_UNIT', '0.10'))
+MODEL_UNIT = float(os.environ.get('MODEL_UNIT', '0.15'))
 # framing keeps the 7.5% allowance AJ approved, so terrain and camera stay exactly as they are
 FRAME_UNIT = 0.075
 os.makedirs(CACHE, exist_ok=True)
@@ -612,7 +612,7 @@ def main(name, outdir):
     border = ring_list(selp, km_px * 2)
 
     # ---- infrastructure
-    u = S * MODEL_UNIT   # model unit: 10% of frame width, same rule in every country
+    u = S * MODEL_UNIT   # model unit: 15% of frame width, same rule in every country
     def land_at(x, y):
         ix = int((x - gx0) / km_px); iy = int((gy1 - y) / km_px)
         if 0 <= ix < TEX_W and 0 <= iy < TEX_H: return waterf[iy, ix] < 0.5
@@ -646,7 +646,9 @@ def main(name, outdir):
             return math.hypot(px - ax - t * vx, py - ay - t * vy)
         d = min(pt_seg(f[0], f[1], *g[:4]), pt_seg(f[2], f[3], *g[:4]), pt_seg(g[0], g[1], *f[:4]), pt_seg(g[2], g[3], *f[:4]))
         return d - (f[4] + g[4]) * 1.05
+    KIND_SCALE = {'port': 0.72, 'airport': 0.85}
     def try_place(a, kind, u, max_len=1.0):
+        u = u * KIND_SCALE.get(kind, 1.0)
         x, y = P.xy(a['lon'], a['lat'])
         m = {'id': a['id'], 'name': a['name'], 'kind': kind, 'x': x, 'y': y, 'rot': 0.0, 'notes': []}
         b = BEARINGS.get(a['id'])
@@ -696,7 +698,7 @@ def main(name, outdir):
             ix = int((m['x'] - gx0) / km_px); iy = int((gy1 - m['y']) / km_px)
             R = int(max(3, u * 0.9 / km_px))
             win = waterf[max(0, iy - R):iy + R + 1, max(0, ix - R):ix + R + 1]
-            yy, xx = np.mgrid[max(0, iy - R):iy + R + 1, max(0, ix - R):ix + R + 1]
+            yy, xx = np.mgrid[max(0, iy - R):max(0, iy - R) + win.shape[0], max(0, ix - R):max(0, ix - R) + win.shape[1]]
             wsum = (win > 0.5).sum()
             if wsum:
                 dx = ((xx - ix) * (win > 0.5)).sum() / wsum; dy = -((yy - iy) * (win > 0.5)).sum() / wsum
@@ -802,19 +804,41 @@ def main(name, outdir):
         models.append(m)
 
     # ---- mapped context infrastructure (Natural Earth roads, railways, ports, airports), smaller and without rings
+    cities = city_clusters(P, sel, S, placed, seg_dist)
     context_lines, context_models = context_infra(P, sel, S, u, try_place, footprint, placed, seg_dist)
 
     scene = dict(hmax=hmax, name=name, lon0=lon0, lat0=lat0, elev_deg=ELEV_DEG, hfov=HFOV, w=W_PX, h=H_PX,
                  target=T.tolist(), cam=C.tolist(), dist=dist, frame_km=S, exag=E, km_px=km_px,
                  grid=[gx0, gy0, gx1, gy1], tex=[TEX_W, TEX_H], unit=u, tree_r=tree_r, bld_r=bld_r,
                  border=border, models=models, report_only=report_only,
-                 context_lines=context_lines, context_models=context_models,
+                 context_lines=context_lines, context_models=context_models, cities=cities,
                  dropped_parts=[{'lon': round(p.representative_point().x, 2), 'lat': round(p.representative_point().y, 2),
                                  'km2': round(P.geom(p).area)} for p in dropped],
                  reclaimed_km2=round(reclaimed_km2, 1),
                  n_trees=int(len(tp)), n_buildings=int(len(bp)))
     json.dump(scene, open(f'{outdir}/scene.json', 'w'))
     print(' models', [(m['kind'], m['name']) for m in models], 'report-only', len(report_only), 'dropped parts', len(dropped), flush=True)
+
+def city_clusters(P, sel, S, placed, seg_dist):
+    """The largest cities (Natural Earth populated places) as miniature skylines, kept clear of project models."""
+    feats = json.load(open(f'{GEO}/ne_10m_populated_places_simple.geojson'))['features']
+    cand = []
+    for f in feats:
+        p = f['properties']
+        lon, lat = f['geometry']['coordinates'][:2]
+        if not sel.contains(Point(lon, lat)): continue
+        cand.append((p.get('pop_max') or 0, p.get('name'), lon, lat))
+    cand.sort(reverse=True)
+    out = []
+    for pop, nm, lon, lat in cand[:8]:
+        if len(out) >= 3 or pop < 300000: break
+        x, y = P.xy(lon, lat)
+        r = S * float(np.clip(0.03 * (pop / 1e7) ** 0.3, 0.016, 0.04))
+        disc = (x, y, x, y, r)
+        if any(seg_dist(disc, q) < 0 for q in placed): continue
+        placed.append(disc)
+        out.append({'name': nm, 'x': x, 'y': y, 'r': r, 'pop': int(pop)})
+    return out
 
 CTX_UNIT = 0.45   # context models are 45% of a tracked model's size
 
@@ -868,7 +892,7 @@ def context_infra(P, sel, S, u, try_place, footprint, placed, seg_dist):
             a = {'id': f'ctx-{kind}-{n}-{lon:.2f}', 'name': f['properties'].get('name') or kind, 'lon': lon, 'lat': lat}
             m, why = try_place(a, kind, u * CTX_UNIT)
             if not m: continue
-            if kind == 'port' and not m.get('ship_on_water'): continue
+            if kind == 'port' and (not m.get('ship_on_water') or m.get('water_share', 0) > 0.7): continue  # no big port on a small island
             m['context'] = True
             placed.append(footprint(m)); models.append(m); n += 1
     return lines, models

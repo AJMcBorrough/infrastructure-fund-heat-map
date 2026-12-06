@@ -220,6 +220,8 @@ def clear_of_models(p):
             keep &= ~((np.abs(along) < 0.75 * mu) & (np.abs(across) < 0.06 * mu))
         else:
             keep &= np.hypot(dx, dy) > 0.62 * mu
+    for c in S.get('cities', []):
+        keep &= np.hypot(p[:, 0] - c['x'], p[:, 1] - c['y']) > c['r'] * 0.9
     # keep mapped roads and railways visible: clear a narrow corridor of trees along them
     lines = S.get('context_lines', [])
     if lines and len(p):
@@ -335,13 +337,17 @@ def train(par, x0, length, y, h, n=5, car=None):
         box('car', (car, h * 0.9, h), (x0 + i * car * 1.08, y, h / 2), WHITE if i else RED, par)
         box('stripe', (car * 1.001, h * 0.92, h * 0.18), (x0 + i * car * 1.08, y, h * 0.55), BLUE, par)
 
-def draped_strip(name, x, y, rot, length, width, lift, mat_, n=60):
+def draped_strip(name, x, y, rot, length, width, lift, mat_, n=60, viaduct=False):
     t = np.linspace(-length / 2, length / 2, n)
     cx = x + t * math.cos(rot); cy = y + t * math.sin(rot)
     nx, ny = -math.sin(rot) * width / 2, math.cos(rot) * width / 2
     z = np.maximum(zat(cx, cy), zat(cx + nx, cy + ny))
     z = np.maximum(z, zat(cx - nx, cy - ny))
     from scipy.ndimage import uniform_filter1d
+    if viaduct:
+        # a rail deck keeps an even grade, bridging dips on piers instead of following every valley
+        from scipy.ndimage import maximum_filter1d
+        z = uniform_filter1d(maximum_filter1d(z, 9), 9)
     z = uniform_filter1d(z, 5) + lift
     verts = []
     for i in range(n):
@@ -355,6 +361,36 @@ def draped_strip(name, x, y, rot, length, width, lift, mat_, n=60):
     ob = bpy.data.objects.new(name, me); scn.collection.objects.link(ob); me.materials.append(mat_)
     return ob, cx, cy, z
 
+
+CRANE = M('crane', (0.95, 0.68, 0.05), 0.45)
+TANKW = M('tankwhite', (0.88, 0.88, 0.86), 0.35, 0.3)
+ROOF = M('roof', (0.78, 0.8, 0.82), 0.3, 0.6)
+
+def plane(par, loc, ang, s):
+    # a twin-engine airliner: fuselage, swept wings, tailplane and fin
+    p = anchor('plane', 0, 0, 0, 0); p.parent = par; p.location = loc; p.rotation_euler = (0, 0, ang)
+    cyl('fus', 0.07 * s, 1.0 * s, (0, 0, 0.07 * s), WHITE, p, 12, (0, math.pi / 2, 0))
+    sphere('nose', 0.07 * s, (0.5 * s, 0, 0.07 * s), WHITE, p, 1.0)
+    for sg in (-1, 1):
+        box('wing', (0.22 * s, 0.5 * s, 0.015 * s), (0.02 * s, sg * 0.27 * s, 0.05 * s), WHITE, p, sg * 0.45)
+        cyl('eng', 0.035 * s, 0.12 * s, (0.1 * s, sg * 0.2 * s, 0.02 * s), STEEL, p, 10, (0, math.pi / 2, 0))
+        box('stab', (0.1 * s, 0.18 * s, 0.01 * s), (-0.44 * s, sg * 0.1 * s, 0.09 * s), WHITE, p, sg * 0.5)
+    box('fin', (0.16 * s, 0.012 * s, 0.17 * s), (-0.43 * s, 0, 0.18 * s), BLUE, p)
+    return p
+
+def train_on(cx, cy, z, j0, ncar, car, w, h, livery=(RED, WHITE, BLUE)):
+    # cars follow the line's own direction; the lead car has a sloped nose
+    n = len(cx)
+    step_len = np.hypot(np.diff(cx), np.diff(cy)).mean() if n > 1 else car
+    di = max(1, int(round(car * 1.3 / max(step_len, 1e-9))))  # visible gaps between cars
+    for i in range(ncar):
+        j = int(np.clip(j0 - i * di, 1, n - 2))
+        ang = math.atan2(cy[j + 1] - cy[j - 1], cx[j + 1] - cx[j - 1])
+        col = livery[0] if i == 0 else livery[1]
+        box('car', (car, w, h), (cx[j], cy[j], z[j] + h / 2), col, None, ang)
+        box('band', (car * 1.002, w * 1.02, h * 0.18), (cx[j], cy[j], z[j] + h * 0.55), livery[2], None, ang)
+        box('win', (car * 0.9, w * 1.03, h * 0.12), (cx[j], cy[j], z[j] + h * 0.78), GLASS, None, ang)
+
 def build(m):
     k = m['kind']; x, y, rot = m['x'], m['y'], m['rot']
     u = m.get('u', U)
@@ -362,56 +398,77 @@ def build(m):
         g = ground_z(x, y, rot, 0.55 * u, 0.3 * u)
         zt = float(g.max()) + u * 0.006; par = anchor(m['id'], x, y, rot, zt)
         pad(par, 0.56 * u, 0.3 * u, float(g.min()) - u * 0.05, 0, M('grass_apron', (0.36, 0.42, 0.24), 0.9))
-        box('runway', (1.06 * u, 0.075 * u, 0.004 * u), (0, -0.12 * u, 0.002 * u), ASPH, par)
-        for i in range(13):
-            box('cl', (0.035 * u, 0.006 * u, 0.0042 * u), ((-0.45 + i * 0.075) * u, -0.12 * u, 0.0022 * u), WHITE, par)
-        for sgn in (-1, 1):
-            for j in range(4):
-                box('thr', (0.05 * u, 0.008 * u, 0.0042 * u), (sgn * 0.5 * u, (-0.145 + j * 0.016) * u, 0.0022 * u), WHITE, par)
-        box('taxi', (0.95 * u, 0.025 * u, 0.004 * u), (0, -0.02 * u, 0.002 * u), ASPH, par)
-        box('apron', (0.62 * u, 0.16 * u, 0.004 * u), (0.05 * u, 0.1 * u, 0.002 * u), CONC, par)
-        box('terminal', (0.42 * u, 0.07 * u, 0.04 * u), (0.05 * u, 0.215 * u, 0.02 * u), WHITE, par)
-        box('terminal_glass', (0.421 * u, 0.072 * u, 0.012 * u), (0.05 * u, 0.215 * u, 0.028 * u), GLASS, par)
-        cyl('tower', 0.012 * u, 0.12 * u, (-0.3 * u, 0.19 * u, 0.06 * u), WHITE, par, 12)
-        cyl('cab', 0.022 * u, 0.02 * u, (-0.3 * u, 0.19 * u, 0.125 * u), GLASS, par, 12)
-        for i, px in enumerate((-0.12, 0.05, 0.22)):
-            p2 = anchor('plane', 0, 0, 0, 0); p2.parent = par; p2.location = (px * u, 0.11 * u, 0.012 * u); p2.rotation_euler = (0, 0, math.pi / 2)
-            cyl('fus', 0.008 * u, 0.09 * u, (0, 0, 0), WHITE, p2, 12, (0, math.pi / 2, 0))
-            box('wing', (0.025 * u, 0.09 * u, 0.002 * u), (0.004 * u, 0, 0), WHITE, p2)
-            box('tail', (0.012 * u, 0.03 * u, 0.002 * u), (-0.04 * u, 0, 0.003 * u), WHITE, p2)
-            box('fin', (0.012 * u, 0.002 * u, 0.016 * u), (-0.04 * u, 0, 0.009 * u), BLUE, p2)
+        for ry in (-0.2, -0.1):
+            box('runway', (1.06 * u, 0.06 * u, 0.004 * u), (0, ry * u, 0.002 * u), ASPH, par)
+            for i in range(13):
+                box('cl', (0.035 * u, 0.005 * u, 0.0042 * u), ((-0.45 + i * 0.075) * u, ry * u, 0.0022 * u), WHITE, par)
+            for sgn in (-1, 1):
+                for j in range(4):
+                    box('thr', (0.05 * u, 0.006 * u, 0.0042 * u), (sgn * 0.5 * u, (ry - 0.021 + j * 0.014) * u, 0.0022 * u), WHITE, par)
+        box('taxi', (0.95 * u, 0.022 * u, 0.004 * u), (0, -0.04 * u, 0.002 * u), ASPH, par)
+        box('apron', (0.7 * u, 0.15 * u, 0.004 * u), (0.03 * u, 0.06 * u, 0.002 * u), CONC, par)
+        # long terminal with a curved roof and glass front
+        box('terminal', (0.5 * u, 0.07 * u, 0.03 * u), (0.03 * u, 0.2 * u, 0.015 * u), WHITE, par)
+        box('terminal_glass', (0.501 * u, 0.072 * u, 0.014 * u), (0.03 * u, 0.2 * u, 0.02 * u), GLASS, par)
+        cyl('roof', 0.045 * u, 0.52 * u, (0.03 * u, 0.2 * u, 0.03 * u), ROOF, par, 24, (0, math.pi / 2, 0))
+        for i in range(5):
+            box('pier', (0.02 * u, 0.06 * u, 0.012 * u), ((-0.17 + i * 0.1) * u, 0.14 * u, 0.006 * u), WHITE, par)
+        cyl('tower', 0.012 * u, 0.16 * u, (-0.33 * u, 0.2 * u, 0.08 * u), WHITE, par, 12)
+        cyl('cab', 0.026 * u, 0.025 * u, (-0.33 * u, 0.2 * u, 0.17 * u), GLASS, par, 12)
+        for i in range(5):
+            plane(par, ((-0.17 + i * 0.1) * u, 0.08 * u, 0.003 * u), -math.pi / 2, 0.075 * u)
+        plane(par, (0.3 * u, -0.1 * u, 0.003 * u), 0.0, 0.075 * u)
+        for i in range(4):
+            box('hangar', (0.07 * u, 0.06 * u, 0.03 * u), ((0.3 + (i % 2) * 0.08) * u, (0.17 - (i // 2) * 0.07) * u, 0.015 * u), STEEL, par)
     elif k == 'port':
         sea = m.get('sea', rot); r = sea - math.pi / 2   # local +y points to sea
         g = ground_z(x, y, r, 0.36 * u, 0.12 * u)
         zt = max(float(np.median(g)), LIP) + u * 0.004; par = anchor(m['id'], x, y, r, zt)
-        pad(par, 0.38 * u, 0.12 * u, -zt - LIP, 0)
-        box('quay_edge', (0.76 * u, 0.012 * u, 0.006 * u), (0, 0.115 * u, 0.0), M('quayedge', (0.3, 0.3, 0.3), 0.8), par)
-        for i in range(8):
-            for j in range(3):
-                box('stack', (0.07 * u, 0.025 * u, 0.012 * u * (1 + (i + j) % 3)), ((-0.3 + i * 0.085) * u, (-0.07 + j * 0.035) * u, 0.006 * u * (1 + (i + j) % 3)), CONT[(i * 3 + j) % 5], par)
-        box('shed', (0.16 * u, 0.06 * u, 0.03 * u), (0.28 * u, -0.075 * u, 0.015 * u), WHITE, par)
+        pad(par, 0.38 * u, 0.13 * u, -zt - LIP, 0)
+        box('quay_edge', (0.76 * u, 0.012 * u, 0.008 * u), (0, 0.125 * u, 0.0), M('quayedge', (0.3, 0.3, 0.3), 0.8), par)
+        rr = np.random.default_rng(7)
+        for i in range(11):
+            for j in range(5):
+                hgt = 1 + int(rr.integers(0, 4))
+                box('stack', (0.055 * u, 0.018 * u, 0.009 * u * hgt), ((-0.33 + i * 0.058) * u, (-0.1 + j * 0.024) * u, 0.0045 * u * hgt), CONT[int(rr.integers(0, 5))], par)
         for i in range(3):
-            cx = (-0.18 + i * 0.18) * u
-            for lx in (-0.02, 0.02):
-                for ly in (0.05, 0.1):
-                    box('leg', (0.006 * u, 0.006 * u, 0.09 * u), (cx + lx * u, ly * u, 0.045 * u), RED if i % 2 else BLUE, par)
-            box('beam', (0.05 * u, 0.06 * u, 0.008 * u), (cx, 0.075 * u, 0.09 * u), RED if i % 2 else BLUE, par)
-            box('boom', (0.01 * u, 0.22 * u, 0.008 * u), (cx, 0.17 * u, 0.088 * u), RED if i % 2 else BLUE, par)
+            cyl('tank', 0.035 * u, 0.04 * u, ((0.22 + i * 0.075) * u, -0.08 * u, 0.02 * u), TANKW, par)
+        box('shed', (0.12 * u, 0.05 * u, 0.03 * u), (0.29 * u, 0.0, 0.015 * u), WHITE, par)
+        # ship-to-shore gantry cranes: four legs, a portal beam and a boom reaching over the water
+        for i in range(4):
+            cx_ = (-0.27 + i * 0.13) * u
+            for lx in (-0.025, 0.025):
+                for ly in (0.06, 0.115):
+                    box('leg', (0.007 * u, 0.007 * u, 0.12 * u), (cx_ + lx * u, ly * u, 0.06 * u), CRANE, par)
+            box('portal', (0.06 * u, 0.065 * u, 0.012 * u), (cx_, 0.0875 * u, 0.12 * u), CRANE, par)
+            box('boom', (0.014 * u, 0.3 * u, 0.01 * u), (cx_, 0.19 * u, 0.13 * u), CRANE, par)
+            box('machy', (0.04 * u, 0.04 * u, 0.025 * u), (cx_, 0.06 * u, 0.135 * u), WHITE, par)
+            box('aframe', (0.008 * u, 0.008 * u, 0.06 * u), (cx_, 0.07 * u, 0.16 * u), CRANE, par)
         if m.get('ship_on_water') and m.get('ship'):
             sx, sy = m['ship']
             sp = anchor('ship', sx, sy, r, 0.004 * u)
-            box('hull', (0.5 * u, 0.075 * u, 0.03 * u), (0, 0, 0.0), HULL, sp)
-            box('deck', (0.48 * u, 0.072 * u, 0.004 * u), (0, 0, 0.016 * u), RED, sp)
-            for i in range(9):
-                box('cbox', (0.04 * u, 0.065 * u, 0.02 * u), ((-0.17 + i * 0.042) * u, 0, 0.028 * u), CONT[i % 5], sp)
-            box('bridge', (0.04 * u, 0.07 * u, 0.05 * u), (0.22 * u, 0, 0.04 * u), WHITE, sp)
+            box('hull', (0.56 * u, 0.08 * u, 0.035 * u), (0, 0, 0.0), HULL, sp)
+            bow = box('bow', (0.06 * u, 0.0566 * u, 0.035 * u), (0.28 * u, 0, 0.0), HULL, sp, math.pi / 4)
+            box('boot', (0.56 * u, 0.081 * u, 0.008 * u), (0, 0, -0.012 * u), RED, sp)
+            for i in range(11):
+                for lvl in range(2):
+                    box('cbox', (0.038 * u, 0.07 * u, 0.014 * u), ((-0.22 + i * 0.04) * u, 0, (0.024 + lvl * 0.014) * u), CONT[(i + lvl * 2) % 5], sp)
+            box('bridge', (0.04 * u, 0.08 * u, 0.07 * u), (-0.25 * u, 0, 0.05 * u), WHITE, sp)
+            box('funnel', (0.02 * u, 0.03 * u, 0.03 * u), (-0.27 * u, 0, 0.09 * u), RED, sp)
     elif k in ('rail', 'metro', 'road', 'tunnel'):
         L = (1.0 if k in ('rail', 'road') else 0.6) * u
         if k == 'tunnel': L = 0.5 * u
         L *= m.get('len_frac', 1.0)
         wd = 0.07 * u if k != 'road' else 0.08 * u
         lift = 0.006 * u if k != 'metro' else 0.05 * u
-        ob, cx, cy, z = draped_strip(m['id'] + '_bed', x, y, rot, L, wd, lift, ASPH if k == 'road' else BALL)
+        ob, cx, cy, z = draped_strip(m['id'] + '_bed', x, y, rot, L, wd, lift, ASPH if k == 'road' else BALL,
+                                     viaduct=(k != 'road'))
+        if k != 'road':
+            gz = zat(cx, cy)
+            for i in range(0, len(cx), 3):
+                if z[i] - gz[i] > 0.012 * u:
+                    box('vpier', (0.012 * u, wd * 0.6, z[i] - gz[i]), (cx[i], cy[i], (z[i] + gz[i]) / 2), CONC, None, rot)
+
         if k != 'road':
             for side in (-1, 1):
                 draped = None
@@ -438,14 +495,9 @@ def build(m):
                 box('portal_mouth', (0.072 * u, 0.08 * u, 0.06 * u), (cx[pj], cy[pj], z[pj] + 0.03 * u), M('mouth', (0.02, 0.02, 0.02), 0.9), None, ang)
                 mid = (len(cx) // 2) if pj == len(cx) - 1 else len(cx) // 2
             else:
-                mid = len(cx) // 2 + 8
-            n = 6 if k == 'rail' else 4
-            step = max(1, int(round(0.137 * u / (L / (len(cx) - 1)))))
-            for i in range(n):
-                j = int(np.clip(mid - i * step, 0, len(cx) - 1))
-                h = 0.05 * u
-                box('car', (0.13 * u, 0.05 * u, h), (cx[j], cy[j], z[j] + h / 2 + 0.002 * u), RED if i == 0 else WHITE, None, rot)
-                box('stripe', (0.1305 * u, 0.0505 * u, h * 0.2), (cx[j], cy[j], z[j] + h * 0.55), BLUE, None, rot)
+                mid = len(cx) // 2
+            n = int(np.clip(L / (0.1 * u * 1.3) * 0.6, 3, 6))
+            train_on(cx, cy, z + 0.002 * u, min(len(cx) - 2, mid + int(n / 2 * 1.3 * (len(cx) / max(L / (0.1 * u), 1)))), n, 0.1 * u, 0.045 * u, 0.045 * u)
     elif k == 'dam':
         g = ground_z(x, y, rot, 0.2 * u, 0.05 * u); zt = float(g.min())
         par = anchor(m['id'], x, y, rot, zt)
@@ -555,11 +607,55 @@ def draped_polyline(name, xy, width, lift, mat_):
 
 ROAD = M('ctx_road', (0.86, 0.82, 0.70), 0.7)
 RAIL = M('ctx_rail', (0.30, 0.12, 0.08), 0.6)
-for i, ln in enumerate(S.get('context_lines', [])):
+
+def dense(xy, step):
+    xy = np.asarray(xy, float)
+    seg = np.hypot(*np.diff(xy, axis=0).T); L = np.r_[0, np.cumsum(seg)]
+    t = np.linspace(0, L[-1], max(3, int(L[-1] / step) + 1))
+    return np.interp(t, L, xy[:, 0]), np.interp(t, L, xy[:, 1]), L[-1]
+
+lines_ = S.get('context_lines', [])
+for i, ln in enumerate(lines_):
     if ln['kind'] == 'road':
-        draped_polyline(f'road{i}', ln['xy'], FR * 0.0016, FR * 0.0004, ROAD)
+        draped_polyline(f'road{i}', ln['xy'], FR * 0.0024, FR * 0.0004, ROAD)
     else:
-        draped_polyline(f'rail{i}', ln['xy'], FR * 0.0014, FR * 0.0005, RAIL)
+        draped_polyline(f'rail{i}', ln['xy'], FR * 0.0030, FR * 0.0005, RAIL)
+        draped_polyline(f'railtop{i}', ln['xy'], FR * 0.0010, FR * 0.0007, STEEL)
+if not INSET:
+    # trains on the longest mapped railways and lorries on the longest highways, at the same exaggerated scale as the models
+    for kind_, count, car, w, h, ncar in (('rail', 3, FR * 0.007, FR * 0.0026, FR * 0.0026, 6),
+                                          ('road', 3, FR * 0.008, FR * 0.003, FR * 0.0034, 1)):
+        cand = []
+        for ln in lines_:
+            if ln['kind'] != kind_: continue
+            cx_, cy_, Ltot = dense(ln['xy'], FR * 0.0015)
+            cand.append((Ltot, cx_, cy_))
+        cand.sort(key=lambda c: -c[0])
+        for Ltot, cx_, cy_ in cand[:count]:
+            if Ltot < car * ncar * 1.5: continue
+            z_ = zat(cx_, cy_) + FR * 0.0007
+            if kind_ == 'rail':
+                train_on(cx_, cy_, z_, int(len(cx_) * 0.6), ncar, car, w, h)
+            else:
+                for q, f_ in enumerate((0.3, 0.55, 0.8)):
+                    j = int(len(cx_) * f_)
+                    train_on(cx_, cy_, z_, j, 1, car * 0.8, w * 0.8, h * 0.8, livery=([WHITE, RED, YEL][q], [WHITE, RED, YEL][q], STEEL))
+
+# ---------------------------------------------------------------- the largest cities as miniature skylines
+CITY_MATS = [GLASS, WHITE, M('stone', (0.72, 0.68, 0.6), 0.7), M('glass2', (0.25, 0.35, 0.42), 0.1, 0.7)]
+for ci, c in enumerate(S.get('cities', []) if not INSET else []):
+    rr = np.random.default_rng(1000 + ci)
+    n = int(40 + 80 * c['r'] / (0.04 * FR))
+    hmax = FR * 0.035 * (c['r'] / (0.04 * FR)) ** 0.8
+    for i in range(n):
+        d = abs(rr.normal(0, 0.42)) * c['r']; th = rr.uniform(0, 2 * math.pi)
+        px, py = c['x'] + d * math.cos(th), c['y'] + d * math.sin(th)
+        gz = float(zat(px, py))
+        if gz <= LIP * 0.2: continue   # no towers in the water
+        near = 1 - min(d / c['r'], 1)
+        hh = hmax * (0.12 + 0.88 * near ** 1.6) * rr.uniform(0.45, 1.0)
+        ww = FR * rr.uniform(0.0028, 0.0055)
+        box('city', (ww, ww * rr.uniform(0.8, 1.3), hh), (px, py, gz + hh / 2 - FR * 0.0003), CITY_MATS[int(rr.integers(0, 4))], None, rr.uniform(0, 0.4))
 
 for m in S['models']:
     build(m)
