@@ -31,6 +31,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
 GEO = os.environ.get('GEO_DIR', '/tmp/geo')
 CACHE = os.environ.get('TILE_CACHE', '/tmp/tilecache')
+# model unit as a share of frame width: one size rule for every country's project models
+MODEL_UNIT = float(os.environ.get('MODEL_UNIT', '0.075'))
 os.makedirs(CACHE, exist_ok=True)
 
 ELEV_DEG = 50.0          # camera elevation above the horizon
@@ -397,7 +399,7 @@ def main(name, outdir):
     pts = np.array([[x, y, 0.0] for x, y in pts])
     T, C, dist = fit_camera(pts, ELEV_DEG)
     # keep every project model (about 0.7 model units around its site) inside the frame too
-    u_est = 2 * dist * math.tan(HFOV / 2) * 0.055
+    u_est = 2 * dist * math.tan(HFOV / 2) * MODEL_UNIT
     extra = []
     for a in assets:
         if model_kind(a)[0] and sel.buffer(0.35).contains(Point(a['lon'], a['lat'])):
@@ -608,7 +610,7 @@ def main(name, outdir):
     border = ring_list(selp, km_px * 2)
 
     # ---- infrastructure
-    u = S * 0.055   # model unit: ~5.5% of frame width, same rule in every country
+    u = S * MODEL_UNIT   # model unit: 7.5% of frame width, same rule in every country
     def land_at(x, y):
         ix = int((x - gx0) / km_px); iy = int((gy1 - y) / km_px)
         if 0 <= ix < TEX_W and 0 <= iy < TEX_H: return waterf[iy, ix] < 0.5
@@ -623,12 +625,26 @@ def main(name, outdir):
     gyH = np.gradient(ndimage.gaussian_filter(hkm, 3))
     models, report_only, placed = [], [], []
     order = sorted(assets, key=lambda a: priority(model_kind(a)[0]))
-    for a in order:
-        kind, why = model_kind(a)
-        if not kind:
-            report_only.append({'id': a['id'], 'name': a['name'], 'why': why}); continue
-        if not sel.buffer(0.35).contains(Point(a['lon'], a['lat'])):
-            report_only.append({'id': a['id'], 'name': a['name'], 'why': 'Record coordinate falls outside the mapped country; not depicted until the coordinate is checked'}); continue
+    # how far each model and its highlight ring reach from its centre, in model units
+    REACH = {'airport': 0.67, 'port': 0.6, 'rail': 0.62, 'road': 0.62, 'metro': 0.42, 'tunnel': 0.37, 'dam': 0.37,
+             'datacenter': 0.42, 'towers': 0.45, 'refinery': 0.47, 'nuclear': 0.42, 'lng': 0.47, 'plant': 0.42, 'bridge': 0.44}
+    def footprint(m):
+        # a model as a segment plus a radius: line models along their route, the rest as a disc
+        k, u_ = m['kind'], m['u']
+        if k in ('rail', 'road', 'metro', 'tunnel'):
+            L = (1.0 if k in ('rail', 'road') else 0.6 if k == 'metro' else 0.5) * u_ * m.get('len_frac', 1.0)
+            dx, dy = math.cos(m['rot']) * L / 2, math.sin(m['rot']) * L / 2
+            return (m['x'] - dx, m['y'] - dy, m['x'] + dx, m['y'] + dy, 0.18 * u_)
+        return (m['x'], m['y'], m['x'], m['y'], REACH.get(k, 0.5) * u_)
+    def seg_dist(f, g):
+        # gap between two footprints (negative when they overlap, with a 5% margin)
+        def pt_seg(px, py, ax, ay, bx, by):
+            vx, vy = bx - ax, by - ay; L2 = vx * vx + vy * vy
+            t = 0.0 if L2 == 0 else max(0.0, min(1.0, ((px - ax) * vx + (py - ay) * vy) / L2))
+            return math.hypot(px - ax - t * vx, py - ay - t * vy)
+        d = min(pt_seg(f[0], f[1], *g[:4]), pt_seg(f[2], f[3], *g[:4]), pt_seg(g[0], g[1], *f[:4]), pt_seg(g[2], g[3], *f[:4]))
+        return d - (f[4] + g[4]) * 1.05
+    def try_place(a, kind, u, max_len=1.0):
         x, y = P.xy(a['lon'], a['lat'])
         m = {'id': a['id'], 'name': a['name'], 'kind': kind, 'x': x, 'y': y, 'rot': 0.0, 'notes': []}
         b = BEARINGS.get(a['id'])
@@ -644,12 +660,9 @@ def main(name, outdir):
             ax, ay = P.xy(a['lon'], a['lat'])
             m['rot'] = math.atan2(by - ay, bx - ax)
             m['notes'].append('bearing from ' + b.get('from', ''))
-        # avoid overlapping models: drop lower priority records that collide
-        if any(math.hypot(x - q[0], y - q[1]) < u * 1.05 for q in placed):
-            report_only.append({'id': a['id'], 'name': a['name'], 'why': 'Too close to another modelled project at country scale; details in the report'})
-            continue
+        # avoid overlapping models: a lower priority record that collides is tried smaller, then left to the report
         if kind == 'tunnel' and 'portal' not in (b or {}):
-            report_only.append({'id': a['id'], 'name': a['name'], 'why': 'Buried tunnel with no verified portal in this pass'}); continue
+            return None, 'Buried tunnel with no verified portal in this pass'
         if kind in ('airport', 'datacenter', 'towers', 'refinery', 'nuclear', 'lng', 'plant', 'rail', 'metro', 'road', 'tunnel', 'dam'):
             # land footprint check; nudge inland up to 1u if needed
             need = {'airport': (0.55, 0.32), 'datacenter': (0.3, 0.2), 'towers': (0.3, 0.3), 'refinery': (0.35, 0.25),
@@ -662,7 +675,7 @@ def main(name, outdir):
             best = (frac_land(x, y, need[0] * u, need[1] * u, m['rot']), x, y)
             if best[0] < min_land and kind not in ('rail', 'metro', 'road', 'tunnel', 'dam'):
                 found = None
-                for r in np.linspace(0.025, max_move, 12) * u:
+                for r in np.linspace(0.025, max_move, 12) * min(u, S * 0.055):  # nudge distance stays as before
                     for th in np.linspace(0, 2 * math.pi, 36, endpoint=False):
                         cx, cy = x + r * math.cos(th), y + r * math.sin(th)
                         f = frac_land(cx, cy, need[0] * u, need[1] * u, m['rot'])
@@ -671,8 +684,7 @@ def main(name, outdir):
                 if found: best = found
                 moved = math.hypot(best[1] - x, best[2] - y)
                 if best[0] < min_land:
-                    report_only.append({'id': a['id'], 'name': a['name'], 'why': 'The model would not fit on mapped land near the site at country scale; details in the report'})
-                    continue
+                    return None, 'The model would not fit on mapped land near the site at country scale; details in the report'
                 if (best[1], best[2]) != (x, y):
                     m['notes'].append(f'moved {math.hypot(best[1]-x, best[2]-y):.1f} km inland to keep the footprint on mapped land')
                 m['x'], m['y'] = best[1], best[2]
@@ -712,6 +724,7 @@ def main(name, outdir):
                 return np.mean([land_at(cx + t * ca, cy + t * sa) for t in np.linspace(-L / 2, L / 2, 41)])
             best = None
             for frac, lim in ((1.0, 0.6), (0.75, 0.6), (0.5, 0.6), (1.0, 1.5), (0.5, 1.5), (0.35, 1.5)):
+                if frac > max_len: continue
                 for _once in (0,):
                     for off in np.linspace(-lim, lim, 25) * u:
                         cx, cy = x + off * ca, y + off * sa
@@ -720,7 +733,7 @@ def main(name, outdir):
                     if best: break
                 if best: break
             if not best:
-                report_only.append({'id': a['id'], 'name': a['name'], 'why': 'No section of the route fits on mapped land at this scale'}); continue
+                return None, 'No section of the route fits on mapped land at this scale'
             m['x'], m['y'], m['len_frac'] = best[1], best[2], best[3]
             if abs(best[0]) > 1e-6: m['notes'].append(f'section centred {abs(best[0]):.0f} km along the route from the record point to stay on land')
             m['land_fraction'] = 1.0
@@ -734,7 +747,27 @@ def main(name, outdir):
                 if m.get('ship_on_water'): break
         elif kind == 'port':
             m['ship'] = [m['x'] + 0.45 * u * math.cos(m['sea']), m['y'] + 0.45 * u * math.sin(m['sea'])]
-        placed.append((m['x'], m['y']))
+        m['u'] = u
+        if any(seg_dist(footprint(m), q) < 0 for q in placed):
+            return None, 'Too close to another modelled project at country scale; details in the report'
+        return m, None
+
+    for a in order:
+        kind, why = model_kind(a)
+        if not kind:
+            report_only.append({'id': a['id'], 'name': a['name'], 'why': why}); continue
+        if not sel.buffer(0.35).contains(Point(a['lon'], a['lat'])):
+            report_only.append({'id': a['id'], 'name': a['name'], 'why': 'Record coordinate falls outside the mapped country; not depicted until the coordinate is checked'}); continue
+        # one size rule: full model unit, stepping down to the old 5.5% only where neighbours or the coast leave no room
+        m = None
+        for f in (1.0, 0.85, 0.733):
+            for ml in ((1.0, 0.75, 0.5) if kind in ('rail', 'road', 'metro', 'tunnel') else (1.0,)):
+                m, why_not = try_place(a, kind, u * f, ml)  # a line model may show a shorter section first
+                if m: break
+            if m: break
+        if not m:
+            report_only.append({'id': a['id'], 'name': a['name'], 'why': why_not}); continue
+        placed.append(footprint(m))
         models.append(m)
 
     scene = dict(hmax=hmax, name=name, lon0=lon0, lat0=lat0, elev_deg=ELEV_DEG, hfov=HFOV, w=W_PX, h=H_PX,
