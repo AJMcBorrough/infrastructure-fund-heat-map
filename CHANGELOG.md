@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-05 (bigger project models)
+- Country miniatures re-rendered with larger project models (7.5% of the frame width, up from 5.5%) and an amber ring around each, so the tracked infrastructure stands out. Crowded models step down in size rather than drop out.
+
 ## 2026-12-05 (bolder funding lines)
 - Funding lines are darker and thicker: US navy blue, Europe deep purple, China dark red, each with a thin white edge so they stand out over ocean and land.
 
