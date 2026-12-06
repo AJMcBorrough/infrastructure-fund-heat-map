@@ -22,6 +22,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap
 h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px}h3{font-size:18px}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+nav.top{display:flex;gap:6px;margin-bottom:14px;font-size:14px}nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .controls{display:flex;flex-direction:column;gap:10px;margin:18px 0 14px}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grp>span{font-size:13px;color:var(--mute);width:118px;line-height:1.25}
 button{font:500 14px Inter,sans-serif;color:var(--ink)}
@@ -91,6 +92,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
+<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a></nav>
 <h1>Where the world's biggest real assets are heating up</h1>
 <p class="lede">The largest transport and infrastructure projects, real estate and art markets in every region, whoever is behind them. Drag to spin the globe, scroll or pinch to zoom, and click a dot for the why.</p>
 <p class="small muted" id="asof"></p>
@@ -163,6 +165,8 @@ async function init(){
   $('#status').remove();
  }catch(e){$('#status').textContent='Could not load the data: '+e.message;return}
  setupControls();setupGlobe();renderAll();
+ const fromHash=()=>{const m=/^#asset=(.+)$/.exec(location.hash);if(m&&assets.some(a=>a.id===decodeURIComponent(m[1]))){pickId(decodeURIComponent(m[1]));$('#globe').scrollIntoView({block:'center'})}};
+ fromHash();addEventListener('hashchange',fromHash);
  const picker=$('#country-picker');
  for(const name of [...new Set([...world.features.map(f=>f.properties.name),...assets.map(a=>a.country)])].sort()) picker.add(new Option(name,name));
  picker.onchange=()=>{
