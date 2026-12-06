@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 (port traffic and research notes)
+- Brought ChatGPT's PR 16 and PR 17 into main. They had been merged into other PR branches, not main. Port heat for six of ten ports now comes from IMF PortWatch vessel calls over matched 90-day windows, and asset cards show the counts (`data/port-traffic.json`, `scripts/refresh_port_traffic.py`). The research book and evidence records are now in `research/`. The CFA row stays removed, as decided in PR 20.
+
 ## 2026-12-06 (tracker: no CFA tie-in)
 - Removed the CFA tie-in from the tracker's price detail card and from `data/watchlist.json`, and the "CFA link" row from the globe's asset cards, at AJ's request. The `cfa` field stays in `data/assets.json` but is no longer shown.
 
