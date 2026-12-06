@@ -87,6 +87,10 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 .pc a{font-size:13px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
 .empty{color:var(--mute);padding:30px 0;text-align:center}
+/* secondaries */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px;margin-bottom:16px}
+.sgrid h3{font-size:16px;margin-bottom:2px}.sgrid svg{display:block;width:100%;height:auto;margin-top:8px}
+.sgrid svg text{fill:var(--mute);font:12px Inter,sans-serif}.sgrid svg .lbl{font-weight:600}.sgrid svg .gl{stroke:var(--line)}
 @media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static;order:-1}}
 @media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.hide-s{display:none}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
@@ -104,6 +108,7 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 <button class="chip" role="tab" id="t-deals" aria-controls="p-deals" data-tab="deals">Deals log</button>
 <button class="chip" role="tab" id="t-funds" aria-controls="p-funds" data-tab="funds">Fund closes</button>
 <button class="chip" role="tab" id="t-stages" aria-controls="p-stages" data-tab="stages">Project stages</button>
+<button class="chip" role="tab" id="t-secondaries" aria-controls="p-secondaries" data-tab="secondaries">Secondaries</button>
 </div>
 </div></header>
 
@@ -153,6 +158,24 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 <p class="small muted">A final close is when a private fund stops taking new money. Size is total commitments from investors (LPs), which the manager then calls over several years. Raising above target is a sign investors want that strategy now. Secondaries funds buy existing stakes in other funds.</p>
 </section>
 
+<section id="p-secondaries" role="tabpanel" aria-labelledby="t-secondaries" hidden>
+<p class="lede" style="margin-top:0">The secondary market is where investors sell stakes in private funds, or where managers move assets into new vehicles. This tab follows its size and prices, with real assets (infrastructure and real estate) picked out, as the backdrop for the "Secondary angle" box on globe assets.</p>
+<div class="tiles" id="stiles"></div>
+<div class="sgrid">
+<div class="card"><h3>Volume by half-year</h3><p class="small muted" style="margin:0">US$ billions, LP-led and GP-led</p><svg id="svol" role="img" aria-label="Secondary market volume by half-year, split into LP-led and GP-led"></svg><div class="key" id="svolkey"></div></div>
+<div class="card"><h3>Prices paid for LP portfolios</h3><p class="small muted" style="margin:0">Average high bid as a percent of NAV, by strategy</p><svg id="sprice" role="img" aria-label="Secondary pricing as a percent of NAV by strategy"></svg></div>
+</div>
+<h3 style="margin:18px 0 6px">Secondaries fund closes</h3>
+<div class="scroll"><table class="stack" id="stbl"></table></div>
+<p class="small muted" id="snote2"></p>
+<details class="learn">
+<summary>How to read this tab</summary>
+<p><b>LP-led</b> means an investor (a limited partner, such as a pension) sells its stakes in funds to a secondaries buyer. <b>GP-led</b> means the fund manager runs the sale, most often by moving one or more assets into a new <b>continuation vehicle</b> so it can keep owning them after the old fund's term ends.</p>
+<p><b>Percent of NAV</b> is the price as a share of the fund's last reported value. 90% means a buyer pays 90 cents for each dollar of reported value, a 10% discount. Real estate stakes trade at bigger discounts than buyout or infrastructure stakes.</p>
+<p><b>Where the numbers come from.</b> Jefferies' free half-yearly Global Secondary Market Reviews, linked in the table below the charts. One adviser's series keeps the method the same across periods; other advisers publish different estimates. Halves marked * are worked out from two stated figures (for example the full year minus the first half).</p>
+</details>
+</section>
+
 <section id="p-stages" role="tabpanel" aria-labelledby="t-stages" hidden>
 <p class="lede" style="margin-top:0">Every project on the globe, sorted by how far along it is. Click "See on globe" to fly to it and read the why.</p>
 <div class="grp" id="scat"><span>Asset</span></div>
@@ -178,7 +201,7 @@ const globeLink=id=>`index.html#asset=${encodeURIComponent(id)}`;
 const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
 
 /* ---------- tabs ---------- */
-const TABS=['prices','deals','funds','stages'];
+const TABS=['prices','deals','funds','stages','secondaries'];
 let tab='prices',prSel=null;
 function readHash(){const h=decodeURIComponent(location.hash.slice(1)).split('/');if(TABS.includes(h[0]))tab=h[0];if(h[0]==='prices'&&h[1])prSel=h[1]}
 function showTab(t,push){tab=t;for(const k of TABS){$('p-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t);$('t-'+k).tabIndex=k===t?0:-1}
@@ -314,14 +337,47 @@ function renderStages(){chips($('scat'),'Asset',CATS.map(c=>c[1]),CATS.find(c=>c
  $('snote').textContent=`Dot color is the globe's heat: red hot, grey neutral, blue cold. Stages come from data/assets.json, updated by the weekly research run. ${skip?skip+' whole markets (such as a city housing market) have no build stage and stay on the globe only. ':''}Art markets are on the globe too.`}
 $('scat').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){sCat=CATS.find(c=>c[1]===b.dataset.cat)[0];renderStages()}});
 
+
+/* ---------- secondaries ---------- */
+let SEC=null;
+const SVGNS='http://www.w3.org/2000/svg';
+function renderSec(){if(!SEC){$('stiles').innerHTML='<p class="empty">The secondaries file could not be loaded.</p>';return}
+ const vol=SEC.volume||[],pr=SEC.pricing||[],lv=vol.at(-1),lp=pr.at(-1),cv=(SEC.cv_share_of_gp_led||[]).at(-1);
+ $('stiles').innerHTML=`<div class="tile"><b>${bn(lv.total)}</b><span>traded in ${esc(lv.period)}</span></div><div class="tile"><b>${Math.round(lv.gp_led/lv.total*100)}%</b><span>GP-led share in ${esc(lv.period)}${cv?`; ${esc(cv.pct)}% of GP-led was continuation vehicles`:''}</span></div><div class="tile"><b>${esc(lp.infrastructure??'–')}%</b><span>of NAV paid for infrastructure stakes, ${esc(lp.period.toLowerCase())}</span></div><div class="tile"><b>${esc(lp.real_estate)}%</b><span>of NAV paid for real estate stakes, ${esc(lp.period.toLowerCase())}</span></div>`;
+ /* volume: stacked columns, LP-led below GP-led */
+ const W=640,H=300,L=44,R=12,T=24,B=36,ymax=Math.ceil(Math.max(...vol.map(v=>v.total))/50)*50,y=v=>T+(H-T-B)*(1-v/ymax),bw=(W-L-R)/vol.length;
+ let g='';for(let t=0;t<=ymax;t+=50)g+=`<line class="gl" x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
+ vol.forEach((v,i)=>{const x=L+i*bw+bw*.2,w=bw*.6,d=v.derived&&v.derived.length?'*':'';
+  g+=`<rect x="${x}" y="${y(v.lp_led)}" width="${w}" height="${y(0)-y(v.lp_led)}" fill="var(--s-infra)"><title>${esc(v.period)}: LP-led $${esc(v.lp_led)}bn</title></rect><rect x="${x}" y="${y(v.total)}" width="${w}" height="${y(v.lp_led)-y(v.total)}" fill="var(--s-sec)"><title>${esc(v.period)}: GP-led $${esc(v.gp_led)}bn</title></rect><text class="lbl" x="${x+w/2}" y="${y(v.total)-6}" text-anchor="middle" style="fill:var(--ink)">$${esc(v.total)}bn</text><text x="${x+w/2}" y="${H-B+18}" text-anchor="middle">${esc(v.period)}${d}</text>`});
+ $('svol').setAttribute('viewBox',`0 0 ${W} ${H}`);$('svol').innerHTML=g;
+ $('svolkey').innerHTML='<span><span class="sw" style="background:var(--s-infra)"></span>LP-led</span><span><span class="sw" style="background:var(--s-sec)"></span>GP-led</span>';
+ /* pricing: a line per strategy, real assets in colour, the rest grey */
+ const S=[['buyout','Buyout','var(--bench)',1.5],['credit','Credit','var(--bench)',1.5],['venture','Venture','var(--bench)',1.5],['real_estate','Real estate','var(--s-re)',3],['infrastructure','Infrastructure','var(--s-infra)',3]];
+ const PL=40,PR=128,lo=60,hi=100,py=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)),px=i=>PL+(W-PL-PR)*(pr.length>1?i/(pr.length-1):.5);
+ let h='';for(let t=lo;t<=hi;t+=10)h+=`<line class="gl" x1="${PL}" x2="${W-PR}" y1="${py(t)}" y2="${py(t)}"/><text x="${PL-6}" y="${py(t)+4}" text-anchor="end">${t}%</text>`;
+ pr.forEach((p,i)=>h+=`<text x="${px(i)}" y="${H-B+18}" text-anchor="middle">${esc(p.period)}</text>`);
+ const labs=[];
+ for(const [k,n,c,sw] of S){const pts=pr.map((p,i)=>p[k]==null?null:[px(i),py(p[k]),p[k],p.period]).filter(Boolean);if(!pts.length)continue;
+  if(pts.length>1)h+=`<polyline fill="none" stroke="${c}" stroke-width="${sw}" points="${pts.map(q=>q[0]+','+q[1]).join(' ')}"/>`;
+  for(const q of pts)h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${sw>2?4:3}" fill="${c}"><title>${esc(n)}, ${esc(q[3])}: ${esc(q[2])}% of NAV</title></circle>`;
+  const e=pts.at(-1);labs.push({y:e[1],t:`${n} ${e[2]}%`,c,strong:sw>2})}
+ labs.sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<15)labs[i].y=labs[i-1].y+15;
+ for(const l of labs)h+=`<text class="${l.strong?'lbl':''}" x="${W-PR+10}" y="${l.y+4}" style="fill:${l.strong?l.c:'var(--mute)'}">${esc(l.t)}</text>`;
+ $('sprice').setAttribute('viewBox',`0 0 ${W} ${H}`);$('sprice').innerHTML=h;
+ /* secondaries fund closes */
+ const f=FUNDS.filter(x=>/secondar/i.test(x.strategy)).sort((a,b)=>b.date.localeCompare(a.date));
+ $('stbl').innerHTML=f.length?'<thead><tr><th>Closed</th><th>Fund</th><th>Strategy</th><th>Size</th><th>Source</th></tr></thead><tbody>'+f.map(x=>`<tr><td class="small" style="white-space:nowrap">${esc(dateTxt(x.date))}</td><td><b>${esc(x.fund)}</b><div class="small muted">${esc(x.manager)}</div></td><td class="small"><span class="sw" style="background:${SCOL[x.strategy]||'var(--mid)'}"></span>${esc(x.strategy)}</td><td><b>${bn(x.usd_bn)}</b><div class="small muted">${esc(x.size_text)}</div></td><td class="small">${safeUrl(x.source)?`<a href="${esc(x.source)}" rel="noopener" target="_blank">Link</a>`:''}</td></tr>`).join('')+'</tbody>':'<tbody><tr><td class="empty">No secondaries fund closes logged yet.</td></tr></tbody>';
+ const srcs=[...new Set([...vol,...pr].map(x=>safeUrl(x.source)).filter(Boolean))];
+ $('snote2').innerHTML=`Figures as of ${esc(dateTxt(SEC.as_of))}. Infrastructure pricing was first broken out in mid 2026. Sources: `+srcs.map((u,i)=>`<a href="${esc(u)}" rel="noopener" target="_blank">Jefferies ${i+1}</a>`).join(', ')+'. Secondaries fund closes come from the Fund closes tab.'}
+
 /* ---------- load ---------- */
 readHash();showTab(tab,false);
 (async()=>{
- const [wl,deals,funds,assets]=await Promise.all(['data/watchlist.json','data/deals.json','data/fund_closes.json','data/assets.json'].map(u=>getJSON(u).catch(e=>{console.error(e);return null})));
+ const [wl,deals,funds,assets,sec]=await Promise.all(['data/watchlist.json','data/deals.json','data/fund_closes.json','data/assets.json','data/secondaries.json'].map(u=>getJSON(u).catch(e=>{console.error(e);return null})));
  WL=wl||{groups:[]};bench=WL.benchmark||'ACWI';items=WL.groups.flatMap(g=>g.items);if(!items.some(x=>x.s===prSel))prSel=items[0]?.s||null;
- ASSETS=assets?.assets||[];DEALS=deals?.deals||[];FUNDS=funds?.funds||[];
+ ASSETS=assets?.assets||[];DEALS=deals?.deals||[];FUNDS=funds?.funds||[];SEC=sec;
  $('dnote').textContent=deals?`Deals log as of ${dateTxt(deals.as_of)}. Values are as each source states them; "bn" is billions of US dollars unless noted.`:'The deals file could not be loaded.';
- renderTable();renderDetail();renderDeals();renderFunds();renderStages();
+ renderTable();renderDetail();renderDeals();renderFunds();renderStages();renderSec();
  loadPrices(false);
 })();
 addEventListener('hashchange',()=>{readHash();showTab(tab,false);if(prSel&&items.length)pick(prSel)});

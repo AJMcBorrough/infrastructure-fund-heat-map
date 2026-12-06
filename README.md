@@ -21,10 +21,11 @@ It is a static site with no build step.
 | `data/countries.json` | Country outlines (Natural Earth 1:110m via world-atlas). Do not edit |
 | `scripts/make_assets.py` | The one-time seed script that built the first version of `assets.json`. Do not rerun it: it would overwrite later edits |
 | `scripts/topo2geo.py` | Converts world-atlas TopoJSON to `countries.json` |
-| `tracker.html` | The tracker: listed prices, deals log, fund closes, project stages (stages read `data/assets.json`) |
+| `tracker.html` | The tracker: listed prices, deals log, fund closes, project stages (stages read `data/assets.json`), secondaries |
 | `data/watchlist.json` | Names on the prices tab, with Twelve Data symbols and links to globe assets |
 | `data/deals.json` | Deals log: date, buyer, seller, value, status (Announced, Pending, Closed, Stalled), source |
 | `data/fund_closes.json` | Fund final closes: manager, size, target, strategy, focus, source |
+| `data/secondaries.json` | Secondaries tab: half-yearly volume (LP-led, GP-led), continuation vehicle share and pricing as % of NAV by strategy, all from Jefferies' free reviews. `derived` marks figures worked out from two stated ones |
 | `CHANGELOG.md` | Dated log of data changes |
 | `AGENTS.md` | Rules for AI tools (Claude, ChatGPT/Codex) working in this repo |
 
