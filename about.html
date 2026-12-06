@@ -62,7 +62,7 @@ dl.key dt{display:flex;justify-content:center;padding-top:7px}dl.key dd{margin:0
 <h2>How to read the globe</h2>
 <dl class="key">
 <dt><span class="ramp" aria-hidden="true"><i style="background:var(--cold)"></i><i style="background:var(--mid)"></i><i style="background:var(--hot)"></i></span></dt><dd><b>Heat.</b> Hot means momentum (money arriving, construction moving, rising traffic or prices); cold means stalls, write-downs or falling activity. For ports with comparable data, heat comes from IMF PortWatch vessel calls over matched 90-day windows. Everything else is a judgment from recent news, and each card says which.</dd>
-<dt><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--mid)"/></svg></dt><dd><b>Solid dot:</b> the size figure was confirmed on the linked source page.</dd>
+<dt><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--mid)"/></svg></dt><dd><b>Solid dot:</b> the key figure was confirmed on the linked source page.</dd>
 <dt><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="var(--card)" stroke="var(--mute)" stroke-width="2"/></svg></dt><dd><b>Ringed dot:</b> not yet verified. The figure comes from a lead and is on the research list. Use the <i>Figures: Checked only</i> filter to hide these.</dd>
 <dt><span class="line" style="border-color:var(--lead-us)" aria-hidden="true"></span></dt><dd><b>Funding lines</b> appear when you pick a lead under <i>Int’l Development Led By</i>: from Washington DC for the US (navy), Beijing for China (dark red) and Brussels for Europe (purple). The start points are symbols for each side, not the actual source of each deal.</dd>
 </dl>
@@ -90,7 +90,7 @@ dl.key dt{display:flex;justify-content:center;padding-top:7px}dl.key dd{margin:0
 <h2>Limits</h2>
 <ul>
 <li>The list is the biggest or most talked-about assets in each region and sector, not a complete census.</li>
-<li>Heat is a simple hot, neutral or cold label, not a model. Sizes are stated in the source's own terms (total cost, financing raised or deal value), so they are not always comparable.</li>
+<li>Heat is a simple hot, neutral or cold label, not a model. Key figures are stated in the source's own terms: usually total cost, financing raised or deal value, and where no source gives a cost, another stated fact such as route length, capacity or vacancy. They are not always comparable.</li>
 <li>Estimator defaults are round teaching numbers, not sourced assumptions, and the write-ups are drafts for learning.</li>
 <li>Data can lag the news by up to a week.</li>
 </ul>
@@ -104,7 +104,7 @@ dl.key dt{display:flex;justify-content:center;padding-top:7px}dl.key dd{margin:0
 <script>
 fetch('data/assets.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
  const a=d.assets||[],v=a.filter(x=>x.verified).length,o=a.filter(x=>x.owners_verified).length;
- document.getElementById('stats').textContent=`As of ${d.as_of||'the latest update'}: ${a.length} assets tracked, ${v} size figures checked against a source (${Math.round(100*v/Math.max(1,a.length))}%), ${o} with checked owners.`;
+ document.getElementById('stats').textContent=`As of ${d.as_of||'the latest update'}: ${a.length} assets tracked, ${v} key figures checked against a source (${Math.round(100*v/Math.max(1,a.length))}%), ${o} with checked owners.`;
 }).catch(()=>{document.getElementById('stats').textContent=''});
 </script>
 </body>

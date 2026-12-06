@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-06 (site check after the source checks)
+- `as_of` in `data/assets.json` moved to 2026-12-06, the date of the latest source checks. No figures changed.
+- Asset cards, the table and the write-ups now label the figure "Key figure" instead of "Size": after the source checks, 33 assets show a stated fact such as route length, capacity or vacancy where no source gives a cost. Long key figures are set smaller on cards so they no longer fill the card.
+- The globe's summary line says when all key figures are checked, and the "Figures" filter row hides itself when there is nothing unchecked to hide. It comes back if a new unchecked asset is added.
+- The country picker lists the countries with tracked assets first, then all other countries.
+
 ## 2026-12-06 (why card coverage)
 - Added sourced why cards for all 89 asset details and filled the 30 missing country briefs. Existing one-page write-ups remain available.
 

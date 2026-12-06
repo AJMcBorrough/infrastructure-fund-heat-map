@@ -14,7 +14,7 @@ Built by AJ McBorrough as a learning project on real assets and private markets.
 
 | | |
 | --- | --- |
-| **Globe** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/)) | 89 assets across 9 regions. Filter by region, asset class and who leads the development (US, China, Europe, with dashed funding lines). Solid dots are checked against a source; ringed dots are still being verified, and a "Checked only" filter hides them. |
+| **Globe** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/)) | 89 assets across 9 regions. Filter by region, asset class and who leads the development (US, China, Europe, with dashed funding lines). Every asset's key figure links to the source that states it; any new asset not yet checked shows as a ringed dot, with a "Checked only" filter to hide it. |
 | **Country reports** | Click a country for a rendered miniature of its terrain and tracked projects (45 countries, made in Blender from Natural Earth data) and a short investment report. |
 | **Tracker** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/tracker.html)) | Listed real-asset stocks and ETFs with free delayed prices, a deals log, fund closes, project build stages, and secondaries market volume and pricing from Jefferies' free reviews. |
 | **Estimator** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/estimator.html)) | A simplified Takahashi-Alexander cash flow model that prices a stake in a private fund as a percent of NAV at a target return, next to the latest market average. |
