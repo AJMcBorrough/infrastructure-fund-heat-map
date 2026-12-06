@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-06 (portfolio polish)
+- New `about.html`: what the globe, tracker, estimator and write-ups show, how to read the dots and lines, the free sources used, how figures are checked, limits, and a clear "not investment advice" note. Every page's nav links to it.
+- Unverified assets are now marked everywhere: on the globe their dots are rings instead of solid (same small size), with a legend entry; asset cards show a "Not yet verified" tag; the tracker's project stages say "size not yet verified"; and a new "Figures: All / Checked only" filter hides them from the globe and table.
+- Phone fixes: the page nav wraps, the country picker no longer runs under the zoom buttons, long names in the hot and cold lists wrap beside their dot, and the asset table drops the region and type rows on small screens (the country is already under each name).
+- README rewritten for visitors, with screenshots in `docs/screenshots/`. No data files changed.
+
 ## 2026-12-06 (country scenes: more and larger infrastructure)
 - Country miniatures re-rendered with tracked projects twice as large (15% of the frame), with more detailed models: gantry cranes, container yards and ships at ports, twin runways, terminals and airliners at airports, trains on viaducts.
 - Added context infrastructure from Natural Earth: major highways and railways with trains and lorries, main ports and airports, and the largest cities as skylines. Terrain, elevation, greenery and framing are unchanged.

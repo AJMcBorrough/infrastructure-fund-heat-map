@@ -22,7 +22,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap
 h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px}h3{font-size:18px}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
-nav.top{display:flex;gap:6px;margin-bottom:14px;font-size:14px}nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:14px}nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .controls{display:flex;flex-direction:column;gap:10px;margin:18px 0 14px}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grp>span{font-size:13px;color:var(--mute);width:118px;line-height:1.25}
 button{font:500 14px Inter,sans-serif;color:var(--ink)}
@@ -47,12 +47,13 @@ button:focus-visible,tr:focus-visible{outline:3px solid var(--focus);outline-off
 .why{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 .why dl{margin:12px 0 0}.why dt{font-size:13px;color:var(--mute);margin-top:12px}.why dd{margin:2px 0 0}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;margin:8px 6px 0 0;background:var(--sea)}
+.tag.unchecked{background:transparent;border:1.5px dashed light-dark(#8a5a00,#f3c66b);color:light-dark(#8a5a00,#f3c66b);padding:1px 7px}
 .heat-hot{background:var(--hot);color:#fff}.heat-cold{background:var(--cold);color:#fff}.heat-neutral{background:var(--mid);color:var(--ink)}
 .val{font:700 26px/1.15 Archivo,sans-serif;margin-top:10px}
 .muted{color:var(--mute)}.small{font-size:13px}
 a{color:light-dark(#1f5fa8,#8fc0f5)}
 .todo{color:light-dark(#8a5a00,#f3c66b);font-weight:600}
-ul.mini{margin:8px 0 0;padding-left:18px}ul.mini li{margin:2px 0}
+ul.mini{margin:8px 0 0;padding-left:18px}ul.mini li{margin:2px 0;display:flex;align-items:baseline;gap:0}ul.mini li .dot{flex:none}
 .mini button{background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;border-bottom:1px solid var(--line);padding:8px}
@@ -62,7 +63,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 .status{font-size:14px;color:var(--mute);padding:40px 0;text-align:center}
 .scroll{overflow-x:auto}
 @media(max-width:960px){.stage{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.stack td:nth-child(2),.stack td:nth-child(3){display:none}.country-picker{padding-right:64px;flex-wrap:wrap;gap:.3rem .6rem}.zoom{right:14px;top:14px}.zoom button{width:40px;height:40px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 #globe .sphere{fill:url(#ocean);stroke:#86aabc;stroke-width:1}
 #globe .c{stroke:#253f42;stroke-opacity:.76;stroke-width:.7} #globe .c.sel{stroke:#fff;stroke-opacity:1;stroke-width:1.6} #globe .grat{opacity:.22}
 #globe .marker{cursor:pointer}#globe .pictogram{font-size:13px;text-anchor:middle;dominant-baseline:central;pointer-events:none;fill:#20313a}
@@ -93,7 +94,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
-<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html">Estimator</a><a href="writeups.html">Write-ups</a></nav>
+<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html">Estimator</a><a href="writeups.html">Write-ups</a><a href="about.html">About</a></nav>
 <h1>Where the world's biggest real assets are heating up</h1>
 <p class="lede">The largest transport and infrastructure projects, real estate and art markets in every region, whoever is behind them. Drag to spin the globe, scroll or pinch to zoom, and click a dot for the why.</p>
 <p class="small muted" id="asof"></p>
@@ -101,6 +102,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 <div class="grp" id="regions"><span>Region (Fly To)</span></div>
 <div class="grp" id="cats"><span>Asset</span></div>
 <div class="grp" id="leds"><span>Int’l Development Led By</span></div>
+<div class="grp" id="chks"><span>Figures</span></div>
 </div>
 </div></header>
 
@@ -122,8 +124,8 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 </section>
 <section style="margin-top:34px;border-top:1px solid var(--line);padding-top:18px;max-width:72ch">
 <h2>About</h2>
-<p>Built by AJ McBorrough as a learning project on real assets: where infrastructure, real estate and art money is going around the world, and why. Each asset links to the free public source its figures come from, and a research agent checks and updates the data every week.</p>
-<p class="small muted">Port traffic compares estimated vessel calls over matched 90-day windows. Other heat labels use recent news.</p>
+<p>Built by AJ McBorrough as a learning project on real assets: where infrastructure, real estate and art money is going around the world, and why. Each asset links to the free public source its figures come from, and a research agent checks and updates the data every week. <a href="about.html">How it works, sources and limits</a>.</p>
+<p class="small muted">Port traffic compares estimated vessel calls over matched 90-day windows. Other heat labels use recent news. Nothing here is investment advice.</p>
 </section>
 </div></main>
 
@@ -152,7 +154,7 @@ const heatCol=h=>h==='hot'?'var(--hot)':h==='cold'?'var(--cold)':'var(--mid)';
 const shade=v=>v==null?'var(--land)':v>=.6?'var(--hot)':v>=.2?'var(--warm)':v>-.2?'var(--mid)':v>-.6?'var(--cool)':'var(--cold)';
 let countryCards=new Map();
 let portTraffic={ports:{}};
-let assets=[],world=null,cat='all',led='all',secOnly=false,sel=null;
+let assets=[],world=null,cat='all',led='all',chk='all',secOnly=false,sel=null;
 if(!window.d3){$('#status').textContent='The globe library could not load. Check your connection and reload.';}
 else init();
 
@@ -176,7 +178,7 @@ async function init(){
    x.measuredTraffic=portTraffic.ports[x.id];
    x.heat=x.measuredTraffic.score==='steady'?'neutral':x.measuredTraffic.score;
   }
-  $('#asof').textContent=`Data as of ${a.as_of||'?'} · ${assets.length} assets · ${assets.filter(x=>x.verified).length} figures checked against a source so far.`;
+  $('#asof').textContent=`Data as of ${a.as_of||'?'} · ${assets.length} assets · ${assets.filter(x=>x.verified).length} figures checked against a source so far. Ringed dots are still being verified.`;
   $('#status').remove();
  }catch(e){$('#status').textContent='Could not load the data: '+e.message;return}
  setupControls();setupGlobe();renderAll();
@@ -199,9 +201,11 @@ function setupControls(){
  $('#cats').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.k;$('#cats').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;renderAll()});
  $('#leds').insertAdjacentHTML('beforeend',LEDS.map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===led}">${esc(n)}</button>`).join(''));
  $('#leds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;led=b.dataset.k;$('#leds').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;renderAll()});
+ $('#chks').insertAdjacentHTML('beforeend',[['all','All'],['checked','Checked only']].map(([k,n])=>`<button class="chip" data-k="${k}" aria-pressed="${k===chk}">${esc(n)}</button>`).join(''));
+ $('#chks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chk=b.dataset.k;$('#chks').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));sel=null;renderAll()});
  $('#regions').insertAdjacentHTML('beforeend',Object.keys(REGIONS).map(r=>`<button class="chip" data-r="${esc(r)}">${esc(r)}</button>`).join(''));
  $('#regions').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=b.dataset.r;sel={type:'r',r};fly(REGIONS[r],2);drawWhy()});
- $('#legend').innerHTML=`<span>Cold<span class="ramp"><i style="background:var(--cold)"></i><i style="background:var(--cool)"></i><i style="background:var(--mid)"></i><i style="background:var(--warm)"></i><i style="background:var(--hot)"></i></span>Hot</span><span>Each dot is one project, deal or market. Pick US, China or Europe under Led By to see dashed funding lines from Washington (blue), Beijing (dark red) or Brussels (purple).</span>`;
+ $('#legend').innerHTML=`<span>Cold<span class="ramp"><i style="background:var(--cold)"></i><i style="background:var(--cool)"></i><i style="background:var(--mid)"></i><i style="background:var(--warm)"></i><i style="background:var(--hot)"></i></span>Hot</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="var(--mid)"/></svg>Figure checked against a source</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3.8" fill="var(--card)" stroke="var(--mute)" stroke-width="2"/></svg>Not yet verified</span><span>Each dot is one project, deal or market. Pick US, China or Europe under Led By to see dashed funding lines from Washington (blue), Beijing (dark red) or Brussels (purple).</span>`;
 }
 
 let svg,proj,path,base,size,zoomB,lastT={x:0,y:0},spin=true,gC,gA,gP,singaporeTarget;
@@ -312,7 +316,7 @@ function fly(lonlat,k){
  d3.transition().duration(1000).tween('fly',()=>t=>{const v=ip(t);proj.rotate([v[0],v[1],0]);redraw()});
  if(k)svg.transition().duration(1000).call(zoomB.scaleTo,k);
 }
-const visible=()=>assets.filter(a=>(cat==='all'||a.cat===cat)&&(led==='all'||a.lead.includes(led))&&(!secOnly||a.sec));
+const visible=()=>assets.filter(a=>(cat==='all'||a.cat===cat)&&(led==='all'||a.lead.includes(led))&&(!secOnly||a.sec)&&(chk==='all'||a.verified));
 function countryHeat(){const m={};for(const a of visible()){if(a.heat==="unscored")continue;(m[a.country]=m[a.country]||[]).push(HEATV[a.heat]??0)}const o={};for(const k in m)o[k]=m[k].reduce((x,y)=>x+y,0)/m[k].length;return o}
 function redraw(){
  svg.select('.sphere').attr('d',path({type:'Sphere'}));svg.select('.grat').attr('d',path);
@@ -345,9 +349,9 @@ function drawPoints(){
   group.append('title');group.append('circle').attr('class','pt');
   return group;
  });
- markers.attr('aria-label',d=>d.name);
  markers.select('title').text(d=>d.name);
- markers.select('circle').attr('r',d=>sel?.id===d.id?7:4.5).style('fill',d=>heatCol(d.heat)).classed('sel',d=>sel?.id===d.id);
+ markers.select('circle').attr('r',d=>sel?.id===d.id?7:d.verified?4.5:3.8).style('fill',d=>d.verified?heatCol(d.heat):'var(--card)').style('stroke',d=>sel?.id===d.id?null:d.verified?null:d.heat==='neutral'?'var(--mute)':heatCol(d.heat)).style('stroke-width',d=>sel?.id===d.id||d.verified?null:2).classed('sel',d=>sel?.id===d.id).classed('unchecked',d=>!d.verified);
+ markers.attr('aria-label',d=>d.name+(d.verified?'':' (figure not yet verified)'));
 
  redraw();
 }
@@ -372,7 +376,7 @@ function itemCard(a){
  const heatLabel=traffic&&a.heat==='neutral'?'Steady':({neutral:'Neutral',hot:'Hot',cold:'Cold',unscored:'Unscored'})[a.heat];
  return `<h3>${esc(a.name)}</h3><div class="small muted">${esc(a.country)} · ${esc(a.region)} · ${esc(CATNAME[a.cat])} · ${esc(a.sub)}${a.lead.length?' · Led by '+esc(a.lead.map(k=>LEADNAME[k]).join(', ')):''}</div>
  <div class="val">${esc(a.value_text)}</div>
- <span class="tag heat-${esc(a.heat)}">${esc(heatLabel)}</span><span class="tag">${esc(a.stage)}</span>
+ <span class="tag heat-${esc(a.heat)}">${esc(heatLabel)}</span><span class="tag">${esc(a.stage)}</span>${a.verified?'':'<span class="tag unchecked" title="The size figure has not been confirmed on a source page yet">Not yet verified</span>'}
  <p class="small muted">${trafficContext}</p><dl><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}${a.sec?secAngle(a):''}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd>
  <dt>Source</dt><dd>${a.verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Checked source</a>`:src?`<span class="todo">To verify.</span> <a href="${esc(src)}" target="_blank" rel="noopener">Lead source</a>`:'<span class="todo">To verify.</span> Next on the research list.'}</dd></dl>`;
 }

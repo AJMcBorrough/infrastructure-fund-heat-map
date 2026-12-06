@@ -1,10 +1,51 @@
-# Infrastructure Fund Heat Map
+# Real Assets Globe
 
-A spinning globe of the world's biggest real assets: transport and infrastructure (Chinese-led and everyone else), real estate, and the art market. Each dot is one project, deal or market, colored hot to cold, with the owners behind it, the main driver, and whether a secondaries angle exists.
+**Where the world's biggest real assets are heating up, and who is behind them.**
 
-Built by AJ McBorrough as a learning project on real assets. All data comes from free public sources, with a link for every checked figure.
+**[Open the live site](https://ajmcborrough.github.io/infrastructure-fund-heat-map/)** · [About, sources and limits](https://ajmcborrough.github.io/infrastructure-fund-heat-map/about.html) · [Changelog](CHANGELOG.md)
 
-## Run it
+A draggable, zoomable globe of the largest transport and infrastructure projects, real estate and art markets in every region, Chinese-led and everyone else. Each dot is one project, deal or market, colored hot to cold, with its owners, the fund behind it where public, the main driver and the private-markets secondaries angle. A tracker, a secondary pricing estimator and one-page write-ups sit alongside it.
+
+Built by AJ McBorrough as a learning project on real assets and private markets. All data comes from free public sources, with a link for every checked figure. **Not investment advice.**
+
+![The globe, with an asset card open](docs/screenshots/globe.jpg)
+
+## What it does
+
+| | |
+| --- | --- |
+| **Globe** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/)) | 89 assets across 9 regions. Filter by region, asset class and who leads the development (US, China, Europe, with dashed funding lines). Solid dots are checked against a source; ringed dots are still being verified, and a "Checked only" filter hides them. |
+| **Country reports** | Click a country for a rendered miniature of its terrain and tracked projects (45 countries, made in Blender from Natural Earth data) and a short investment report. |
+| **Tracker** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/tracker.html)) | Listed real-asset stocks and ETFs with free delayed prices, a deals log, fund closes, project build stages, and secondaries market volume and pricing from Jefferies' free reviews. |
+| **Estimator** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/estimator.html)) | A simplified Takahashi-Alexander cash flow model that prices a stake in a private fund as a percent of NAV at a target return, next to the latest market average. |
+| **Write-ups** ([open](https://ajmcborrough.github.io/infrastructure-fund-heat-map/writeups.html)) | One-page notes on fund-held assets: thesis, owners and fund, secondary angle, risks, open questions and a learning verdict. |
+
+<table>
+<tr>
+<td width="62%"><img src="docs/screenshots/country.jpg" alt="Brazil country report with its rendered miniature"></td>
+<td width="38%"><img src="docs/screenshots/phone.jpg" alt="The globe on a phone"></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/tracker.jpg" alt="Tracker, secondaries tab"></td>
+<td><img src="docs/screenshots/estimator.jpg" alt="Secondary value estimator"></td>
+</tr>
+</table>
+
+## How the data is kept honest
+
+- Free public sources only: company, fund and government releases, AidData, the Green Finance & Development Center, IMF PortWatch, Jefferies' secondaries reviews, Art Basel and UBS summaries, and free-to-read news.
+- A figure is marked checked only after a page stating it has been opened. Nothing is invented; anything unconfirmed is labelled "to verify" on the site.
+- A research run checks sources every Saturday and logs each change in the [changelog](CHANGELOG.md).
+
+## How it is built
+
+A single static site with no build step: plain HTML, CSS and JavaScript, the globe drawn with [d3](https://d3js.org/), data in JSON files, hosted free on GitHub Pages. Country miniatures are rendered in Blender from Natural Earth and other open data (`scripts/dioramas/`). AJ designs the project and directs the research, with AI tools (Claude and ChatGPT) helping write code and gather sources; AJ reviews every change. See [AGENTS.md](AGENTS.md) for how the AI tools work in this repo.
+
+---
+
+# For contributors
+
+## Run it locally
 
 It is a static site with no build step.
 
@@ -29,6 +70,8 @@ It is a static site with no build step.
 | `data/deals.json` | Deals log: date, buyer, seller, value, status (Announced, Pending, Closed, Stalled), source |
 | `data/fund_closes.json` | Fund final closes: manager, size, target, strategy, focus, source |
 | `data/secondaries.json` | Secondaries tab: half-yearly volume (LP-led, GP-led), continuation vehicle share and pricing as % of NAV by strategy, all from Jefferies' free reviews. `derived` marks figures worked out from two stated ones |
+| `about.html` | About page: what the site shows, how to read the globe, data sources, how figures are checked, limits, and the not-investment-advice note. Its checked-figure counts are read live from `data/assets.json` |
+| `docs/screenshots/` | Screenshots used in this README. Retake them after a visible change to the pages |
 | `CHANGELOG.md` | Dated log of data changes |
 | `AGENTS.md` | Rules for AI tools (Claude, ChatGPT/Codex) working in this repo |
 
