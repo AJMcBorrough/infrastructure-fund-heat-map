@@ -212,7 +212,7 @@ def proto_building(kind):
 sc = np.load(f'{D}/scatter.npz')
 def clear_of_models(p):
     keep = np.ones(len(p), bool)
-    for m in S['models']:
+    for m in S['models'] + S.get('context_models', []):
         dx = p[:, 0] - m['x']; dy = p[:, 1] - m['y']; mu = m.get('u', U)
         if m['kind'] in ('rail', 'road', 'metro', 'tunnel'):
             ca, sa = math.cos(m['rot']), math.sin(m['rot'])
@@ -220,6 +220,18 @@ def clear_of_models(p):
             keep &= ~((np.abs(along) < 0.75 * mu) & (np.abs(across) < 0.06 * mu))
         else:
             keep &= np.hypot(dx, dy) > 0.62 * mu
+    # keep mapped roads and railways visible: clear a narrow corridor of trees along them
+    lines = S.get('context_lines', [])
+    if lines and len(p):
+        from scipy.spatial import cKDTree
+        pts_ = []
+        for ln in lines:
+            xy = np.asarray(ln['xy'], float)
+            seg = np.hypot(*np.diff(xy, axis=0).T); L = np.r_[0, np.cumsum(seg)]
+            t = np.linspace(0, L[-1], max(2, int(L[-1] / (FR * 0.001)) + 1))
+            pts_.append(np.c_[np.interp(t, L, xy[:, 0]), np.interp(t, L, xy[:, 1])])
+        d, _ = cKDTree(np.vstack(pts_)).query(p[:, :2])
+        keep &= d > S['tree_r'] * 1.3 + FR * 0.001
     return keep
 tk = clear_of_models(sc['trees']) if len(sc['trees']) else np.zeros(0, bool)
 tp = sc['trees'][tk]
@@ -521,10 +533,41 @@ def highlight(m):
     border_curve('hl_dark_' + m['id'], [ring], w * 2.0, w * 1.0, HL_DARK)
     border_curve('hl_' + m['id'], [ring], w, w * 2.6, HL)
 
+# ------------------------------------------------------------------ mapped roads and railways (Natural Earth)
+def draped_polyline(name, xy, width, lift, mat_):
+    xy = np.asarray(xy, float)
+    seg = np.hypot(*np.diff(xy, axis=0).T); L = np.r_[0, np.cumsum(seg)]
+    if L[-1] <= 0: return None
+    step = max(FR * 0.002, 1e-6)
+    t = np.linspace(0, L[-1], max(2, int(L[-1] / step) + 1))
+    cx = np.interp(t, L, xy[:, 0]); cy = np.interp(t, L, xy[:, 1])
+    tx = np.gradient(cx); ty = np.gradient(cy); n = np.hypot(tx, ty) + 1e-12
+    nx, ny = -ty / n * width / 2, tx / n * width / 2
+    z = np.maximum.reduce([zat(cx, cy), zat(cx + nx, cy + ny), zat(cx - nx, cy - ny)])
+    from scipy.ndimage import uniform_filter1d
+    z = uniform_filter1d(z, 3) + lift
+    k = len(cx)
+    V = np.empty((k * 2, 3)); V[0::2] = np.c_[cx + nx, cy + ny, z]; V[1::2] = np.c_[cx - nx, cy - ny, z]
+    F = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(k - 1)]
+    me = bpy.data.meshes.new(name); me.from_pydata(V.tolist(), [], F); me.update()
+    ob = bpy.data.objects.new(name, me); scn.collection.objects.link(ob); me.materials.append(mat_)
+    return ob
+
+ROAD = M('ctx_road', (0.86, 0.82, 0.70), 0.7)
+RAIL = M('ctx_rail', (0.30, 0.12, 0.08), 0.6)
+for i, ln in enumerate(S.get('context_lines', [])):
+    if ln['kind'] == 'road':
+        draped_polyline(f'road{i}', ln['xy'], FR * 0.0016, FR * 0.0004, ROAD)
+    else:
+        draped_polyline(f'rail{i}', ln['xy'], FR * 0.0014, FR * 0.0005, RAIL)
+
 for m in S['models']:
     build(m)
     if not INSET:
         highlight(m)
+for m in S.get('context_models', []):
+    if not INSET:
+        build(m)
 
 # ------------------------------------------------------------------ camera, light, render
 cam = bpy.data.cameras.new('cam'); cam.sensor_fit = 'HORIZONTAL'; cam.angle = S['hfov']
