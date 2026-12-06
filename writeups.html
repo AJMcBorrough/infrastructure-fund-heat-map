@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-Page Write-ups</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* One-page notes in the shape of an opportunity summary. Facts come live from the globe data;
+   only the analysis lives in data/writeups.json. Same palette and type as the globe. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f7,#0b1317);--sea:light-dark(#dfeaee,#10222b);--ink:light-dark(#11201f,#e7eeee);--mute:light-dark(#52615e,#9fb0ae);
+--line:light-dark(#d5dddc,#24343a);--card:light-dark(#ffffff,#122127);--focus:#2c74c9;
+--hot:#e0502b;--cold:#2c74c9;--mid:light-dark(#a9b4b1,#5b6c71)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:26px}h3{font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:18px 0 6px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:14px}
+nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a{color:light-dark(#1f5fa8,#8fc0f5)}a:focus-visible,button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.muted{color:var(--mute)}.small{font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.lib{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lib button{width:100%;text-align:left;font:500 15px Inter,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.lib button[aria-current=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--ink)}
+.lib .small{display:block}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,32px);max-width:860px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;background:var(--sea)}
+.tag.hot{background:var(--hot);color:#fff}.tag.cold{background:var(--cold);color:#fff}
+.verdict{display:flex;gap:12px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+.verdict b{flex:none;font:700 20px Archivo,sans-serif;white-space:nowrap}
+.thesis{font-size:18px;margin:14px 0 0}
+dl.facts{display:grid;grid-template-columns:9.5em 1fr;gap:6px 16px;margin:0}dl.facts dt{color:var(--mute);font-size:14px}dl.facts dd{margin:0}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+.draft{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:20px;padding-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:14px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}dl.facts{grid-template-columns:1fr}dl.facts dd{margin-bottom:6px}}
+@media print{nav.top,.lede,aside,footer,.actions{display:none}.grid{display:block}article{border:0;padding:0;max-width:none}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<nav class="top" aria-label="Pages"><a href="index.html">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html">Estimator</a><a href="writeups.html" aria-current="page">Write-ups</a></nav>
+<h1>One-page write-ups</h1>
+<p class="lede">Short notes on globe assets in the shape of an opportunity summary: what it is, who owns it and through which fund, why it is hot or cold, the secondary angle, the main risks and a verdict. The facts are read live from the globe's data, with their sources; the analysis is a draft for learning, not investment advice.</p>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="grid">
+<aside><h3 style="margin-top:0">Library</h3><ul class="lib" id="lib"></ul></aside>
+<article id="note" aria-live="polite"><p class="muted">Loading…</p></article>
+</div>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap small muted" style="border-top:1px solid var(--line);padding-top:14px">Built by AJ McBorrough as a learning project. Drafts by Claude, edited by AJ. Nothing here is investment advice.</div></footer>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
+const link=(u,t)=>safeUrl(u)?` <a class="small" href="${esc(safeUrl(u))}" target="_blank" rel="noopener">${esc(t)}</a>`:'';
+const SECFLAG={likely_gp_led:'Likely GP-led',possible_lp_sale:'Possible LP sale',recent_secondary:'Recent secondary',none_known:'No sale signal yet'};
+const CATKEY={infra:'infrastructure',re:'real_estate'};
+let W=[],A={},MKT=null,cur=null;
+function list(){$('lib').innerHTML=W.map(w=>{const a=A[w.id];return a?`<li><button data-id="${esc(w.id)}" aria-current="${w.id===cur}">${esc(a.name)}<span class="small muted">${esc(w.verdict)} · ${esc(a.country==='United States of America'?'United States':a.country)}</span></button></li>`:''}).join('')}
+function show(id){const w=W.find(x=>x.id===id)||W[0];if(!w)return;cur=w.id;const a=A[w.id];list();
+ if(!a){$('note').innerHTML='<p class="muted">This asset is no longer on the globe.</p>';return}
+ const mk=MKT&&MKT[CATKEY[a.cat]]!=null?MKT[CATKEY[a.cat]]:null;
+ const est=new URLSearchParams({asset:a.id,strategy:CATKEY[a.cat]||'infrastructure',...(a.vintage?{vintage:a.vintage}:{})}).toString();
+ $('note').innerHTML=`<h2>${esc(a.name)}</h2>
+ <div class="meta"><span class="tag ${esc(a.heat)}">${esc(({hot:'Hot',cold:'Cold',neutral:'Neutral',unscored:'Unscored'})[a.heat]||a.heat)}</span><span class="tag">${esc(a.sub)}</span><span class="tag">${esc(a.stage)}</span><span class="tag">${esc(a.country==='United States of America'?'United States':a.country)}</span></div>
+ <p class="thesis">${esc(w.thesis)}</p>
+ <div class="verdict"><b>${esc(w.verdict)}</b><span>${esc(w.verdict_reason)}</span></div>
+ <h3>The asset</h3>
+ <dl class="facts"><dt>Size</dt><dd>${esc(a.value_text)}${a.verified?link(a.source,'source'):' <span class="small muted">(to verify)</span>'}</dd><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Main driver</dt><dd>${esc(a.driver)}</dd></dl>
+ <h3>Owners and fund</h3>
+ <dl class="facts"><dt>Owners</dt><dd>${esc(a.owners||a.backer)}${a.owners_verified?link(a.owners_source,'source'):' <span class="small muted">(to verify)</span>'}</dd><dt>Fund</dt><dd>${esc(a.fund||'Not identified yet')}${a.fund_verified?link(a.fund_source,'source'):''}</dd><dt>Manager</dt><dd>${esc(a.manager||'Not identified yet')}</dd><dt>Vintage</dt><dd>${a.vintage!=null?esc(a.vintage):'Not known'}</dd></dl>
+ <h3>Secondary angle</h3>
+ <p style="margin:0"><b>${esc(SECFLAG[a.sec_flag]||SECFLAG.none_known)}.</b> ${esc(a.sec_flag_reason||a.secondary||'')}</p>
+ <h3>Price context</h3>
+ <p style="margin:0">${mk!=null?`Buyers paid an average of <b>${esc(mk)}% of NAV</b> for ${esc(CATKEY[a.cat]==='real_estate'?'real estate':'infrastructure')} fund stakes in ${esc(MKT.period.toLowerCase())} (Jefferies).`:'No market average for this strategy yet.'} ${a.vintage?'':'The fund\'s vintage is not known, so any price for this stake is an example, not an estimate.'}</p>
+ <h3>Main risks</h3>
+ <ul>${(w.risks||[]).map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+ <h3>Questions to answer next</h3>
+ <ul>${(w.questions||[]).map(q=>`<li>${esc(q)}</li>`).join('')}</ul>
+ <div class="actions"><a href="index.html#asset=${encodeURIComponent(a.id)}">See it on the globe</a><a href="estimator.html?${esc(est)}">Run the value estimator</a><a href="#" id="print">Print or save as PDF</a></div>
+ <p class="draft">${esc(w.status)} written ${esc(WDATE)}. Facts above come from the globe data with their source links; the thesis, risks, questions and verdict are analysis for learning.</p>`;
+ $('print').addEventListener('click',e=>{e.preventDefault();print()});
+ history.replaceState(null,'','#'+encodeURIComponent(w.id))}
+let WDATE='';
+(async()=>{
+ const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
+ const [w,a,s]=await Promise.all([get('data/writeups.json'),get('data/assets.json'),get('data/secondaries.json')]);
+ if(!w||!a){$('note').innerHTML='<p class="muted">The write-ups could not be loaded.</p>';return}
+ W=w.writeups||[];WDATE=w.as_of||'';for(const x of a.assets||[])A[x.id]=x;MKT=(s?.pricing||[]).at(-1)||null;
+ $('lib').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)show(b.dataset.id)});
+ show(decodeURIComponent(location.hash.slice(1)));
+ addEventListener('hashchange',()=>{const id=decodeURIComponent(location.hash.slice(1));if(id&&id!==cur)show(id)});
+})();
+}
+</script>
+</body>
+</html>

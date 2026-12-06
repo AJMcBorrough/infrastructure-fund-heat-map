@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 (one-page write-ups)
+- New page `writeups.html` and file `data/writeups.json`: draft one-page notes for the four assets whose fund details are sourced (Stargate Abilene, Safe Harbor Marinas, JFK New Terminal One, Sizewell C). Facts and sources are pulled live from `data/assets.json` and the market price from `data/secondaries.json`; the JSON holds only the thesis, risks, questions and a learning verdict, for AJ to edit.
+- Asset cards with a write-up link to it from the Secondary angle box, and every page's nav links to the write-ups.
+
 ## 2026-12-06 (secondary value estimator)
 - New page `estimator.html`: enter a fund's strategy, vintage, NAV, unfunded commitment, term, growth, target return and NAV markdown, and it projects yearly calls, distributions and NAV with a simplified Takahashi-Alexander model, prices the stake as % of NAV, shows the IRR and multiple at a test price, and a sensitivity table. The latest market average comes from `data/secondaries.json`. Strategy defaults (growth, bow, yield, term) are round teaching numbers, not sourced, and the page says so.
 - Asset cards with a Secondary angle box link to it ("Estimate a secondary price"), and the globe and tracker nav bars link to it. No data files changed.

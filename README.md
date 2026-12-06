@@ -22,6 +22,8 @@ It is a static site with no build step.
 | `scripts/make_assets.py` | The one-time seed script that built the first version of `assets.json`. Do not rerun it: it would overwrite later edits |
 | `scripts/topo2geo.py` | Converts world-atlas TopoJSON to `countries.json` |
 | `estimator.html` | Secondary value estimator: a simplified Takahashi-Alexander cash flow model that prices a fund stake as % of NAV at a target return, next to the latest market average from `data/secondaries.json`. Opened from the "Estimate a secondary price" link on asset cards. Its strategy defaults are illustrative teaching numbers, not sourced |
+| `writeups.html` | One-page write-ups on globe assets. Facts are read live from `data/assets.json` and `data/secondaries.json`; only the analysis is stored |
+| `data/writeups.json` | The write-ups' analysis: thesis, risks, questions to answer next, and a learning verdict (Dig deeper, Watch or Pass). Never state a figure here that is not in the linked data |
 | `tracker.html` | The tracker: listed prices, deals log, fund closes, project stages (stages read `data/assets.json`), secondaries |
 | `data/watchlist.json` | Names on the prices tab, with Twelve Data symbols and links to globe assets |
 | `data/deals.json` | Deals log: date, buyer, seller, value, status (Announced, Pending, Closed, Stalled), source |

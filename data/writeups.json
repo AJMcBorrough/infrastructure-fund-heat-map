@@ -1,0 +1,78 @@
+{
+ "as_of": "2026-12-06",
+ "note": "One-page write-ups for writeups.html. Facts (owners, fund, size, stage, heat, secondary flag, market price) are NOT stored here: the page reads them live from data/assets.json and data/secondaries.json so they stay in step with the globe. This file holds only the analysis: thesis, risks, questions and a learning verdict. Drafts by Claude for AJ to edit. verdict is one of Dig deeper, Watch, Pass. Never state a figure here that is not in the linked data.",
+ "writeups": [
+  {
+   "id": "stargate",
+   "status": "Draft",
+   "thesis": "A flagship AI data center campus whose equity sits partly in private real assets funds, so its value runs through both the AI build-out and the private infrastructure market.",
+   "risks": [
+    "Demand concentration: the campus is built around a small number of AI customers, so a change in their plans hits it directly. The globe's note already records that expansion plans have shifted.",
+    "Power and build risk: large campuses depend on securing enough electricity and finishing on time.",
+    "Technology risk: chips and cooling move fast, so today's design may need costly upgrades.",
+    "Financing risk: a large debt-funded project is sensitive to interest rates and lender appetite."
+   ],
+   "questions": [
+    "Which Blue Owl fund holds the stake, and what is its vintage and term?",
+    "How long are the customer contracts, and who carries the risk if a customer leaves?",
+    "Has the joint venture's value been marked up since 2025, and on what basis?"
+   ],
+   "verdict": "Dig deeper",
+   "verdict_reason": "The theme is hot and the owners are known, but the fund behind the stake is not named, so there is no way yet to judge a secondary price."
+  },
+  {
+   "id": "safe-harbor",
+   "status": "Draft",
+   "thesis": "The largest US marina owner, bought by Blackstone Infrastructure and run like a toll road for boats: scarce waterfront slips with recurring fees.",
+   "risks": [
+    "Spending risk: boat owners are affluent but discretionary spenders, so a deep downturn can slow fee increases.",
+    "Climate risk: coastal sites are exposed to hurricanes, storm surge and rising insurance costs.",
+    "Pricing pushback: steady fee increases can meet resistance from members or local authorities.",
+    "Rate risk: an acquisition of this size usually carries debt, so higher interest rates squeeze returns."
+   ],
+   "questions": [
+    "Which Blackstone vehicle holds it, and is that vehicle open-ended or a closed-end fund?",
+    "How much of revenue is long-term slip contracts versus short-stay and services?",
+    "How have slip fees moved since the 2025 purchase?"
+   ],
+   "verdict": "Watch",
+   "verdict_reason": "A clear example of infrastructure-style pricing power in a niche asset. Blackstone describes a long hold, so a secondary route is unlikely soon."
+  },
+  {
+   "id": "jfk-t1",
+   "status": "Draft",
+   "thesis": "A privately financed airport terminal under a Port Authority lease, the kind of long-life, contracted asset infrastructure funds are built to own.",
+   "risks": [
+    "Construction risk: the terminal is still being built, and large projects often run late or over budget.",
+    "Traffic risk: income depends on airline agreements and international travel demand.",
+    "Lease and policy risk: terms are set with a public authority, which can change priorities over a long lease.",
+    "Financing risk: bond and loan costs move with interest rates."
+   ],
+   "questions": [
+    "Which Carlyle fund holds the stake, and how close is it to the end of its term?",
+    "Which airlines have signed, and for how long?",
+    "Could the owners refinance or sell a stake once the terminal opens and income is proven?"
+   ],
+   "verdict": "Watch",
+   "verdict_reason": "Carlyle already sold part of its stake to Ferrovial in 2018. Once the terminal opens, a further sale or a continuation vehicle is a reasonable thing to watch for, but no source points to one yet."
+  },
+  {
+   "id": "sizewell",
+   "status": "Draft",
+   "thesis": "A new UK nuclear plant financed under a regulated asset base model, where bill payers fund part of the cost during construction, with private capital alongside the government.",
+   "risks": [
+    "Construction risk: new nuclear plants have a long record of delays and cost overruns.",
+    "Policy risk: the regulated model depends on government and regulator support over decades.",
+    "Time risk: cash returns arrive slowly, mostly after the plant starts running.",
+    "Listed-fund risk: INPP shares can trade above or below the fund's own NAV, so a holder's return also depends on the market price."
+   ],
+   "questions": [
+    "What return does the regulated model allow during construction and after?",
+    "How does INPP value its stake, and how does its share price compare with its NAV?",
+    "Who would buy a stake if one of the private investors wanted out?"
+   ],
+   "verdict": "Watch",
+   "verdict_reason": "Most of Amber's stake sits in a listed fund, so the private secondary market is not the route in. It is a good case for comparing a listed fund's discount to NAV with private secondary pricing."
+  }
+ ]
+}
