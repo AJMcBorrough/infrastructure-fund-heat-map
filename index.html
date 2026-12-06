@@ -152,7 +152,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const heatCol=h=>h==='hot'?'var(--hot)':h==='cold'?'var(--cold)':'var(--mid)';
 const shade=v=>v==null?'var(--land)':v>=.6?'var(--hot)':v>=.2?'var(--warm)':v>-.2?'var(--mid)':v>-.6?'var(--cool)':'var(--cold)';
-let countryCards=new Map();
+let countryCards=new Map(),assetWhy=new Map();
 let portTraffic={ports:{}};
 let assets=[],world=null,cat='all',led='all',chk='all',secOnly=false,sel=null;
 if(!window.d3){$('#status').textContent='The globe library could not load. Check your connection and reload.';}
@@ -162,11 +162,13 @@ async function init(){
  try{
   const [w,a]=await Promise.all([fetch('data/countries.json').then(r=>{if(!r.ok)throw new Error('countries '+r.status);return r.json()}),fetch('data/assets.json').then(r=>{if(!r.ok)throw new Error('assets '+r.status);return r.json()})]);
   const leads=await fetch('data/leads.json').then(r=>r.ok?r.json():{leads:{}}).catch(()=>({leads:{}}));
-  const [cardData,trafficData]=await Promise.all([
+  const [cardData,trafficData,whyData]=await Promise.all([
    fetch('data/country-cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]),
-   fetch('data/port-traffic.json').then(r=>r.ok?r.json():{ports:{}}).catch(()=>({ports:{}}))
+   fetch('data/port-traffic.json').then(r=>r.ok?r.json():{ports:{}}).catch(()=>({ports:{}})),
+   fetch('data/asset-why.json').then(r=>r.ok?r.json():[]).catch(()=>[])
   ]);
   portTraffic=trafficData;
+  assetWhy=new Map(whyData.map(card=>[card.id,card]));
   writeupIds=await fetch('data/writeups.json').then(r=>r.ok?r.json():{writeups:[]}).then(j=>new Set((j.writeups||[]).map(x=>x.id))).catch(()=>new Set());
   countryCards=new Map(cardData.map(card=>[card.country,card]));
   world=w;
@@ -368,6 +370,8 @@ function secAngle(a){
 }
 function itemCard(a){
  const src=safeUrl(a.source);
+ const why=assetWhy.get(a.id);
+ const whyLinks=why?[["Source",why.source],["Funding source",why.funding_source]].filter(([,url])=>safeUrl(url)).map(([label,url])=>` <a class="small" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>`).join(""):"";
  const traffic=a.measuredTraffic;
  const trafficContext=traffic?traffic.yoy_pct!=null
   ? `IMF PortWatch · 90 days to ${esc(portTraffic.current_end)} · ${esc(traffic.recent_calls)} vs ${esc(traffic.prior_calls)} calls a year earlier (${esc(traffic.yoy_pct)}%)`
@@ -377,7 +381,7 @@ function itemCard(a){
  return `<h3>${esc(a.name)}</h3><div class="small muted">${esc(a.country)} · ${esc(a.region)} · ${esc(CATNAME[a.cat])} · ${esc(a.sub)}${a.lead.length?' · Led by '+esc(a.lead.map(k=>LEADNAME[k]).join(', ')):''}</div>
  <div class="val">${esc(a.value_text)}</div>
  <span class="tag heat-${esc(a.heat)}">${esc(heatLabel)}</span><span class="tag">${esc(a.stage)}</span>${a.verified?'':'<span class="tag unchecked" title="The size figure has not been confirmed on a source page yet">Not yet verified</span>'}
- <p class="small muted">${trafficContext}</p><dl><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}${a.sec?secAngle(a):''}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd>
+ <p class="small muted">${trafficContext}</p><dl><dt>What is happening</dt><dd>${esc(a.note)}</dd>${why?`<dt>Why it matters</dt><dd>${esc(why.why)}${whyLinks}</dd>`:""}<dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}${a.sec?secAngle(a):''}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd>
  <dt>Source</dt><dd>${a.verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Checked source</a>`:src?`<span class="todo">To verify.</span> <a href="${esc(src)}" target="_blank" rel="noopener">Lead source</a>`:'<span class="todo">To verify.</span> Next on the research list.'}</dd></dl>`;
 }
 function listBtns(list){return `<ul class="mini">${list.map(a=>`<li><span class="dot" style="background:${heatCol(a.heat)}"></span><button data-id="${esc(a.id)}">${esc(a.name)}</button></li>`).join('')}</ul>`}

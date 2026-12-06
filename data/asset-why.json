@@ -1,0 +1,450 @@
+[
+  {
+    "id": "hudson",
+    "why": "The project adds a new rail crossing under the Hudson and rehabilitates the existing tunnel. A second crossing gives Northeast Corridor trains more room to operate during repairs. US federal and state funding supports the project. Track openings and closures separately, since a new tunnel and rehabilitation deliver benefits at different times.",
+    "source": "https://www.enr.com/articles/59491-more-pieces-of-16b-hudson-river-rail-tunnel-come-together",
+    "funding_source": "https://www.gatewayprogram.org/press-releases-public-statements.html"
+  },
+  {
+    "id": "stargate",
+    "why": "The Abilene campus adds physical capacity for AI computing. Large data centers need utility connections, cooling and fiber before computing capacity can come online. US firms Crusoe, Blue Owl and Primary Digital Infrastructure formed the campus financing joint venture. Track energized capacity and electricity supply alongside construction announcements.",
+    "source": "https://www.rcrwireless.com/20250522/ai-ml/crusoe-openai-stargate",
+    "funding_source": "https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-and-primary-digital-infrastructure-enter-joint-venture"
+  },
+  {
+    "id": "safe-harbor",
+    "why": "The deal covers a network of marinas that serve boat owners and visitors. Berths in convenient, sheltered locations can be difficult to add, which makes occupancy and local permits important. US-based Blackstone Infrastructure led the acquisition. Watch how berth availability and service revenue change across the network.",
+    "source": "https://www.blackstone.com/news/press/blackstone-infrastructure-completes-acquisition-of-safe-harbor/"
+  },
+  {
+    "id": "hudson-yards",
+    "why": "Hudson Yards puts offices, homes and shops over and around an active rail yard. Building over the tracks adds space in a constrained area and also raises engineering costs. Watch leasing and tenant demand by property type rather than treating the development as one building.",
+    "source": "https://www.related.com/our-company/properties/hudson-yards"
+  },
+  {
+    "id": "art-us",
+    "why": "New York brings major auction houses, galleries and collectors into one market. Buyer depth can make rare works easier to sell, but one major collection can distort totals. Compare lots sold, seller fees and repeat transactions before drawing a price conclusion.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "cahsr",
+    "why": "California's rail plan is intended to connect major population centers, with initial work in the Central Valley. An operating segment has different costs and benefits from the full statewide vision. Watch funded milestones and the scope attached to each budget.",
+    "source": "https://hsr.ca.gov/wp-content/uploads/2026/06/2026-Final-Business-Plan-060126-A11Y.pdf#page=47"
+  },
+  {
+    "id": "brightline-w",
+    "why": "Brightline West would connect Southern California and Las Vegas with passenger rail. Its usefulness depends on total trip time, including the journey to and from each station. The US Department of Transportation allocated private activity bond authority for the project. Watch financing, construction starts and station connections.",
+    "source": "https://www.transportation.gov/briefing-room/us-department-transportation-approves-25-billion-private-activity-bonds-allocation"
+  },
+  {
+    "id": "jfk-t1",
+    "why": "JFK's New Terminal One adds international terminal facilities in phases. The terminal depends on airline demand and continued construction within a working airport. The terminal is financed through the New Terminal One project company using loans and equity. Track gates entering service and airline commitments alongside total buildout cost.",
+    "source": "https://www.panynj.gov/content/dam/corporate/consolidated-bonds-%26-notes-pdfs/port-authority-OS-series-251.pdf#page=65"
+  },
+  {
+    "id": "ck-ports",
+    "why": "The proposed deal concerns multiple port interests held by CK Hutchison. Transfers can change who controls terminals and which regulators must consent in each country. Watch jurisdiction-specific approvals and the final asset list.",
+    "source": "https://www.bairdmaritime.com/shipping/ports/ck-hutchison-ports-sale-to-push-through-without-two-panama-terminals-reports-say"
+  },
+  {
+    "id": "evergrande",
+    "why": "Evergrande's liquidation and delisting mark a major developer failure. Unfinished homes, supplier bills and creditor claims create different problems for households and lenders. Observe delivery and restructuring outcomes separately from broader Chinese property sales.",
+    "source": "https://www.hkex.com.hk/News/Regulatory-Announcements/2025/2508203news?sc_lang=en"
+  },
+  {
+    "id": "art-cn",
+    "why": "Hong Kong auctions and mainland Chinese sales reach overlapping but distinct buyer groups. Currency, rules and lot mix can affect where works are offered. Track sell-through and repeat sales by venue before comparing markets.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "medog",
+    "why": "China announced a cascade of hydropower stations on the lower Yarlung Tsangpo. Useful delivered power will depend on generation, transmission and seasonal water flows. Watch procurement and downstream concerns alongside construction.",
+    "source": "https://english.www.gov.cn/english.www.gov.cn/news/202507/19/content_WS687b6a8ac6d0868f4e8f4486.html"
+  },
+  {
+    "id": "mahsr",
+    "why": "The Mumbai–Ahmedabad line is India's first planned bullet-train corridor. Reliable service could change how people travel between the two cities. Watch civil-work handovers, station access and ticketing.",
+    "source": "https://www.business-standard.com/india-news/india-first-bullet-train-mumbai-ahmedabad-operations-august-15-2027-126010100919_1.html"
+  },
+  {
+    "id": "art-in",
+    "why": "Indian art auctions have produced major sales for established painters. A trophy price tells us how buyers competed for one work. Compare results across artists, price bands and sale venues to assess depth.",
+    "source": "https://mediacloud.saffronart.com/staticimages/pdf/Saffronart_sets_a_global__20260407_025449.pdf#page=1"
+  },
+  {
+    "id": "navi-mumbai",
+    "why": "Navi Mumbai adds a second major airport to the metropolitan area. Airlines and ground links will determine whether passengers can use the new capacity conveniently. Track routes and capacity actually in use.",
+    "source": "https://connect.adani.com/annual_report/2025/ael/pdf/final-pdf.pdf#page=165"
+  },
+  {
+    "id": "vizhinjam",
+    "why": "Vizhinjam provides a deep-water site for container transshipment. Direct mainline calls could reduce dependence on feeder routes if carriers keep using the terminal. Track vessel calls separately from containers handled.",
+    "source": "https://www.adani.com/-/media/project/adaniv1/investors/compendium/2026/q3/adani-portfolio-q3-fy26-results-compendium.pdf#page=32"
+  },
+  {
+    "id": "del-mum-exp",
+    "why": "The Delhi–Mumbai Expressway is designed to improve road connections between major industrial markets. Reliable travel times can matter more for freight than the stated maximum speed. Watch individual sections opening and how traffic moves through feeder roads.",
+    "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/apr/doc2023428189201.pdf#page=23"
+  },
+  {
+    "id": "riyadh-metro",
+    "why": "The Riyadh Metro adds public transport options in a city built around car travel. It can change access to jobs if stations connect to buses and walkable streets. Ridership and transfers are better measures of usage than station counts alone.",
+    "source": "https://www.arabnews.com/node/2581311"
+  },
+  {
+    "id": "neom",
+    "why": "The Line is part of Saudi Arabia's wider NEOM development. An initial build stage and the full announced city have very different delivery requirements. Follow funded packages and usable floor space.",
+    "source": "https://semafor.com/article/05/22/2026/saudis-neom-halts-work-on-the-line-until-after-2030"
+  },
+  {
+    "id": "ksia",
+    "why": "Riyadh's airport master plan includes a wider logistics and real-estate district. Runways add room for flights, while demand depends on airlines and travelers choosing the hub. Watch awarded packages and planned capacity by phase.",
+    "source": "https://efile.fara.gov/docs/6698-Informational-Materials-20230302-37.pdf#page=1"
+  },
+  {
+    "id": "dubai-hsr",
+    "why": "The high-speed rail project is intended to connect Abu Dhabi and Dubai. A frequent service could compete with car trips if stations are easy to reach. Track route approvals, procurement and the ground connections at each end.",
+    "source": "https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf"
+  },
+  {
+    "id": "dubai-re",
+    "why": "Dubai's recorded real-estate transactions cover different property types and stages of development. Off-plan sales can rise before new homes are occupied. Compare completed sales, rents and deliveries alongside transaction totals.",
+    "source": "https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025/"
+  },
+  {
+    "id": "al-maktoum",
+    "why": "Dubai is expanding Al Maktoum International Airport in Dubai South. Freight and passenger growth could affect logistics locations and hotel demand nearby. Watch contracts and airline transfers in stages.",
+    "source": "https://www.wam.ae/en/article/c3g7qed-hamdan-bin-mohammed-announces-award-contracts"
+  },
+  {
+    "id": "lekki",
+    "why": "Lekki gives the Lagos region another deep-water container gateway. Larger ship calls can improve sea access if trucks and customs can handle the traffic ashore. Compare calls, box volume and connection times.",
+    "source": "https://www.icrc.gov.ng/wp-content/uploads/2023/07/ICRC-AGM-2022-rep.pdf#page=104"
+  },
+  {
+    "id": "dangote",
+    "why": "Dangote's refinery adds a local source of refined fuels in Nigeria. Its economic effect depends on crude feedstock, utilization and where outputs are sold. Track product shipments and domestic distribution separately.",
+    "source": "https://nairametrics.com/2023/12/10/dangotes-20-billion-refinery-to-aid-nigerias-economic-transformation-femi-otedola/"
+  },
+  {
+    "id": "eko",
+    "why": "Eko Atlantic creates a planned urban district on reclaimed land near Lagos. Land reclamation creates building space, while demand and reliable access determine how much becomes usable city. Watch occupancy and completed connections.",
+    "source": "https://ekoatlantic.com/about"
+  },
+  {
+    "id": "lagos-calabar",
+    "why": "The proposed coastal highway links communities along southern Nigeria. Local economic effects depend on which stretches open and connect to existing roads. Track each section, funding and land impacts independently.",
+    "source": "https://ead.gov.ng/wp-content/uploads/2024/10/ESIA-Draft-Coastal-Road-SECTION-2-FMEnv.pdf#page=67"
+  },
+  {
+    "id": "sgr",
+    "why": "The Mombasa–Nairobi railway links Kenya's main seaport and inland commercial center. Its value to shippers depends on price, reliability and links to warehouses. China Exim Bank provided debt financing for the project. Track traffic carried by rail and compare it with road freight.",
+    "source": "https://krc.co.ke/wp-content/uploads/2026/06/Kenya-Railways-Tariff-Book.pdf#page=23",
+    "funding_source": "https://www.oecd.org/en/publications/africa-s-development-dynamics-2026_92938db2-en/full-report/sustainable-debt-for-infrastructure-development-in-east-africa_3b1b66ff.html"
+  },
+  {
+    "id": "egypt-cap",
+    "why": "The new capital's business district is a distinct project within Egypt's wider capital relocation. Office supply only changes the commercial balance when agencies and tenants occupy it. China State Construction Engineering is the contractor for the business district. Track the CBD's actual use and transport from Cairo.",
+    "source": "https://english.cscec.com/Auxiliary_column/cscec/"
+  },
+  {
+    "id": "whoosh",
+    "why": "Whoosh provides a high-speed option between Jakarta and Bandung. Through travel times include transfers at both ends of the rail journey. The rail line was developed jointly by Indonesian and Chinese entities. Watch frequency, passenger volumes and the cost of financing the line.",
+    "source": "https://id.china-embassy.gov.cn/eng/sgdt/202502/t20250219_11558903.htm"
+  },
+  {
+    "id": "nusantara",
+    "why": "Indonesia is building Nusantara in phases as a new capital. Long-run activity depends on public agencies and residents moving, plus basic services becoming reliable. Compare public allocations, private commitments and occupied buildings separately.",
+    "source": "https://ikn.go.id/id/posts/pembangunan-terus-berlanjut-presiden-prabowo-setujui-anggaran-untuk-pembangunan-ikn-tahap-kedua"
+  },
+  {
+    "id": "vn-hsr",
+    "why": "Vietnam's planned high-speed railway would link Hanoi and Ho Chi Minh City. It could shift medium-distance trips if trains connect well with city transport. Watch procurement, construction phasing and the funding behind each stretch.",
+    "source": "https://en.baochinhphu.vn/national-assembly-approves-north-south-high-speed-railway-project-111241130155152578.htm"
+  },
+  {
+    "id": "long-thanh",
+    "why": "Long Thanh adds a new aviation gateway near Ho Chi Minh City in phases. The effect on travelers depends on service transfers from existing airports and access roads. Track actual terminal use against design capacity.",
+    "source": "https://en.baochinhphu.vn/prime-minister-orders-completion-of-long-thanh-intl-airport-in-2025-111241203150250123.htm"
+  },
+  {
+    "id": "santos-tunnel",
+    "why": "The proposed tunnel would connect Santos and Guarujá across the port channel. A fixed crossing could improve local trips while keeping shipping access clear. Follow construction preparation and service plans on both shores.",
+    "source": "https://www.gov.br/portos-e-aeroportos/pt-br/assuntos/noticias/2025/09/maior-obra-do-novo-pac-leilao-do-tunel-santos-guaruja-atrai-investimentos-de-r-6-8-bilhoes"
+  },
+  {
+    "id": "hs2",
+    "why": "HS2 adds intercity tracks on the part of the route still being built. New tracks could free capacity for other services, depending on how timetables are rewritten. Track scope changes and which stations will have service.",
+    "source": "https://www.acenet.co.uk/news/infrastructure-intelligence/hs2-to-cost-up-to-102-7bn-with-no-services-for-at-least-a-decade/"
+  },
+  {
+    "id": "art-uk",
+    "why": "London concentrates auctions, dealers and art services. Cross-border buyers make currency moves and shipping rules relevant to auction outcomes. Compare comparable lots and completed trades across seasons.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "sizewell",
+    "why": "Sizewell C is a new nuclear generating project with a long build period. The timing and cost of construction affect when firm electricity becomes available. The UK government leads the equity group, which includes European and Canadian capital. Watch progress and the distinction between construction budgets and financing commitments.",
+    "source": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision"
+  },
+  {
+    "id": "lobito",
+    "why": "The Lobito Corridor connects Angola's Atlantic coast with inland mineral routes. A usable alternative corridor can change freight times and bargaining power for shippers. The US Development Finance Corporation and South Africa’s DBSA backed the railway financing. Track signed freight volumes and border reliability.",
+    "source": "https://www.trafigura.com/news-and-insights/press-releases/2025/lobito-atlantic-railway-secures-usd753-million-to-accelerate-development-in-angola/"
+  },
+  {
+    "id": "darwin",
+    "why": "Darwin's port serves northern Australia through a long lease. Operating performance and the future of the lease are separate questions. Track maritime activity and any formal lease decisions.",
+    "source": "https://maritime-executive.com/article/chinese-firm-files-arbitration-over-australia-s-move-to-reclaim-darwin-port"
+  },
+  {
+    "id": "wsi",
+    "why": "Western Sydney International adds a new aviation and cargo gateway. New services can change where firms locate freight and passenger facilities. Watch scheduled routes and ground connections.",
+    "source": "https://www.infrastructure.gov.au/sites/default/files/migrated/department/ips/files/log/FOI_20-023_LOG.pdf#page=254"
+  },
+  {
+    "id": "art-au",
+    "why": "Australia's auction houses offer recurring public sales of fine art. Sell-through and comparable transactions provide more context than a single record price. Track the auction houses and categories included in published totals.",
+    "source": "https://www.theunderbidder.net/p/the-australian-art-auction-market"
+  },
+  {
+    "id": "srl",
+    "why": "Suburban Rail Loop East is an orbital rail project in Melbourne. It could improve travel between employment and education centers outside the city core. Watch delivery milestones for the eastern section separately from later stages.",
+    "source": "https://bigbuild.vic.gov.au/__data/assets/pdf_file/0006/1054887/SRLA-Annual-Report-2025-26.pdf#page=39"
+  },
+  {
+    "id": "snowy2",
+    "why": "Snowy 2.0 adds pumped storage that can shift electricity supply to periods of higher demand. Its value depends on dispatch and transmission as well as construction. Watch budget scenarios and connection milestones.",
+    "source": "https://www.snowyhydro.com.au/news/snowy-2-0-cost-reassessment-complete/"
+  },
+  {
+    "id": "brenner",
+    "why": "The Brenner Base Tunnel adds a rail crossing through the Alps. A lower-gradient route can make rail freight easier if approach lines have space. Watch the tunnel and national approaches together.",
+    "source": "https://www.bbt-se.com/en/newsroom/detail/vom-tunnel-zum-bahnsystem-neuplanung-staerkt-sicherheit-des-infrastrukturprojekts-und-bringt-anpassung-von-bauzeiten-und-kosten/"
+  },
+  {
+    "id": "lng-canada",
+    "why": "The Kitimat terminal opens a route for Canadian LNG to buyers across the Pacific. Its effects depend on production, pipeline flows and ships loading consistently. Track actual cargoes against initial export capacity.",
+    "source": "https://www.lngcanada.ca/who-we-are/about-lng-canada/"
+  },
+  {
+    "id": "gordie-howe",
+    "why": "The bridge adds another crossing between Windsor and Detroit. Border access matters to supply chains that move parts between factories in both countries. Watch readiness and the introduction of regular freight traffic.",
+    "source": "https://gordiehoweinternationalbridge.com/project/statistics/"
+  },
+  {
+    "id": "bogota-metro",
+    "why": "Bogotá's first metro line adds a rail option on a busy urban axis. Its value to passengers depends on integration with bus routes and access on foot. A Chinese-led consortium is building the line. Watch interchange construction and service frequency.",
+    "source": "https://www.metro1.com.co/alcance_del_proyecto.html"
+  },
+  {
+    "id": "abidjan-metro",
+    "why": "The first Abidjan metro line is planned along a north–south urban axis. A dependable service could improve access to jobs if connections and fares work for passengers. Watch civil works and interchange plans.",
+    "source": "https://www.transports.gouv.ci/projets/secteur-ferroviaire"
+  },
+  {
+    "id": "fehmarn",
+    "why": "The Fehmarnbelt tunnel is designed to carry road and rail between Denmark and Germany. It can shorten trips if connecting routes are ready to handle traffic. Watch tunnel installation and rail works on both sides.",
+    "source": "https://femern.com/media/mkplpa3w/faktenblatt_presse_fehmarnbelt-tunnel_stand_juni_2024.pdf#page=2"
+  },
+  {
+    "id": "addis-dji",
+    "why": "The electrified railway connects Ethiopia's capital area with Djibouti. It gives inland shippers a rail option to a seaport. Export-Import Bank of China financed part of the Ethiopian section. Watch how often trains run and how quickly goods cross the border.",
+    "source": "https://unctad.org/system/files/official-document/aldc2018d6_en.pdf#page=13"
+  },
+  {
+    "id": "gerd",
+    "why": "The Grand Ethiopian Renaissance Dam adds hydropower capacity on the Blue Nile. Its effect depends on electricity delivery networks and coordinated operation. Watch generation, power exports and downstream agreements.",
+    "source": "https://www.mowe.gov.et/am/project/grand-ethiopian-renaissance-dam-1"
+  },
+  {
+    "id": "gpe",
+    "why": "Grand Paris Express adds orbital rail links around the capital region. It can improve suburb-to-suburb access without a transfer through central Paris. Watch openings and changes in station-area access.",
+    "source": "https://www.journaldugeek.com/2026/09/27/mauvaise-nouvelle-pour-le-grand-paris-express/"
+  },
+  {
+    "id": "art-fr",
+    "why": "Paris hosts dealer exhibitions and major auctions. Its market depth depends on buyers returning across seasons and price points. Watch completed transactions and comparable artist sales.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "vonovia",
+    "why": "Vonovia operates a large residential portfolio. Rent regulation, upkeep and refinancing matter to the income it can retain. Compare occupancy and operating income with changes in assessed property values.",
+    "source": "https://report.vonovia.com/2026/q3/en/portfolio-information"
+  },
+  {
+    "id": "art-de",
+    "why": "German galleries and auction houses serve several regional centers. Results can differ by location and type of work offered. Track completed sales across venues and price bands.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "piraeus",
+    "why": "Piraeus handles container traffic at the entrance to the eastern Mediterranean. Ownership of the port authority and the use of its terminals are distinct measures of influence. China’s COSCO Shipping owns a majority of the port authority. Watch competing routes, port calls and contracted terminal investment.",
+    "source": "https://www.olp.gr/en/investor-relations/financial-information/interim-financial-report/143-2026?download=5202%3Appa-financial-statements-30-06-2026#page=25"
+  },
+  {
+    "id": "dev-road",
+    "why": "Iraq's Development Road is a proposed port-to-border transport corridor. It could give freight another route if neighboring connections and services are in place. Watch signed contracts and committed financing.",
+    "source": "https://www.tradingview.com/news/reuters.com%2C2026-09-14%3Anewsml_Zaw2z92V7%3A0-iraq-turkey-move-closer-to-launching-development-road/"
+  },
+  {
+    "id": "lyon-turin",
+    "why": "The Lyon–Turin works include a base tunnel between France and Italy. Its freight benefits depend on how well the cross-border link fits the wider network. Track construction and connecting lines separately.",
+    "source": "https://www.fsitaliane.it/en/strategic-projects/turin-lyon-base-tunnel.html"
+  },
+  {
+    "id": "maglev",
+    "why": "JR Central's maglev project adds an alternative trunk route between major Japanese cities. Resilience benefits depend on delivering a working route at the expected cost. Track route approvals, costs and construction progress.",
+    "source": "https://global.jr-central.co.jp/en/company/ir/investor-meeting/2026/_pdf/im_2026_04.pdf#page=3"
+  },
+  {
+    "id": "tokyo-offices",
+    "why": "Tokyo's office market tracks demand across several building grades. Low vacancy in prime buildings can coexist with softness in less modern space. Compare vacancy and effective rents by grade.",
+    "source": "https://www.cbre.co.jp/en/insights/figures/japan-office-marketview-q3-2026"
+  },
+  {
+    "id": "art-jp",
+    "why": "Tokyo's fairs and galleries connect collectors with Japanese and international work. Participation indicates distribution reach, while realized sale prices measure a different outcome. Track repeat exhibitors and completed sales.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "mubarak",
+    "why": "The first phase of Mubarak Al-Kabeer Port would add cargo facilities on Bubiyan Island. A port needs connecting road and trade services to attract recurring calls. Watch construction and operating readiness separately.",
+    "source": "https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf"
+  },
+  {
+    "id": "laos-rail",
+    "why": "The Laos–China railway gives landlocked Laos a rail connection to China. That changes the routing options for passengers and shippers. China Exim Bank financed part of the project. Track border handling, service frequency and freight costs.",
+    "source": "https://china.aiddata.org/projects/85304"
+  },
+  {
+    "id": "rail-baltica",
+    "why": "Rail Baltica would link Baltic rail networks more directly with the European system. Cross-border coordination matters because each completed section depends on the next. The EU’s Connecting Europe Facility supports the build alongside national funding. Track operating sections and committed funds by country.",
+    "source": "https://www.railbaltica.org/news/rail-baltica-introduces-the-outcomes-of-the-updated-cost-benefit-analysis/"
+  },
+  {
+    "id": "ecrl",
+    "why": "The East Coast Rail Link is designed to connect Malaysia's east and west coasts. An intermodal service could shift freight if ship-to-rail transfers are dependable. China Communications Construction Company is the project contractor. Watch terminal access and signed freight agreements.",
+    "source": "https://theedgemalaysia.com/article/malaysia-and-china-signs-supplementary-ecrlagreement-cost-reduced-rm215-bil"
+  },
+  {
+    "id": "forest-city",
+    "why": "Forest City combines property development with a special financial-zone initiative. Tax incentives only translate into local activity if qualifying firms establish real operations. Watch tenants and occupancy alongside policy changes.",
+    "source": "https://www.mida.gov.my/wp-content/uploads/2025/04/Guideline-FCSFZ.pdf#page=1"
+  },
+  {
+    "id": "tren-maya",
+    "why": "Tren Maya connects cities and tourist destinations across southeastern Mexico. Passenger use depends on access between stations, communities and attractions. Watch regular schedules and recurring demand alongside network length.",
+    "source": "https://www.trenmaya.gob.mx/pdf/programa_anual/Programa%20Anual%20de%20Trabajo%202026%2C%20Tren%20Maya%2C%20S.A.%20de%20C.V.pdf#page=38"
+  },
+  {
+    "id": "mx-industrial",
+    "why": "Monterrey is a major northern Mexican industrial market. Vacancy helps show whether new industrial space is being absorbed by tenants. Watch signed leasing, electricity availability and deliveries.",
+    "source": "https://www.cbre.com.mx/press-releases/marketview-inmobiliario-industrial-monterrey-3t-2026"
+  },
+  {
+    "id": "art-mx",
+    "why": "Mexico City and São Paulo both host major art events. Fair participation can bring dealers and collectors together, but exhibitor counts are not sales totals. Track continued dealer participation and collected sale evidence in each market.",
+    "source": "https://www.sp-arte.com/past-editions-sp-arte-2025"
+  },
+  {
+    "id": "interoceanic",
+    "why": "Mexico's Isthmus corridor combines ports with a rail connection between coasts. The route needs reliable transfers and repeat shipper use to be commercially competitive. Distinguish individual shipments from regular service.",
+    "source": "https://www.jornada.com.mx/2026/07/10/estados/025n1est"
+  },
+  {
+    "id": "art-ma",
+    "why": "Marrakech and Lagos host fairs that connect regional artists with international audiences. The events can expand distribution for participating galleries. Watch repeat attendance and reported sales separately in each city.",
+    "source": "https://www.christies.com/en/events/1-54-contemporary-african-art-fair-marrakech/about"
+  },
+  {
+    "id": "moz-lng",
+    "why": "Mozambique LNG would convert offshore gas into export cargoes. Plant completion, security and feedgas supply all affect when shipments can begin. Watch financing and construction milestones separately.",
+    "source": "https://www.enr.com/articles/62538-20b-mozambique-lng-project-restarts-construction-after-four-year-security-halt"
+  },
+  {
+    "id": "gwadar",
+    "why": "Gwadar is a port in southwestern Pakistan tied to wider corridor plans. It needs dependable hinterland access and recurring freight to realize those plans. Track cargo and vessel calls alongside announcements.",
+    "source": "https://greenfdc.org/wp-content/uploads/2026/07/Nedopil-2026_China-BRI-Investment-Report-2026-H1.pdf"
+  },
+  {
+    "id": "panama",
+    "why": "The Río Indio project would create a reservoir supporting canal water supply. Water availability affects which ships can pass the canal and when. Track permitting, local agreements and reservoir construction.",
+    "source": "https://pancanal.com/rioindio/"
+  },
+  {
+    "id": "chancay",
+    "why": "Chancay adds a Pacific gateway with direct services to Asia. That can change which Peruvian ports receive ships and where importers store cargo. Compare sustained volumes with inland delivery times.",
+    "source": "https://seatrade-maritime.com/ports-logistics/chancay-port-container-volumes-surge-over-70-in-h1"
+  },
+  {
+    "id": "lima-metro2",
+    "why": "Line 2 adds underground rail across the Lima–Callao metropolitan area. Its benefit grows as more stations connect trips to existing services. Track openings and concession milestones.",
+    "source": "https://www.ositran.gob.pe/anterior/concesiones/"
+  },
+  {
+    "id": "nscr",
+    "why": "The North–South Commuter Railway adds rail capacity around Metro Manila. Passengers benefit most when the line connects smoothly with local transport. Watch operating segments and fares.",
+    "source": "https://gulfnews.com/world/asia/philippines/philippines-races-toward-2027-launch-of-north-south-commuter-railway-nscr-1.500693858"
+  },
+  {
+    "id": "art-gulf",
+    "why": "Dubai, Abu Dhabi and Doha have different fairs and cultural institutions. Each can attract new audiences, with local results depending on repeat activity. Compare participation across venues without treating it as regionwide turnover.",
+    "source": "https://www.artdubai.ae/wp-content/uploads/2025/11/Art-Dubai-2026_Exhibitors-Announced_Press-Release_ENG.pdf#page=1"
+  },
+  {
+    "id": "bud-bel",
+    "why": "The modernization covers several railway segments between the two capital cities. Each section has its own contract and readiness date. China Exim Bank financed parts of the Serbian works under separate agreements. Cross-border schedules and bottlenecks will determine end-to-end benefits.",
+    "source": "https://mgsi.gov.rs/en/projekti/hungarian-serbian-railways-project-reconstruction-and-modernization-belgrade-novi-sad"
+  },
+  {
+    "id": "art-sg",
+    "why": "ART SG gives regional and international galleries a common exhibition venue in Singapore. Repeat participation can show whether the event builds sustained buyer connections. Watch comparable results beyond opening attendance.",
+    "source": "https://artsg.com/press-item/the-fourth-edition-of-art-sg-is-now-open-22-01-26/"
+  },
+  {
+    "id": "tuas",
+    "why": "Singapore is consolidating container handling at Tuas in phases. The terminal's performance depends on berth openings and the shift of existing traffic. Compare terminal-level throughput with the planned mature capacity.",
+    "source": "https://www.mpa.gov.sg/maritime-singapore/port-of-the-future"
+  },
+  {
+    "id": "art-za",
+    "why": "South African auctions provide a public view of some collectible sales. Results at one auctioneer can be affected by lot mix and non-art items. Compare similar works across sales before drawing a market-wide conclusion.",
+    "source": "https://www.straussart.co.za/2026/strauss-co-total-art-sales-increase-26-in-2025"
+  },
+  {
+    "id": "art-kr",
+    "why": "Seoul brings local galleries and international exhibitors together for major art events. Recurring participation can expand the audience for works beyond individual fairs. Watch repeat buyers and comparable sales.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "gtx",
+    "why": "Korea's GTX program adds faster commuter routes serving the Seoul region. Time savings depend on open stations and connections with existing subways. Follow service on individual lines before judging the whole network.",
+    "source": "https://www.g2b.go.kr/pn/pnp/pnpe/UntyAtchFile/downloadFile.do?bidPbancNo=R26BK01759243&bidPbancOrd=000&fileSeq=5&fileType=&prcmBsneSeCd=03#page=48"
+  },
+  {
+    "id": "hambantota",
+    "why": "Hambantota operates under a long lease with a Chinese port operator as a major participant. Its traffic mix matters because vehicle handling and containers use different facilities. China Merchants Port invested in the port company. Follow volumes by cargo type and repeat services.",
+    "source": "https://www.hipg.lk/about-us/faqs"
+  },
+  {
+    "id": "port-city",
+    "why": "Colombo Port City adds reclaimed land for a services-oriented development. The special zone needs occupied buildings and businesses to generate recurring activity. Watch leases and completed public infrastructure.",
+    "source": "https://www.portcitycolombo.gov.lk/about-us"
+  },
+  {
+    "id": "art-ch",
+    "why": "Swiss fairs connect international buyers with established galleries. Art fair attendance can indicate reach while providing little direct evidence on prices. Track confirmed sales and the participating dealer mix.",
+    "source": "https://www.familywealthreport.com/article.php/US-Remained-Largest-Art-Market-In-2025-Art-Basel,-UBS-Report-2026-?id=207156"
+  },
+  {
+    "id": "tazara",
+    "why": "TAZARA signed a concession with China’s CCECC to revitalize the railway between Zambia and Tanzania. Renewed tracks and additional rolling stock could give inland shippers a more reliable route to the Indian Ocean. TAZARA reports that preparation is underway. Watch when rehabilitation starts and whether freight volumes grow.",
+    "source": "https://www.tazarasite.com/tazara-board-reviews-revitalisation-and-approves-plan-operational-recovery"
+  },
+  {
+    "id": "tz-sgr",
+    "why": "Tanzania's standard-gauge program builds rail inland from Dar es Salaam. Reliable freight service could change inland access to the port. Track route sections and actual freight traffic.",
+    "source": "https://www.trc.co.tz/uploads/publications/en1542907713-HOTUBA%20YA%20MAKAMU%20WA%20RAISI%20-%20KAMBI%20YA%20SGR%20SOGA.pdf#page=1"
+  }
+]
