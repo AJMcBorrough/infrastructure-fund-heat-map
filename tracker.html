@@ -131,7 +131,7 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 <summary>How to read this tab</summary>
 <p><b>Price</b> is the latest daily closing price in the currency the stock trades in (HKD for Hong Kong, INR for India, and so on).</p>
 <p><b>1M and 12M</b> are price returns over the last month and year, in that local currency. They leave out dividends, so for high-paying infrastructure and REIT names they understate what a holder actually earned.</p>
-<p><b>vs world</b> is the 12-month return minus the return of ACWI, an ETF that holds about 2,500 stocks worldwide. A positive number means it beat global stocks; the CFA curriculum calls this excess or active return.</p>
+<p><b>vs world</b> is the 12-month return minus the return of ACWI, an ETF that holds about 2,500 stocks worldwide. A positive number means it beat global stocks; this is called excess or active return.</p>
 <p><b>The chart</b> shows growth of 100: both lines start at 100 on the first day of the range, so you can compare the stock with global stocks at a glance.</p>
 <p><b>Where prices come from.</b> Your browser asks <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> directly, using your own free key (sign up at twelvedata.com, then paste the key above). The key is saved only in this browser and is never sent to this site. The free plan allows 8 names a minute and 800 a day, so the first load fills in over about five minutes; after that, prices are kept in this browser for 12 hours. The free plan covers US-listed stocks and ETFs; some names listed abroad (Hong Kong, India, Manila, Madrid, Mexico, Frankfurt) may need a paid plan and will say so. Twelve Data licenses the free plan for personal use, so each visitor uses their own key.</p>
 <p><b>Before buying anything:</b> an ETF like IGF or VNQ spreads your money over many companies, while a single stock like Equinix rides on one. Check the fund's fees (expense ratio) and remember that names listed abroad add currency risk. The list of names lives in <code>data/watchlist.json</code>; add or remove names there. Not investment advice.</p>
@@ -150,7 +150,7 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 <div class="tiles" id="ftiles"></div>
 <div class="grp" id="fstrat"><span>Strategy</span></div>
 <div class="scroll"><table class="stack" id="ftbl"></table></div>
-<p class="small muted">A final close is when a private fund stops taking new money. Size is total commitments from investors (LPs), which the manager then calls over several years. Raising above target is a sign investors want that strategy now. Secondaries funds buy existing stakes in other funds; see the Alternative Investments readings on the private fund life cycle.</p>
+<p class="small muted">A final close is when a private fund stops taking new money. Size is total commitments from investors (LPs), which the manager then calls over several years. Raising above target is a sign investors want that strategy now. Secondaries funds buy existing stakes in other funds.</p>
 </section>
 
 <section id="p-stages" role="tabpanel" aria-labelledby="t-stages" hidden>
@@ -161,7 +161,7 @@ details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointe
 </section>
 
 </div></main>
-<footer class="band" style="padding-top:0"><div class="wrap small muted" style="border-top:1px solid var(--line);padding-top:14px">Built by AJ McBorrough to follow real assets as a personal investor while studying for the CFA. Prices are delayed daily closes. Nothing here is investment advice.</div></footer>
+<footer class="band" style="padding-top:0"><div class="wrap small muted" style="border-top:1px solid var(--line);padding-top:14px">Built by AJ McBorrough to follow real assets as a personal investor. Prices are delayed daily closes. Nothing here is investment advice.</div></footer>
 
 <script>
 {
@@ -216,7 +216,7 @@ function renderDetail(){const it=selItem(),s=stats(prSel),b=stats(bench);if(!it)
  const rel=s&&b&&s.m12!=null&&b.m12!=null&&it.s!==bench?s.m12-b.m12:null;
  $('facts').innerHTML=s?`<div class="fact"><b class="${cls(s.m12)}">${pct(s.m12)}</b><span>12-month price return</span></div>`+(it.s!==bench?`<div class="fact"><b class="${cls(rel)}">${pp(rel)}</b><span>vs global stocks (ACWI)</span></div>`:'')+`<div class="fact"><b class="${cls(s.m1)}">${pct(s.m1)}</b><span>1-month price return</span></div>`:'';
  const links=(it.assets||[]).map(id=>{const a=ASSETS.find(x=>x.id===id);return`<a href="${globeLink(id)}">${esc(a?a.name:id)}</a>`}).join(', ');
- $('about').innerHTML=`<dt>What it is</dt><dd>${esc(it.what)}</dd><dt>Why it is on the list</dt><dd>${esc(it.why)}</dd><dt>CFA tie-in</dt><dd>${esc(it.cfa)}</dd>`+(links?`<dt>On the globe</dt><dd>${links}</dd>`:'');
+ $('about').innerHTML=`<dt>What it is</dt><dd>${esc(it.what)}</dd><dt>Why it is on the list</dt><dd>${esc(it.why)}</dd>`+(links?`<dt>On the globe</dt><dd>${links}</dd>`:'');
  draw()}
 const svg=$('chart');
 function draw(){if(tab!=='prices')return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const s=stats(prSel),b=prSel!==bench?stats(bench):null;
