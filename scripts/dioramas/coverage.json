@@ -5,14 +5,14 @@
   "file": "art/dioramas/angola.webp",
   "frame_km": 2168,
   "vertical_exaggeration": 32.6,
-  "model_unit_km": 162.6,
+  "model_unit_km": 325.2,
   "models": [
    {
     "id": "lobito",
     "kind": "rail",
     "notes": [
      "bearing from Lobito to Luau",
-     "section centred 81 km along the route from the record point to stay on land"
+     "section centred 163 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -31,13 +31,13 @@
   "file": "art/dioramas/australia.webp",
   "frame_km": 5501,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 412.6,
+  "model_unit_km": 825.1,
   "models": [
    {
     "id": "darwin",
     "kind": "port",
     "notes": [
-     "quay set on the mapped shore 20.6 km from the record point"
+     "quay set on the mapped shore 29.7 km from the record point"
     ]
    },
    {
@@ -50,7 +50,7 @@
     "kind": "rail",
     "notes": [
      "bearing from Cheltenham to Box Hill (SRL East)",
-     "section centred 70 km along the route from the record point to stay on land"
+     "section centred 74 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -86,7 +86,7 @@
   "file": "art/dioramas/austria.webp",
   "frame_km": 678,
   "vertical_exaggeration": 10.4,
-  "model_unit_km": 50.9,
+  "model_unit_km": 101.7,
   "models": [
    {
     "id": "brenner",
@@ -112,7 +112,7 @@
   "file": "art/dioramas/brazil.webp",
   "frame_km": 6168,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 462.6,
+  "model_unit_km": 925.3,
   "models": [
    {
     "id": "santos-tunnel",
@@ -120,7 +120,7 @@
     "notes": [
      "portal: gov.br/portos-e-aeroportos/pt-br/tunel-santos-guaruja",
      "bearing from Santos (Macuco) toward Guaruja (Vicente de Carvalho)",
-     "section centred 116 km along the route from the record point to stay on land"
+     "section centred 231 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -139,13 +139,13 @@
   "file": "art/dioramas/canada.webp",
   "frame_km": 7000,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 525.0,
+  "model_unit_km": 1050.0,
   "models": [
    {
     "id": "lng-canada",
     "kind": "lng",
     "notes": [
-     "moved 9.6 km inland to keep the footprint on mapped land"
+     "moved 38.5 km inland to keep the footprint on mapped land"
     ]
    },
    {
@@ -169,7 +169,7 @@
   "file": "art/dioramas/china.webp",
   "frame_km": 6160,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 462.0,
+  "model_unit_km": 924.0,
   "models": [
    {
     "id": "medog",
@@ -208,7 +208,7 @@
   "file": "art/dioramas/colombia.webp",
   "frame_km": 2839,
   "vertical_exaggeration": 34.5,
-  "model_unit_km": 213.0,
+  "model_unit_km": 425.9,
   "models": [
    {
     "id": "bogota-metro",
@@ -233,14 +233,14 @@
   "file": "art/dioramas/cote-divoire.webp",
   "frame_km": 1016,
   "vertical_exaggeration": 22.3,
-  "model_unit_km": 76.2,
+  "model_unit_km": 152.4,
   "models": [
    {
     "id": "abidjan-metro",
     "kind": "metro",
     "notes": [
      "bearing from Anyama to Port-Bouet (Line 1 end points)",
-     "section centred 15 km along the route from the record point to stay on land"
+     "section centred 38 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -259,7 +259,7 @@
   "file": "art/dioramas/denmark.webp",
   "frame_km": 554,
   "vertical_exaggeration": 16.5,
-  "model_unit_km": 41.5,
+  "model_unit_km": 83.0,
   "models": [
    {
     "id": "fehmarn",
@@ -286,7 +286,7 @@
   "file": "art/dioramas/egypt.webp",
   "frame_km": 1643,
   "vertical_exaggeration": 28.4,
-  "model_unit_km": 123.2,
+  "model_unit_km": 246.4,
   "models": [
    {
     "id": "egypt-cap",
@@ -309,7 +309,7 @@
   "file": "art/dioramas/ethiopia.webp",
   "frame_km": 1981,
   "vertical_exaggeration": 26.7,
-  "model_unit_km": 148.6,
+  "model_unit_km": 297.2,
   "models": [
    {
     "id": "gerd",
@@ -339,7 +339,7 @@
   "file": "art/dioramas/france.webp",
   "frame_km": 1512,
   "vertical_exaggeration": 27.2,
-  "model_unit_km": 113.4,
+  "model_unit_km": 226.8,
   "models": [
    {
     "id": "gpe",
@@ -426,7 +426,7 @@
   "file": "art/dioramas/germany.webp",
   "frame_km": 1244,
   "vertical_exaggeration": 24.7,
-  "model_unit_km": 93.3,
+  "model_unit_km": 186.6,
   "models": [],
   "report_only": [
    {
@@ -450,13 +450,13 @@
   "file": "art/dioramas/greece.webp",
   "frame_km": 1108,
   "vertical_exaggeration": 23.3,
-  "model_unit_km": 83.1,
+  "model_unit_km": 166.2,
   "models": [
    {
     "id": "piraeus",
     "kind": "port",
     "notes": [
-     "quay set on the mapped shore 4.2 km from the record point"
+     "quay set on the mapped shore 6.0 km from the record point"
     ]
    }
   ],
@@ -475,13 +475,13 @@
   "file": "art/dioramas/india.webp",
   "frame_km": 4698,
   "vertical_exaggeration": 38.5,
-  "model_unit_km": 352.3,
+  "model_unit_km": 704.7,
   "models": [
    {
     "id": "vizhinjam",
     "kind": "port",
     "notes": [
-     "quay set on the mapped shore 17.6 km from the record point"
+     "quay set on the mapped shore 25.4 km from the record point"
     ]
    },
    {
@@ -489,7 +489,7 @@
     "kind": "rail",
     "notes": [
      "bearing from Mumbai to Ahmedabad",
-     "section centred 141 km along the route from the record point to stay on land"
+     "section centred 35 km along the route from the record point to stay on land"
     ]
    },
    {
@@ -526,7 +526,7 @@
   "file": "art/dioramas/indonesia.webp",
   "frame_km": 5951,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 446.3,
+  "model_unit_km": 892.6,
   "models": [
    {
     "id": "nusantara",
@@ -537,7 +537,8 @@
     "id": "whoosh",
     "kind": "rail",
     "notes": [
-     "bearing from Jakarta to Bandung"
+     "bearing from Jakarta to Bandung",
+     "section centred 446 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -556,7 +557,7 @@
   "file": "art/dioramas/iraq.webp",
   "frame_km": 1320,
   "vertical_exaggeration": 25.4,
-  "model_unit_km": 99.0,
+  "model_unit_km": 198.0,
   "models": [
    {
     "id": "dev-road",
@@ -581,7 +582,7 @@
   "file": "art/dioramas/italy.webp",
   "frame_km": 1847,
   "vertical_exaggeration": 29.5,
-  "model_unit_km": 138.5,
+  "model_unit_km": 277.0,
   "models": [
    {
     "id": "lyon-turin",
@@ -607,7 +608,7 @@
   "file": "art/dioramas/japan.webp",
   "frame_km": 2533,
   "vertical_exaggeration": 35.2,
-  "model_unit_km": 189.9,
+  "model_unit_km": 379.9,
   "models": [
    {
     "id": "maglev",
@@ -819,7 +820,7 @@
   "file": "art/dioramas/kenya.webp",
   "frame_km": 1546,
   "vertical_exaggeration": 24.2,
-  "model_unit_km": 116.0,
+  "model_unit_km": 231.9,
   "models": [
    {
     "id": "sgr",
@@ -844,7 +845,7 @@
   "file": "art/dioramas/kuwait.webp",
   "frame_km": 249,
   "vertical_exaggeration": 11.0,
-  "model_unit_km": 18.7,
+  "model_unit_km": 37.4,
   "models": [
    {
     "id": "mubarak",
@@ -867,7 +868,7 @@
   "file": "art/dioramas/laos.webp",
   "frame_km": 1367,
   "vertical_exaggeration": 25.9,
-  "model_unit_km": 102.5,
+  "model_unit_km": 205.0,
   "models": [
    {
     "id": "laos-rail",
@@ -892,7 +893,7 @@
   "file": "art/dioramas/lithuania.webp",
   "frame_km": 429,
   "vertical_exaggeration": 14.5,
-  "model_unit_km": 32.2,
+  "model_unit_km": 64.4,
   "models": [
    {
     "id": "rail-baltica",
@@ -917,13 +918,13 @@
   "file": "art/dioramas/malaysia.webp",
   "frame_km": 2497,
   "vertical_exaggeration": 35.0,
-  "model_unit_km": 187.3,
+  "model_unit_km": 374.5,
   "models": [
    {
     "id": "forest-city",
     "kind": "towers",
     "notes": [
-     "moved 3.4 km inland to keep the footprint on mapped land"
+     "moved 13.7 km inland to keep the footprint on mapped land"
     ]
    },
    {
@@ -949,14 +950,14 @@
   "file": "art/dioramas/mexico.webp",
   "frame_km": 3779,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 283.4,
+  "model_unit_km": 566.9,
   "models": [
    {
     "id": "tren-maya",
     "kind": "rail",
     "notes": [
      "bearing from Merida to Cancun",
-     "section centred 14 km along the route from the record point to stay on land"
+     "section centred 28 km along the route from the record point to stay on land"
     ]
    },
    {
@@ -993,7 +994,7 @@
   "file": "art/dioramas/morocco.webp",
   "frame_km": 2293,
   "vertical_exaggeration": 33.5,
-  "model_unit_km": 172.0,
+  "model_unit_km": 343.9,
   "models": [],
   "report_only": [
    {
@@ -1012,13 +1013,13 @@
   "file": "art/dioramas/mozambique.webp",
   "frame_km": 2743,
   "vertical_exaggeration": 36.7,
-  "model_unit_km": 205.7,
+  "model_unit_km": 411.5,
   "models": [
    {
     "id": "moz-lng",
     "kind": "lng",
     "notes": [
-     "moved 41.5 km inland to keep the footprint on mapped land"
+     "moved 45.3 km inland to keep the footprint on mapped land"
     ]
    }
   ],
@@ -1037,7 +1038,7 @@
   "file": "art/dioramas/nigeria.webp",
   "frame_km": 1564,
   "vertical_exaggeration": 27.7,
-  "model_unit_km": 117.3,
+  "model_unit_km": 234.5,
   "models": [
    {
     "id": "lekki",
@@ -1049,7 +1050,7 @@
     "kind": "road",
     "notes": [
      "bearing from Lagos to Calabar",
-     "section centred 53 km along the route from the record point to stay on land"
+     "section centred 82 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -1079,7 +1080,7 @@
   "file": "art/dioramas/pakistan.webp",
   "frame_km": 2146,
   "vertical_exaggeration": 17.7,
-  "model_unit_km": 160.9,
+  "model_unit_km": 321.9,
   "models": [
    {
     "id": "gwadar",
@@ -1102,7 +1103,7 @@
   "file": "art/dioramas/panama.webp",
   "frame_km": 780,
   "vertical_exaggeration": 15.0,
-  "model_unit_km": 58.5,
+  "model_unit_km": 117.1,
   "models": [
    {
     "id": "panama",
@@ -1125,7 +1126,7 @@
   "file": "art/dioramas/peru.webp",
   "frame_km": 2919,
   "vertical_exaggeration": 26.5,
-  "model_unit_km": 218.9,
+  "model_unit_km": 437.8,
   "models": [
    {
     "id": "chancay",
@@ -1154,14 +1155,14 @@
   "file": "art/dioramas/philippines.webp",
   "frame_km": 2620,
   "vertical_exaggeration": 35.8,
-  "model_unit_km": 196.5,
+  "model_unit_km": 392.9,
   "models": [
    {
     "id": "nscr",
     "kind": "rail",
     "notes": [
      "bearing from Clark to Calamba",
-     "section centred 39 km along the route from the record point to stay on land"
+     "section centred 49 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -1180,7 +1181,7 @@
   "file": "art/dioramas/qatar.webp",
   "frame_km": 255,
   "vertical_exaggeration": 11.2,
-  "model_unit_km": 19.1,
+  "model_unit_km": 38.3,
   "models": [],
   "report_only": [
    {
@@ -1199,7 +1200,7 @@
   "file": "art/dioramas/saudi-arabia.webp",
   "frame_km": 2566,
   "vertical_exaggeration": 35.5,
-  "model_unit_km": 192.5,
+  "model_unit_km": 384.9,
   "models": [
    {
     "id": "ksia",
@@ -1211,9 +1212,7 @@
    {
     "id": "neom",
     "kind": "towers",
-    "notes": [
-     "moved 3.5 km inland to keep the footprint on mapped land"
-    ]
+    "notes": []
    }
   ],
   "report_only": [
@@ -1237,7 +1236,7 @@
   "file": "art/dioramas/serbia.webp",
   "frame_km": 628,
   "vertical_exaggeration": 17.5,
-  "model_unit_km": 47.1,
+  "model_unit_km": 94.2,
   "models": [
    {
     "id": "bud-bel",
@@ -1262,7 +1261,7 @@
   "file": "art/dioramas/singapore.webp",
   "frame_km": 55,
   "vertical_exaggeration": 5.2,
-  "model_unit_km": 4.2,
+  "model_unit_km": 8.3,
   "models": [
    {
     "id": "tuas",
@@ -1293,7 +1292,7 @@
   "file": "art/dioramas/south-africa.webp",
   "frame_km": 2019,
   "vertical_exaggeration": 31.5,
-  "model_unit_km": 151.5,
+  "model_unit_km": 302.9,
   "models": [],
   "report_only": [
    {
@@ -1323,7 +1322,7 @@
   "file": "art/dioramas/south-korea.webp",
   "frame_km": 863,
   "vertical_exaggeration": 20.6,
-  "model_unit_km": 64.7,
+  "model_unit_km": 129.5,
   "models": [
    {
     "id": "gtx",
@@ -1360,7 +1359,7 @@
   "file": "art/dioramas/sri-lanka.webp",
   "frame_km": 644,
   "vertical_exaggeration": 16.0,
-  "model_unit_km": 48.3,
+  "model_unit_km": 96.7,
   "models": [
    {
     "id": "hambantota",
@@ -1371,7 +1370,7 @@
     "id": "port-city",
     "kind": "towers",
     "notes": [
-     "moved 4.4 km inland to keep the footprint on mapped land"
+     "moved 8.0 km inland to keep the footprint on mapped land"
     ]
    }
   ],
@@ -1390,7 +1389,7 @@
   "file": "art/dioramas/switzerland.webp",
   "frame_km": 426,
   "vertical_exaggeration": 5.6,
-  "model_unit_km": 32.0,
+  "model_unit_km": 64.0,
   "models": [],
   "report_only": [
    {
@@ -1409,7 +1408,7 @@
   "file": "art/dioramas/tanzania.webp",
   "frame_km": 1710,
   "vertical_exaggeration": 28.9,
-  "model_unit_km": 128.2,
+  "model_unit_km": 256.5,
   "models": [
    {
     "id": "tazara",
@@ -1441,14 +1440,14 @@
   "file": "art/dioramas/united-arab-emirates.webp",
   "frame_km": 560,
   "vertical_exaggeration": 16.6,
-  "model_unit_km": 42.0,
+  "model_unit_km": 83.9,
   "models": [
    {
     "id": "al-maktoum",
     "kind": "airport",
     "notes": [
      "bearing from runway 12/30",
-     "moved 4.5 km inland to keep the footprint on mapped land"
+     "moved 7.7 km inland to keep the footprint on mapped land"
     ]
    }
   ],
@@ -1478,13 +1477,13 @@
   "file": "art/dioramas/united-kingdom.webp",
   "frame_km": 1740,
   "vertical_exaggeration": 29.2,
-  "model_unit_km": 130.5,
+  "model_unit_km": 261.0,
   "models": [
    {
     "id": "sizewell",
     "kind": "nuclear",
     "notes": [
-     "moved 21.5 km inland to keep the footprint on mapped land"
+     "moved 28.7 km inland to keep the footprint on mapped land"
     ]
    },
    {
@@ -1522,7 +1521,7 @@
   "file": "art/dioramas/united-states-of-america.webp",
   "frame_km": 5758,
   "vertical_exaggeration": 40.0,
-  "model_unit_km": 431.9,
+  "model_unit_km": 863.7,
   "models": [
    {
     "id": "stargate",
@@ -1545,7 +1544,8 @@
     "id": "brightline-w",
     "kind": "rail",
     "notes": [
-     "bearing from Las Vegas to Rancho Cucamonga"
+     "bearing from Las Vegas to Rancho Cucamonga",
+     "section centred 24 km along the route from the record point to stay on land"
     ]
    }
   ],
@@ -2416,14 +2416,14 @@
   "file": "art/dioramas/vietnam.webp",
   "frame_km": 2356,
   "vertical_exaggeration": 34.0,
-  "model_unit_km": 176.7,
+  "model_unit_km": 353.4,
   "models": [
    {
     "id": "long-thanh",
     "kind": "airport",
     "notes": [
      "bearing from runway 07/25",
-     "moved 11.2 km inland to keep the footprint on mapped land"
+     "moved 24.4 km inland to keep the footprint on mapped land"
     ]
    }
   ],

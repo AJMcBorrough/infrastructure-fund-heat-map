@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-06 (country scenes: more and larger infrastructure)
+- Country miniatures re-rendered with tracked projects twice as large (15% of the frame), with more detailed models: gantry cranes, container yards and ships at ports, twin runways, terminals and airliners at airports, trains on viaducts.
+- Added context infrastructure from Natural Earth: major highways and railways with trains and lorries, main ports and airports, and the largest cities as skylines. Terrain, elevation, greenery and framing are unchanged.
+
 ## 2026-12-06 (one-page write-ups)
 - New page `writeups.html` and file `data/writeups.json`: draft one-page notes for the four assets whose fund details are sourced (Stargate Abilene, Safe Harbor Marinas, JFK New Terminal One, Sizewell C). Facts and sources are pulled live from `data/assets.json` and the market price from `data/secondaries.json`; the JSON holds only the thesis, risks, questions and a learning verdict, for AJ to edit.
 - Asset cards with a write-up link to it from the Secondary angle box, and every page's nav links to the write-ups.

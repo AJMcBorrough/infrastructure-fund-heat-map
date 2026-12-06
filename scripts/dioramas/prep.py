@@ -32,7 +32,9 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 GEO = os.environ.get('GEO_DIR', '/tmp/geo')
 CACHE = os.environ.get('TILE_CACHE', '/tmp/tilecache')
 # model unit as a share of frame width: one size rule for every country's project models
-MODEL_UNIT = float(os.environ.get('MODEL_UNIT', '0.075'))
+MODEL_UNIT = float(os.environ.get('MODEL_UNIT', '0.15'))
+# framing keeps the 7.5% allowance AJ approved, so terrain and camera stay exactly as they are
+FRAME_UNIT = 0.075
 os.makedirs(CACHE, exist_ok=True)
 
 ELEV_DEG = 50.0          # camera elevation above the horizon
@@ -399,7 +401,7 @@ def main(name, outdir):
     pts = np.array([[x, y, 0.0] for x, y in pts])
     T, C, dist = fit_camera(pts, ELEV_DEG)
     # keep every project model (about 0.7 model units around its site) inside the frame too
-    u_est = 2 * dist * math.tan(HFOV / 2) * MODEL_UNIT
+    u_est = 2 * dist * math.tan(HFOV / 2) * FRAME_UNIT
     extra = []
     for a in assets:
         if model_kind(a)[0] and sel.buffer(0.35).contains(Point(a['lon'], a['lat'])):
@@ -610,7 +612,7 @@ def main(name, outdir):
     border = ring_list(selp, km_px * 2)
 
     # ---- infrastructure
-    u = S * MODEL_UNIT   # model unit: 7.5% of frame width, same rule in every country
+    u = S * MODEL_UNIT   # model unit: 15% of frame width, same rule in every country
     def land_at(x, y):
         ix = int((x - gx0) / km_px); iy = int((gy1 - y) / km_px)
         if 0 <= ix < TEX_W and 0 <= iy < TEX_H: return waterf[iy, ix] < 0.5
@@ -644,7 +646,9 @@ def main(name, outdir):
             return math.hypot(px - ax - t * vx, py - ay - t * vy)
         d = min(pt_seg(f[0], f[1], *g[:4]), pt_seg(f[2], f[3], *g[:4]), pt_seg(g[0], g[1], *f[:4]), pt_seg(g[2], g[3], *f[:4]))
         return d - (f[4] + g[4]) * 1.05
+    KIND_SCALE = {'port': 0.72, 'airport': 0.85}
     def try_place(a, kind, u, max_len=1.0):
+        u = u * KIND_SCALE.get(kind, 1.0)
         x, y = P.xy(a['lon'], a['lat'])
         m = {'id': a['id'], 'name': a['name'], 'kind': kind, 'x': x, 'y': y, 'rot': 0.0, 'notes': []}
         b = BEARINGS.get(a['id'])
@@ -694,7 +698,7 @@ def main(name, outdir):
             ix = int((m['x'] - gx0) / km_px); iy = int((gy1 - m['y']) / km_px)
             R = int(max(3, u * 0.9 / km_px))
             win = waterf[max(0, iy - R):iy + R + 1, max(0, ix - R):ix + R + 1]
-            yy, xx = np.mgrid[max(0, iy - R):iy + R + 1, max(0, ix - R):ix + R + 1]
+            yy, xx = np.mgrid[max(0, iy - R):max(0, iy - R) + win.shape[0], max(0, ix - R):max(0, ix - R) + win.shape[1]]
             wsum = (win > 0.5).sum()
             if wsum:
                 dx = ((xx - ix) * (win > 0.5)).sum() / wsum; dy = -((yy - iy) * (win > 0.5)).sum() / wsum
@@ -752,34 +756,152 @@ def main(name, outdir):
             return None, 'Too close to another modelled project at country scale; details in the report'
         return m, None
 
+    STEPS = (1.0, 0.85, 0.75, 0.65, 0.55, 0.45)
+    LINES = ('rail', 'road', 'metro', 'tunnel')
+    by_id = {a['id']: a for a in assets}
+    def fit_any(a, kind):
+        for f in STEPS:
+            for ml in ((1.0, 0.75, 0.5) if kind in LINES else (1.0,)):
+                m, _ = try_place(a, kind, u * f, ml)
+                if m: return m
+        return None
+    def make_room(a, kind):
+        for j in reversed(range(len(models))):
+            q = models[j]
+            if q['kind'] in ('port', 'airport'): continue
+            saved = placed.pop(j)
+            for f in STEPS:
+                for ml in ((1.0, 0.75, 0.5) if q['kind'] in LINES else (1.0,)):
+                    if u * f > q['u'] * 1.001 or (u * f >= q['u'] * 0.999 and ml >= q.get('len_frac', 1.0)): continue
+                    q2, _ = try_place(by_id[q['id']], q['kind'], u * f, ml)
+                    if not q2: continue
+                    placed.insert(j, footprint(q2))
+                    m = fit_any(a, kind)
+                    if m:
+                        models[j] = q2; return m
+                    placed.pop(j)
+            placed.insert(j, saved)
+        return None
     for a in order:
         kind, why = model_kind(a)
         if not kind:
             report_only.append({'id': a['id'], 'name': a['name'], 'why': why}); continue
         if not sel.buffer(0.35).contains(Point(a['lon'], a['lat'])):
             report_only.append({'id': a['id'], 'name': a['name'], 'why': 'Record coordinate falls outside the mapped country; not depicted until the coordinate is checked'}); continue
-        # one size rule: full model unit, stepping down to the old 5.5% only where neighbours or the coast leave no room
+        # one size rule: full model unit, stepping down (to about the earlier 7.5% size at most) only where neighbours or the coast leave no room
         m = None
-        for f in (1.0, 0.85, 0.733):
+        for f in STEPS:
             for ml in ((1.0, 0.75, 0.5) if kind in ('rail', 'road', 'metro', 'tunnel') else (1.0,)):
                 m, why_not = try_place(a, kind, u * f, ml)  # a line model may show a shorter section first
                 if m: break
             if m: break
+        if not m and why_not.startswith('Too close'):
+            # make room by drawing an earlier model smaller (or a line as a shorter section), rather than drop this one
+            m = make_room(a, kind)
         if not m:
             report_only.append({'id': a['id'], 'name': a['name'], 'why': why_not}); continue
         placed.append(footprint(m))
         models.append(m)
 
+    # ---- mapped context infrastructure (Natural Earth roads, railways, ports, airports), smaller and without rings
+    cities = city_clusters(P, sel, S, placed, seg_dist)
+    context_lines, context_models = context_infra(P, sel, S, u, try_place, footprint, placed, seg_dist)
+
     scene = dict(hmax=hmax, name=name, lon0=lon0, lat0=lat0, elev_deg=ELEV_DEG, hfov=HFOV, w=W_PX, h=H_PX,
                  target=T.tolist(), cam=C.tolist(), dist=dist, frame_km=S, exag=E, km_px=km_px,
                  grid=[gx0, gy0, gx1, gy1], tex=[TEX_W, TEX_H], unit=u, tree_r=tree_r, bld_r=bld_r,
                  border=border, models=models, report_only=report_only,
+                 context_lines=context_lines, context_models=context_models, cities=cities,
                  dropped_parts=[{'lon': round(p.representative_point().x, 2), 'lat': round(p.representative_point().y, 2),
                                  'km2': round(P.geom(p).area)} for p in dropped],
                  reclaimed_km2=round(reclaimed_km2, 1),
                  n_trees=int(len(tp)), n_buildings=int(len(bp)))
     json.dump(scene, open(f'{outdir}/scene.json', 'w'))
     print(' models', [(m['kind'], m['name']) for m in models], 'report-only', len(report_only), 'dropped parts', len(dropped), flush=True)
+
+def city_clusters(P, sel, S, placed, seg_dist):
+    """The largest cities (Natural Earth populated places) as miniature skylines, kept clear of project models."""
+    feats = json.load(open(f'{GEO}/ne_10m_populated_places_simple.geojson'))['features']
+    cand = []
+    for f in feats:
+        p = f['properties']
+        lon, lat = f['geometry']['coordinates'][:2]
+        if not sel.contains(Point(lon, lat)): continue
+        cand.append((p.get('pop_max') or 0, p.get('name'), lon, lat))
+    cand.sort(reverse=True)
+    out = []
+    for pop, nm, lon, lat in cand[:8]:
+        if len(out) >= 3 or pop < 300000: break
+        x, y = P.xy(lon, lat)
+        r = S * float(np.clip(0.03 * (pop / 1e7) ** 0.3, 0.016, 0.04))
+        disc = (x, y, x, y, r)
+        if any(seg_dist(disc, q) < 0 for q in placed): continue
+        placed.append(disc)
+        out.append({'name': nm, 'x': x, 'y': y, 'r': r, 'pop': int(pop)})
+    return out
+
+CTX_UNIT = 0.45   # context models are 45% of a tracked model's size
+
+def context_infra(P, sel, S, u, try_place, footprint, placed, seg_dist):
+    """Real roads, railways, ports and airports from Natural Earth 1:10m inside the selected country."""
+    from shapely.geometry import shape
+    tol = S * 0.0015
+    area = sel.buffer(0)
+    lines = []
+    for path, kind, ok, budget in (
+            (f'{GEO}/ne_10m_railroads.geojson', 'rail', lambda p: (p.get('scalerank') or 99) <= 8, 2.0),
+            (f'{GEO}/ne_10m_roads.geojson', 'road',
+             lambda p: p.get('type') in ('Major Highway', 'Beltway') or p.get('expressway') == 1, 2.5)):
+        cand = []
+        for f in json.load(open(path))['features']:
+            p = f['properties']
+            if not ok(p) or not f.get('geometry'): continue
+            g = shape(f['geometry'])
+            if not g.intersects(area): continue
+            g = g.intersection(area)
+            if g.is_empty: continue
+            pg = P.geom(g)
+            parts = getattr(pg, 'geoms', [pg])
+            for q in parts:
+                if q.geom_type == 'LineString' and q.length > 0:
+                    cand.append(((p.get('scalerank') or 99), q))
+        cand.sort(key=lambda c: c[0])
+        # most important ranks first; within the rank that crosses the budget, keep only its longest connected routes
+        from shapely.ops import linemerge
+        total, keep = 0.0, []
+        for r in sorted(set(c[0] for c in cand)):
+            grp = unary_union([q for rank, q in cand if rank == r])
+            grp = linemerge(grp) if grp.geom_type == 'MultiLineString' else grp
+            pieces = sorted([q for q in getattr(grp, 'geoms', [grp]) if q.geom_type == 'LineString' and q.length > S * 0.03],
+                            key=lambda q: -q.length)
+            full = total + sum(q.length for q in pieces) <= budget * S
+            for q in pieces:
+                if not full and total + q.length > budget * S: continue
+                total += q.length; keep.append(q)
+            if not full: break
+        if keep:
+            merged = unary_union(keep)
+            merged = linemerge(merged) if merged.geom_type == 'MultiLineString' else merged
+            for q in getattr(merged, 'geoms', [merged]):
+                if q.geom_type == 'LineString' and q.length > S * 0.004:
+                    lines.append({'kind': kind, 'xy': [[round(x, 2), round(y, 2)] for x, y in q.simplify(tol).coords]})
+    models = []
+    for path, kind, ok, cap in ((f'{GEO}/ne_10m_ports.geojson', 'port', lambda p: True, 4),
+                                (f'{GEO}/ne_10m_airports.geojson', 'airport', lambda p: 'major' in (p.get('type') or ''), 4)):
+        feats = [f for f in json.load(open(path))['features'] if ok(f['properties'])]
+        feats.sort(key=lambda f: f['properties'].get('scalerank') or 99)
+        n = 0
+        for f in feats:
+            if n >= cap: break
+            lon, lat = f['geometry']['coordinates'][:2]
+            if not area.buffer(0.05).contains(Point(lon, lat)): continue
+            a = {'id': f'ctx-{kind}-{n}-{lon:.2f}', 'name': f['properties'].get('name') or kind, 'lon': lon, 'lat': lat}
+            m, why = try_place(a, kind, u * CTX_UNIT)
+            if not m: continue
+            if kind == 'port' and (not m.get('ship_on_water') or m.get('water_share', 0) > 0.7): continue  # no big port on a small island
+            m['context'] = True
+            placed.append(footprint(m)); models.append(m); n += 1
+    return lines, models
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2])
