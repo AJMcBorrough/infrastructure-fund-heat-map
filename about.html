@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About the Real Assets Globe</title>
+<meta name="description" content="What the Real Assets Globe shows, where its data comes from, how figures are checked, and its limits. A learning project by AJ McBorrough.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* About page: same palette and type as the globe, tracker, estimator and write-ups. No libraries, no build step. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f7,#0b1317);--sea:light-dark(#dfeaee,#10222b);--ink:light-dark(#11201f,#e7eeee);--mute:light-dark(#52615e,#9fb0ae);
+--line:light-dark(#d5dddc,#24343a);--card:light-dark(#ffffff,#122127);--focus:#2c74c9;
+--hot:#e0502b;--mid:light-dark(#a9b4b1,#5b6c71);--cold:#2c74c9;--warn:light-dark(#8a5a00,#f3c66b);
+--lead-china:light-dark(#8b0000,#d9534f);--lead-us:light-dark(#0a2a8c,#7fb4ff);--lead-europe:light-dark(#5b0e91,#d2a0f5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px;margin-top:34px}h3{font-size:17px;margin-top:18px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0;font-size:17px}
+nav.top{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:14px}
+nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+a{color:light-dark(#1f5fa8,#8fc0f5)}a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.muted{color:var(--mute)}.small{font-size:13px}
+article{max-width:74ch}
+article p,article li{margin:8px 0}
+.notice{margin-top:22px;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;background:var(--card)}
+.notice b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px;margin-bottom:2px}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px;max-width:none}
+.pages a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none}
+.pages a:hover{border-color:var(--ink)}.pages b{display:block;font-family:Archivo,Inter,sans-serif;font-size:17px}.pages span{font-size:14px;color:var(--mute)}
+dl.key{display:grid;grid-template-columns:72px 1fr;gap:10px 12px;align-items:start;margin:12px 0}
+dl.key dt{display:flex;justify-content:center;padding-top:7px}dl.key dd{margin:0}
+.stat{font:700 22px/1.2 Archivo,sans-serif}
+.ramp{display:inline-flex;height:10px;width:64px;border-radius:5px;overflow:hidden}.ramp i{flex:1}
+.line{display:inline-block;width:34px;border-top:3px dashed}
+</style>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<nav class="top" aria-label="Pages"><a href="index.html">Globe</a><a href="tracker.html">Tracker</a><a href="estimator.html">Estimator</a><a href="writeups.html">Write-ups</a><a href="about.html" aria-current="page">About</a></nav>
+<h1>About this project</h1>
+<p class="lede">A map of where money is flowing into the world's biggest real assets, and why: transport and infrastructure, real estate and the art market, in every region, whoever is behind them. Built by AJ McBorrough to learn real assets and private markets from public information, one sourced figure at a time.</p>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+<article>
+<div class="notice" role="note"><b>Not investment advice</b>This is a personal learning project. Nothing on this site is a recommendation to buy, sell or hold any security, fund or asset. Heat labels, verdicts and price estimates are a student's judgment and simple models, they can be wrong or out of date, and some figures are still being checked.</div>
+
+<h2>What is on the site</h2>
+</article>
+<div class="pages">
+<a href="index.html"><b>Globe</b><span>A draggable, zoomable globe with one dot per major project, deal or market, colored hot to cold, and a card on what is happening, who owns it and the secondaries angle. Click a country for its report and a rendered miniature.</span></a>
+<a href="tracker.html"><b>Tracker</b><span>Listed real-asset stocks and ETFs with free delayed prices, a deals log, fund closes, project build stages and secondaries market data.</span></a>
+<a href="estimator.html"><b>Estimator</b><span>A teaching cash flow model that prices a stake in a private fund as a percent of NAV, next to what the secondaries market is paying.</span></a>
+<a href="writeups.html"><b>Write-ups</b><span>One-page notes on selected assets in the shape of an opportunity summary: thesis, owners and fund, risks, questions and a learning verdict.</span></a>
+</div>
+
+<article>
+<h2>How to read the globe</h2>
+<dl class="key">
+<dt><span class="ramp" aria-hidden="true"><i style="background:var(--cold)"></i><i style="background:var(--mid)"></i><i style="background:var(--hot)"></i></span></dt><dd><b>Heat.</b> Hot means momentum (money arriving, construction moving, rising traffic or prices); cold means stalls, write-downs or falling activity. For ports with comparable data, heat comes from IMF PortWatch vessel calls over matched 90-day windows. Everything else is a judgment from recent news, and each card says which.</dd>
+<dt><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--mid)"/></svg></dt><dd><b>Solid dot:</b> the size figure was confirmed on the linked source page.</dd>
+<dt><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.2" fill="var(--card)" stroke="var(--mute)" stroke-width="2"/></svg></dt><dd><b>Ringed dot:</b> not yet verified. The figure comes from a lead and is on the research list. Use the <i>Figures: Checked only</i> filter to hide these.</dd>
+<dt><span class="line" style="border-color:var(--lead-us)" aria-hidden="true"></span></dt><dd><b>Funding lines</b> appear when you pick a lead under <i>Int’l Development Led By</i>: from Washington DC for the US (navy), Beijing for China (dark red) and Brussels for Europe (purple). The start points are symbols for each side, not the actual source of each deal.</dd>
+</dl>
+<p id="stats" class="muted">Loading the current count of checked figures…</p>
+
+<h2>Where the data comes from</h2>
+<p>Every figure is from a free public source, and every checked figure links to the page that states it. No paid databases are used.</p>
+<ul>
+<li><b>Projects and owners:</b> company, fund manager and government releases (for example port authorities, transport ministries and project companies), and free-to-read trade and news coverage such as ENR, Seatrade Maritime and regional papers.</li>
+<li><b>Chinese-led overseas projects:</b> <a href="https://china.aiddata.org/">AidData's Chinese development finance data</a> and the <a href="https://greenfdc.org/">Green Finance &amp; Development Center</a> Belt and Road reports.</li>
+<li><b>Port traffic:</b> <a href="https://portwatch.imf.org/">IMF PortWatch</a> estimated vessel calls.</li>
+<li><b>Secondaries market:</b> Jefferies' free Global Secondary Market Reviews for volume and pricing as a percent of NAV.</li>
+<li><b>Art market:</b> free public summaries of the Art Basel and UBS Art Market reports.</li>
+<li><b>Prices:</b> <a href="https://twelvedata.com/">Twelve Data</a>'s free plan, loaded in your own browser with your own free key. No prices are stored on the site.</li>
+<li><b>Maps and scenes:</b> country outlines and terrain from <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain); the country miniatures are rendered from Natural Earth data in Blender.</li>
+</ul>
+
+<h2>How figures are checked</h2>
+<ul>
+<li>A figure is marked checked only after someone opens a page that states it. Owners and fund details carry their own checked flag.</li>
+<li>Nothing is invented. If a figure, owner or fund cannot be confirmed, it stays blank or is labelled <i>to verify</i>.</li>
+<li>A research run checks sources and updates the data every Saturday, and every change is logged in the <a href="https://github.com/ajmcborrough/infrastructure-fund-heat-map/blob/main/CHANGELOG.md">changelog</a>.</li>
+</ul>
+
+<h2>Limits</h2>
+<ul>
+<li>The list is the biggest or most talked-about assets in each region and sector, not a complete census.</li>
+<li>Heat is a simple hot, neutral or cold label, not a model. Sizes are stated in the source's own terms (total cost, financing raised or deal value), so they are not always comparable.</li>
+<li>Estimator defaults are round teaching numbers, not sourced assumptions, and the write-ups are drafts for learning.</li>
+<li>Data can lag the news by up to a week.</li>
+</ul>
+
+<h2>How it was built</h2>
+<p>A static site with no build step: plain HTML, CSS and JavaScript, the globe drawn with <a href="https://d3js.org/">d3</a>, data in JSON files, hosted free on GitHub Pages. AJ designed the project and directed the research, with AI tools (Claude and ChatGPT) helping write code and gather sources. AJ reviews and approves every change. The code and data are open on <a href="https://github.com/ajmcborrough/infrastructure-fund-heat-map">GitHub</a>.</p>
+</article>
+</div></main>
+
+<footer class="band" style="padding-top:0"><div class="wrap small muted" style="border-top:1px solid var(--line);padding-top:14px">Built by AJ McBorrough as a learning project. Nothing here is investment advice.</div></footer>
+<script>
+fetch('data/assets.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+ const a=d.assets||[],v=a.filter(x=>x.verified).length,o=a.filter(x=>x.owners_verified).length;
+ document.getElementById('stats').textContent=`As of ${d.as_of||'the latest update'}: ${a.length} assets tracked, ${v} size figures checked against a source (${Math.round(100*v/Math.max(1,a.length))}%), ${o} with checked owners.`;
+}).catch(()=>{document.getElementById('stats').textContent=''});
+</script>
+</body>
+</html>
