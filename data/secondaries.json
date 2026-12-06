@@ -1,0 +1,22 @@
+{
+ "as_of": "2026-12-06",
+ "note": "Secondaries tab for tracker.html. All figures from Jefferies' free Global Secondary Market Reviews, so methods match across periods. usd_bn is US$ billions. Pricing is the average high bid for LP portfolios as a percent of NAV. derived=true means the figure is worked out from two stated figures (for example full year minus first half), not stated directly. Free public sources only; never invent a figure.",
+ "volume": [
+  {"period": "H1 2024", "total": 68, "lp_led": 40, "gp_led": 28, "derived": ["lp_led"], "source": "https://jefferies.com/wp-content/uploads/sites/4/2025/02/Jefferies-Global-Secondary-Market-Review-January-2025.pdf"},
+  {"period": "H2 2024", "total": 94, "lp_led": 47, "gp_led": 47, "derived": ["lp_led"], "source": "https://jefferies.com/wp-content/uploads/sites/4/2025/02/Jefferies-Global-Secondary-Market-Review-January-2025.pdf"},
+  {"period": "H1 2025", "total": 103, "lp_led": 56, "gp_led": 47, "derived": [], "source": "https://www.jefferies.com/wp-content/uploads/sites/4/2025/08/Jefferies-Global-Secondary-Market-Review-July-2025.pdf"},
+  {"period": "H2 2025", "total": 137, "lp_led": 69, "gp_led": 68, "derived": ["total", "lp_led", "gp_led"], "source": "https://www.jefferies.com/insights/the-big-picture/2025-global-secondary-market-review-another-record-breaking-year/"},
+  {"period": "H1 2026", "total": 118, "lp_led": 56, "gp_led": 62, "derived": [], "source": "https://www.jefferies.com/wp-content/uploads/sites/4/2026/07/Jefferies-Global-Secondary-Market-Review-July-2026.pdf"}
+ ],
+ "cv_share_of_gp_led": [
+  {"period": "FY 2024", "pct": 84, "source": "https://jefferies.com/wp-content/uploads/sites/4/2025/02/Jefferies-Global-Secondary-Market-Review-January-2025.pdf"},
+  {"period": "H1 2025", "pct": 87, "source": "https://www.jefferies.com/wp-content/uploads/sites/4/2025/08/Jefferies-Global-Secondary-Market-Review-July-2025.pdf"},
+  {"period": "H1 2026", "pct": 89, "source": "https://www.jefferies.com/wp-content/uploads/sites/4/2026/07/Jefferies-Global-Secondary-Market-Review-July-2026.pdf"}
+ ],
+ "pricing": [
+  {"period": "End 2024", "all": 89, "buyout": 94, "venture": 75, "credit": 91, "real_estate": 72, "infrastructure": null, "source": "https://jefferies.com/wp-content/uploads/sites/4/2025/02/Jefferies-Global-Secondary-Market-Review-January-2025.pdf"},
+  {"period": "Mid 2025", "all": 90, "buyout": 94, "venture": 78, "credit": 92, "real_estate": 71, "infrastructure": null, "source": "https://www.jefferies.com/wp-content/uploads/sites/4/2025/08/Jefferies-Global-Secondary-Market-Review-July-2025.pdf"},
+  {"period": "End 2025", "all": 87, "buyout": 92, "venture": 78, "credit": 91, "real_estate": 70, "infrastructure": null, "source": "https://www.jefferies.com/insights/the-big-picture/2025-global-secondary-market-review-another-record-breaking-year/"},
+  {"period": "Mid 2026", "all": 87, "buyout": 91, "venture": 79, "credit": 89, "real_estate": 68, "infrastructure": 91, "source": "https://www.jefferies.com/wp-content/uploads/sites/4/2026/07/Jefferies-Global-Secondary-Market-Review-July-2026.pdf"}
+ ]
+}
