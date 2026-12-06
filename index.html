@@ -22,6 +22,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap
 h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px}h3{font-size:18px}
 .band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+nav.top{display:flex;gap:6px;margin-bottom:14px;font-size:14px}nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .controls{display:flex;flex-direction:column;gap:10px;margin:18px 0 14px}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.grp>span{font-size:13px;color:var(--mute);width:118px;line-height:1.25}
 button{font:500 14px Inter,sans-serif;color:var(--ink)}
@@ -91,6 +92,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 </head>
 <body>
 <header class="band" style="padding-bottom:0"><div class="wrap">
+<nav class="top" aria-label="Pages"><a href="index.html" aria-current="page">Globe</a><a href="tracker.html">Tracker</a></nav>
 <h1>Where the world's biggest real assets are heating up</h1>
 <p class="lede">The largest transport and infrastructure projects, real estate and art markets in every region, whoever is behind them. Drag to spin the globe, scroll or pinch to zoom, and click a dot for the why.</p>
 <p class="small muted" id="asof"></p>
@@ -147,6 +149,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const heatCol=h=>h==='hot'?'var(--hot)':h==='cold'?'var(--cold)':'var(--mid)';
 const shade=v=>v==null?'var(--land)':v>=.6?'var(--hot)':v>=.2?'var(--warm)':v>-.2?'var(--mid)':v>-.6?'var(--cool)':'var(--cold)';
+let countryCards=new Map();
 let assets=[],world=null,cat='all',led='all',secOnly=false,sel=null;
 if(!window.d3){$('#status').textContent='The globe library could not load. Check your connection and reload.';}
 else init();
@@ -155,6 +158,8 @@ async function init(){
  try{
   const [w,a]=await Promise.all([fetch('data/countries.json').then(r=>{if(!r.ok)throw new Error('countries '+r.status);return r.json()}),fetch('data/assets.json').then(r=>{if(!r.ok)throw new Error('assets '+r.status);return r.json()})]);
   const leads=await fetch('data/leads.json').then(r=>r.ok?r.json():{leads:{}}).catch(()=>({leads:{}}));
+  const cardData=await fetch('data/country-cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+  countryCards=new Map(cardData.map(card=>[card.country,card]));
   world=w;
   if(!world.features.some(f=>f.properties.name==='Singapore'))world.features.push(singaporeSceneBoundary);
   assets=(a.assets||[]).filter(x=>isFinite(+x.lon)&&isFinite(+x.lat));
@@ -163,6 +168,8 @@ async function init(){
   $('#status').remove();
  }catch(e){$('#status').textContent='Could not load the data: '+e.message;return}
  setupControls();setupGlobe();renderAll();
+ const fromHash=()=>{const m=/^#asset=(.+)$/.exec(location.hash);if(m&&assets.some(a=>a.id===decodeURIComponent(m[1]))){pickId(decodeURIComponent(m[1]));$('#globe').scrollIntoView({block:'center'})}};
+ fromHash();addEventListener('hashchange',fromHash);
  const picker=$('#country-picker');
  for(const name of [...new Set([...world.features.map(f=>f.properties.name),...assets.map(a=>a.country)])].sort()) picker.add(new Option(name,name));
  picker.onchange=()=>{
@@ -421,7 +428,7 @@ function renderMappedTerrain(name,records,container){
   if(diorama.report.length){const r=document.createElement('span');r.textContent=`In the report only: ${diorama.report.join(', ')}. `;caption.append(r)}
   if(diorama.inset){const i=document.createElement('span');i.textContent=`The corner inset is a close-up of ${diorama.inset}. `;caption.append(i)}
   const c=document.createElement('span');c.className='muted';
-  c.append('Models are enlarged to about 5% of the frame so they read at country scale. Borders and coastline: ');
+  c.append('Models are enlarged to about 7.5% of the frame and ringed in amber so they read at country scale. Borders and coastline: ');
   const ne=document.createElement('a');ne.href='https://www.naturalearthdata.com/';ne.textContent='Natural Earth';
   const el=document.createElement('a');el.href='https://registry.opendata.aws/terrain-tiles/';el.textContent='Terrain Tiles';
   const wc=document.createElement('a');wc.href='https://esa-worldcover.org/';wc.textContent='ESA WorldCover 2021 and Sentinel-2 composite (contains modified Copernicus Sentinel data)';
@@ -452,11 +459,14 @@ function openCountryDetail(name){
 }
 function countryReport(w,name){
  const records=assets.filter(a=>a.country===name);
+ const card=countryCards.get(name);
+ const cardSource=safeUrl(card?.source);
+ const summary=card?`<dl><dt>What’s happening</dt><dd>${esc(card.what)}</dd><dt>Who’s behind it</dt><dd>${esc(card.who)}</dd><dt>Why it matters</dt><dd>${esc(card.why)}</dd><dt>What to watch</dt><dd>${esc(card.watch)}</dd></dl>${cardSource?`<p class="small"><a href="${esc(cardSource)}" target="_blank" rel="noopener">Country briefing source</a></p>`:""}`:"";
  const secondary=records.filter(a=>a.sec).length;
  const categories=d3.rollups(records,items=>items.length,a=>CATNAME[a.cat]);
  const breakdown=categories.map(([label,count])=>`${esc(label)} ${count}`).join(' · ');
  const items=records.map(a=>`<details><summary>${esc(a.name)} <small>${esc(a.sub)} · ${esc(a.stage)}</small></summary>${itemCard(a)}</details>`).join('');
- w.innerHTML=`<h3>${esc(name)} investment report</h3><p>${records.length} tracked assets · ${secondary} flagged for secondaries</p><p class="small muted">${breakdown}</p>${items||'<p>Coverage pending for this country.</p>'}`;
+ w.innerHTML=`<h3>${esc(name)} investment report</h3><p>${records.length} tracked assets · ${secondary} flagged for secondaries</p><p class="small muted">${breakdown}</p>${summary}${items||'<p>Coverage pending for this country.</p>'}`;
 }
 function drawWhy(){
  const w=$('#why'),v=visible();

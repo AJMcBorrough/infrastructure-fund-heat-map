@@ -8,6 +8,7 @@ Built by AJ McBorrough as a learning project on real assets. All data comes from
 
 It is a static site with no build step.
 
+- Prices on the tracker need a free [Twelve Data](https://twelvedata.com/pricing) key, pasted on the page. It stays in the visitor's browser.
 - Open it locally: `python3 -m http.server` in this folder, then visit http://localhost:8000 (opening `index.html` straight from disk will not load the data files).
 - Publish it: GitHub Pages from the `main` branch, root folder. Pages on a private repository needs a paid GitHub plan; on the free plan, make the repository public first.
 
@@ -20,6 +21,10 @@ It is a static site with no build step.
 | `data/countries.json` | Country outlines (Natural Earth 1:110m via world-atlas). Do not edit |
 | `scripts/make_assets.py` | The one-time seed script that built the first version of `assets.json`. Do not rerun it: it would overwrite later edits |
 | `scripts/topo2geo.py` | Converts world-atlas TopoJSON to `countries.json` |
+| `tracker.html` | The tracker: listed prices, deals log, fund closes, project stages (stages read `data/assets.json`) |
+| `data/watchlist.json` | Names on the prices tab, with Twelve Data symbols and links to globe assets |
+| `data/deals.json` | Deals log: date, buyer, seller, value, status (Announced, Pending, Closed, Stalled), source |
+| `data/fund_closes.json` | Fund final closes: manager, size, target, strategy, focus, source |
 | `CHANGELOG.md` | Dated log of data changes |
 | `AGENTS.md` | Rules for AI tools (Claude, ChatGPT/Codex) working in this repo |
 

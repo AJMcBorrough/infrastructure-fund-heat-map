@@ -1,6 +1,6 @@
 {
  "Angola": "Outline includes Cabinda at top left. Lobito rail section runs inland from the coast at Lobito.",
- "Australia": "Mainland, Tasmania and nearby islands; Macquarie Island left out of frame. Darwin quay on the mapped shore, Snowy 2.0 in the Snowy Mountains, Suburban Rail Loop section north-east of Melbourne.",
+ "Australia": "Mainland, Tasmania and nearby islands; Macquarie Island left out of frame. Darwin quay on the mapped shore, Snowy 2.0 in the Snowy Mountains, Suburban Rail Loop section north-east of Melbourne, drawn at 85% size and as a shorter section so it does not crowd Snowy 2.0.",
  "Austria": "Landlocked: neighbouring land continues on every side. Brenner Base Tunnel shown as its north portal at Innsbruck (Sill gorge); the short approach section climbs steep, exaggerated terrain, so the train reads almost upright in the close-up.",
  "Brazil": "Whole country framed; Fernando de Noronha visible. Santos-Guaruja tunnel shown as a portal section at Santos.",
  "Canada": "Arctic islands, Great Lakes and neighbouring Alaska and Greenland agree with the mapped view. LNG Canada at Kitimat; Gordie Howe bridge at Windsor.",
@@ -42,6 +42,6 @@
  "Tanzania": "Lakes Victoria, Tanganyika and Malawi and Zanzibar match. TAZARA and SGR sections.",
  "United Arab Emirates": "Gulf coast, islands and the Musandam (Oman) area match. Al Maktoum airport south-west of Dubai; Dubai High Speed Rail is too close at country scale and stays in the report.",
  "United Kingdom": "Great Britain, Northern Ireland and Shetland match. Sizewell C on the Suffolk coast; HS2 section at Birmingham.",
- "United States of America": "Lower 48 states framed; Alaska and Hawaii are left out of frame (listed). Stargate data center at Abilene, Hudson Yards towers in New York, California HSR and Brightline West sections. JFK Terminal One stays in the report because the airport model cannot sit on Long Island at this scale; the Hudson tunnel is too close to Hudson Yards.",
+ "United States of America": "Lower 48 states framed; Alaska and Hawaii are left out of frame (listed). Stargate data center at Abilene, Hudson Yards towers in New York, California HSR and Brightline West sections (Brightline West at 85% size and a shorter section, so the two rings stay apart). JFK Terminal One stays in the report because the airport model cannot sit on Long Island at this scale; the Hudson tunnel is too close to Hudson Yards.",
  "Vietnam": "Coast, Mekong delta and Hainan match. Long Thanh airport east of Ho Chi Minh City. The high-speed rail record's coordinate (106.0, 16.5) falls in Laos, so it is not depicted until the coordinate is checked."
 }

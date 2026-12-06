@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real Assets Tracker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE: the same graphics-desk briefing as the globe, calm and exact, for a beginner analyst
+   IDEA: the globe's ledger: the prices, deals, fund raises and build stages behind its colors
+   PICTURE: one price line against global stocks, with the watchlist beside it
+   COLOUR and TYPE: the globe's quiet palette; green up, red down; Archivo + Inter
+   LAYOUT: modest title, four tabs, each tab a table with one picture */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7f7,#0b1317);--sea:light-dark(#dfeaee,#10222b);--ink:light-dark(#11201f,#e7eeee);--mute:light-dark(#52615e,#9fb0ae);
+--line:light-dark(#d5dddc,#24343a);--card:light-dark(#ffffff,#122127);--focus:#2c74c9;
+--up:light-dark(#0a7a3d,#3ccf7a);--dn:light-dark(#c4200f,#ff6b5a);--bench:light-dark(#8a9693,#6f8187);
+--hot:#e0502b;--cold:#2c74c9;--mid:light-dark(#a9b4b1,#5b6c71);
+--s-infra:light-dark(#1f6f8b,#5fb3d1);--s-re:light-dark(#a35a12,#e7a25c);--s-sec:light-dark(#5b3fa6,#b39cf0);--s-isec:light-dark(#2b7d5b,#6fcf9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,42px)}h2{font-size:22px}h3{font-size:18px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:72ch;margin:10px 0 0}
+nav.top{display:flex;gap:6px;margin-bottom:14px;font-size:14px}
+nav.top a{padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+nav.top a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button{font:500 14px Inter,sans-serif;color:var(--ink)}
+.chip{min-height:36px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip[aria-pressed=true],.chip[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,tr:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 4px}
+.tabs .chip{min-height:44px;padding:8px 16px;font-size:15px}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0}.grp>span{font-size:13px;color:var(--mute);width:70px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.muted{color:var(--mute)}.small{font-size:13px}
+a{color:light-dark(#1f5fa8,#8fc0f5)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px;color:var(--mute);margin:6px 0 14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--mid);color:var(--ink)}
+.keybar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}.keyrow{display:flex;gap:6px;flex-wrap:wrap}.keyrow input{font:15px Inter,sans-serif;min-height:36px;border:1px solid var(--line);border-radius:18px;padding:0 14px;background:var(--card);color:var(--ink);width:15em}
+#pmsg{margin:0 0 10px;min-height:1em}
+.pill.live{background:var(--up);color:light-dark(#fff,#0b1317)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:500;text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:bottom}
+th.num{text-align:right}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+/* prices */
+.pgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:20px;align-items:start}
+#ptbl tbody tr{cursor:pointer}#ptbl tbody tr:hover{background:var(--sea)}
+#ptbl tr.sel{box-shadow:inset 3px 0 0 var(--ink);background:var(--sea)}
+#ptbl tr.gh td{font-size:13px;color:var(--mute);font-weight:600;padding-top:16px;cursor:default;background:none;box-shadow:none}
+#ptbl .tk{font-weight:600}#ptbl .nm{font-size:13px;color:var(--mute);max-width:24ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ptbl td.sp{width:72px;padding-inline:4px}#ptbl td.sp svg{display:block;width:72px;height:24px}
+.detail{position:sticky;top:12px}
+.readout{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.readout .sym{font:700 clamp(26px,3.4vw,36px)/1.1 Archivo,sans-serif}
+.readout .px{font:600 clamp(22px,3vw,30px)/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.readout .nm{flex-basis:100%;color:var(--mute);font-size:15px}
+.ranges{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap;align-items:center}
+.ranges .rchg{margin-left:auto;font-size:14px;color:var(--mute)}
+.fig{position:relative;height:280px}.fig>svg{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+.tip{min-height:1.5em;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:4px}
+.key i{display:inline-block;width:18px;height:0;border-top:2.5px solid;vertical-align:4px;margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0 4px}
+.fact{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.fact b{display:block;font:600 18px/1.2 Archivo,sans-serif;font-variant-numeric:tabular-nums}.fact span{font-size:12px;color:var(--mute)}
+.detail dl{margin:8px 0 0}.detail dt{font-size:13px;color:var(--mute);margin-top:10px}.detail dd{margin:2px 0 0}
+details.learn{margin-top:22px;max-width:80ch}details.learn summary{cursor:pointer;font-weight:600;min-height:32px}details.learn p,details.learn li{color:var(--mute)}
+/* deals and funds */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}.tile b{display:block;font:700 26px/1.15 Archivo,sans-serif}.tile span{font-size:13px;color:var(--mute)}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.st-Closed{background:light-dark(#d8eee2,#173a2a);color:var(--up)}.st-Pending,.st-Announced{background:light-dark(#fdf0d5,#3a2f14);color:light-dark(#8a5a00,#f3c66b)}.st-Stalled{background:light-dark(#fbe0da,#3d1c17);color:var(--dn)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.bar{display:block;height:10px;border-radius:3px;margin-top:6px}
+/* stages */
+.board{display:grid;grid-template-columns:repeat(5,minmax(200px,1fr));gap:12px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--sea);border-radius:12px;padding:10px;min-height:120px}
+.col h3{font-size:15px;display:flex;justify-content:space-between;gap:8px;margin:2px 2px 4px}.col p.small{margin:0 2px 8px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;font-size:14px}
+.pc b{display:block;font-weight:600;line-height:1.3}.pc .muted{font-size:13px}
+.pc a{font-size:13px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.empty{color:var(--mute);padding:30px 0;text-align:center}
+@media(max-width:960px){.pgrid{grid-template-columns:minmax(0,1fr)}.detail{position:static;order:-1}}
+@media(max-width:600px){.grp>span{width:100%}table{font-size:13px}.hide-s{display:none}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}
+ #ptbl .nm{max-width:14ch}#ptbl td,#ptbl th{padding:8px 5px}.fig{height:220px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').tHead?.rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band" style="padding-bottom:0"><div class="wrap">
+<nav class="top" aria-label="Pages"><a href="index.html">Globe</a><a href="tracker.html" aria-current="page">Tracker</a></nav>
+<h1>Real assets tracker</h1>
+<p class="lede">My personal investing watchlist for real assets: listed stocks and ETFs I can actually buy, plus the deals, fund raises and project stages behind the globe's colors. Everything comes from free public sources, with a link for each figure.</p>
+<div class="tabs" role="tablist" aria-label="Tracker sections">
+<button class="chip" role="tab" id="t-prices" aria-controls="p-prices" data-tab="prices">Listed prices</button>
+<button class="chip" role="tab" id="t-deals" aria-controls="p-deals" data-tab="deals">Deals log</button>
+<button class="chip" role="tab" id="t-funds" aria-controls="p-funds" data-tab="funds">Fund closes</button>
+<button class="chip" role="tab" id="t-stages" aria-controls="p-stages" data-tab="stages">Project stages</button>
+</div>
+</div></header>
+
+<main class="band" style="padding-top:8px"><div class="wrap">
+
+<section id="p-prices" role="tabpanel" aria-labelledby="t-prices" hidden>
+<div class="keybar">
+<div class="status" id="pstatus">Loading…</div>
+<form class="keyrow" id="keyForm"><input id="key" type="password" placeholder="Twelve Data API key" autocomplete="off" aria-label="Twelve Data API key"><button type="submit" class="chip">Save key</button><button type="button" class="chip" id="refresh">Refresh</button></form>
+</div>
+<p class="small muted" id="pmsg" aria-live="polite"></p>
+<div class="pgrid">
+<div class="scroll"><table id="ptbl"></table></div>
+<aside class="card detail" id="pdetail" aria-live="polite">
+<div class="readout" id="readout"></div>
+<div class="ranges" id="ranges"></div>
+<div class="fig"><svg id="chart" role="img" aria-label="Price chart compared with global stocks"></svg></div>
+<div class="tip" id="tip"></div>
+<div class="key" id="key"></div>
+<div class="facts" id="facts"></div>
+<dl id="about"></dl>
+</aside>
+</div>
+<details class="learn">
+<summary>How to read this tab</summary>
+<p><b>Price</b> is the latest daily closing price in the currency the stock trades in (HKD for Hong Kong, INR for India, and so on).</p>
+<p><b>1M and 12M</b> are price returns over the last month and year, in that local currency. They leave out dividends, so for high-paying infrastructure and REIT names they understate what a holder actually earned.</p>
+<p><b>vs world</b> is the 12-month return minus the return of ACWI, an ETF that holds about 2,500 stocks worldwide. A positive number means it beat global stocks; the CFA curriculum calls this excess or active return.</p>
+<p><b>The chart</b> shows growth of 100: both lines start at 100 on the first day of the range, so you can compare the stock with global stocks at a glance.</p>
+<p><b>Where prices come from.</b> Your browser asks <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> directly, using your own free key (sign up at twelvedata.com, then paste the key above). The key is saved only in this browser and is never sent to this site. The free plan allows 8 names a minute and 800 a day, so the first load fills in over about five minutes; after that, prices are kept in this browser for 12 hours. The free plan covers US-listed stocks and ETFs; some names listed abroad (Hong Kong, India, Manila, Madrid, Mexico, Frankfurt) may need a paid plan and will say so. Twelve Data licenses the free plan for personal use, so each visitor uses their own key.</p>
+<p><b>Before buying anything:</b> an ETF like IGF or VNQ spreads your money over many companies, while a single stock like Equinix rides on one. Check the fund's fees (expense ratio) and remember that names listed abroad add currency risk. The list of names lives in <code>data/watchlist.json</code>; add or remove names there. Not investment advice.</p>
+</details>
+</section>
+
+<section id="p-deals" role="tabpanel" aria-labelledby="t-deals" hidden>
+<div class="tiles" id="dtiles"></div>
+<div class="grp" id="dstatus"><span>Status</span></div>
+<div class="grp" id="dsector"><span>Sector</span></div>
+<div class="scroll"><table class="stack" id="dtbl"></table></div>
+<p class="small muted" id="dnote"></p>
+</section>
+
+<section id="p-funds" role="tabpanel" aria-labelledby="t-funds" hidden>
+<div class="tiles" id="ftiles"></div>
+<div class="grp" id="fstrat"><span>Strategy</span></div>
+<div class="scroll"><table class="stack" id="ftbl"></table></div>
+<p class="small muted">A final close is when a private fund stops taking new money. Size is total commitments from investors (LPs), which the manager then calls over several years. Raising above target is a sign investors want that strategy now. Secondaries funds buy existing stakes in other funds; see the Alternative Investments readings on the private fund life cycle.</p>
+</section>
+
+<section id="p-stages" role="tabpanel" aria-labelledby="t-stages" hidden>
+<p class="lede" style="margin-top:0">Every project on the globe, sorted by how far along it is. Click "See on globe" to fly to it and read the why.</p>
+<div class="grp" id="scat"><span>Asset</span></div>
+<div class="board" id="board"></div>
+<p class="small muted" id="snote"></p>
+</section>
+
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap small muted" style="border-top:1px solid var(--line);padding-top:14px">Built by AJ McBorrough to follow real assets as a personal investor while studying for the CFA. Prices are delayed daily closes. Nothing here is investment advice.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//.test(u||'')?u:'';
+const fmt=(n,d=2)=>n==null||!isFinite(n)?'–':n.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=(n,d=1)=>n==null||!isFinite(n)?'–':(n>0?'+':n<0?'−':'')+fmt(Math.abs(n),d)+'%';
+const pp=n=>n==null||!isFinite(n)?'–':(n>0?'+':n<0?'−':'')+fmt(Math.abs(n),1)+' pts';
+const cls=n=>n>0?'up':n<0?'dn':'';
+const bn=n=>n==null?'–':'$'+(n>=10?fmt(n,1):fmt(n,2).replace(/0$/,''))+'bn';
+const dateTxt=s=>{if(!s)return'';const p=s.split('-');const d=new Date(+p[0],(+p[1]||1)-1,+p[2]||1);return d.toLocaleDateString(undefined,p.length===1?{year:'numeric'}:p.length===2?{month:'short',year:'numeric'}:{day:'numeric',month:'short',year:'numeric'})};
+const globeLink=id=>`index.html#asset=${encodeURIComponent(id)}`;
+const getJSON=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+
+/* ---------- tabs ---------- */
+const TABS=['prices','deals','funds','stages'];
+let tab='prices',prSel=null;
+function readHash(){const h=decodeURIComponent(location.hash.slice(1)).split('/');if(TABS.includes(h[0]))tab=h[0];if(h[0]==='prices'&&h[1])prSel=h[1]}
+function showTab(t,push){tab=t;for(const k of TABS){$('p-'+k).hidden=k!==t;$('t-'+k).setAttribute('aria-selected',k===t);$('t-'+k).tabIndex=k===t?0:-1}
+ if(push)history.replaceState(null,'','#'+t+(t==='prices'&&prSel?'/'+prSel:''));if(t==='prices')draw()}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab,true)});
+document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const i=(TABS.indexOf(tab)+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;showTab(TABS[i],true);$('t-'+TABS[i]).focus()});
+
+/* ---------- prices ---------- */
+const RANGES=[['1M',1],['3M',3],['6M',6],['1Y',12]];
+const store={get(k,d){try{const v=localStorage.getItem('rat.'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('rat.'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('rat.'+k)}catch(e){}}};
+const TTL=12*36e5;
+let WL=null,bench='ACWI',range='1Y',items=[],pts=[],key=store.get('key',''),cache=store.get('prices',{}),loading=false,timer=null,lastErr='';
+function backDate(last,months){const d=new Date(last+'T12:00:00');d.setMonth(d.getMonth()-months);return d.toISOString().slice(0,10)}
+function closeOn(v,date){let r=null;for(const x of v){if(x[0]<=date)r=x;else break}return r||v[0]}
+function retOver(v,months){if(!v||v.length<2)return null;const l=v[v.length-1],b=closeOn(v,backDate(l[0],months));if(months===12&&(new Date(l[0])-new Date(v[0][0]))/864e5<350)return null;return(l[1]/b[1]-1)*100}
+function stats(s){const d=cache[s];const v=d?.v;if(!v||v.length<2)return null;
+ const l=v[v.length-1],p=v[v.length-2];
+ return{v,cur:d.cur||'',last:l[1],date:l[0],day:(l[1]/p[1]-1)*100,m1:retOver(v,1),m12:retOver(v,12),ex:d.ex||''}}
+function noData(it){const e=cache[it.s]?.err;if(e)return e;if(!key)return'Add a free key above';return loading?'Loading…':'No price yet'}
+function spark(v){const w=v.slice(-66).map(x=>x[1]),mn=Math.min(...w),mx=Math.max(...w),r=mx-mn||1;
+ const p=w.map((y,i)=>(i/(w.length-1)*72).toFixed(1)+','+(22-(y-mn)/r*20).toFixed(1)).join(' ');
+ return`<svg viewBox="0 0 72 24" aria-hidden="true"><polyline points="${p}" fill="none" stroke="${w[w.length-1]>=w[0]?'var(--up)':'var(--dn)'}" stroke-width="1.5"/></svg>`}
+function renderTable(){const b=stats(bench);let h='<thead><tr><th>Name</th><th class="num">Price</th><th class="num">Today</th><th class="num hide-s">1M</th><th class="num">12M</th><th class="num hide-s">vs world</th><th class="hide-s">3 months</th></tr></thead><tbody>';
+ for(const g of WL.groups){h+=`<tr class="gh"><td colspan="7">${esc(g.g)}</td></tr>`;
+  for(const it of g.items){const s=stats(it.s),rel=s&&b&&s.m12!=null&&b.m12!=null&&it.s!==bench?s.m12-b.m12:null;
+   h+=`<tr tabindex="0" data-s="${esc(it.s)}" class="${it.s===prSel?'sel':''}" aria-selected="${it.s===prSel}"><td><div class="tk">${esc(it.s)}</div><div class="nm" title="${esc(it.n)}">${esc(it.n)}</div></td>`+
+   (s?`<td class="num">${fmt(s.last)} <span class="small muted">${esc(s.cur)}</span></td><td class="num ${cls(s.day)}">${pct(s.day)}</td><td class="num hide-s ${cls(s.m1)}">${pct(s.m1)}</td><td class="num ${cls(s.m12)}">${pct(s.m12)}</td><td class="num hide-s ${cls(rel)}">${it.s===bench?'<span class="small muted">benchmark</span>':pp(rel)}</td><td class="sp hide-s">${spark(s.v)}</td>`
+   :`<td class="small muted" colspan="6">${esc(noData(it))}</td>`)+'</tr>'}}
+ $('ptbl').innerHTML=h+'</tbody>'}
+function selItem(){return items.find(x=>x.s===prSel)}
+function renderDetail(){const it=selItem(),s=stats(prSel),b=stats(bench);if(!it)return;
+ $('readout').innerHTML=`<span class="sym">${esc(it.s)}</span><span class="px">${s?fmt(s.last)+' <span class="small muted">'+esc(s.cur)+'</span>':'–'}</span>${s?`<span class="${cls(s.day)}">${pct(s.day,2)} today</span>`:''}<span class="nm">${esc(it.n)}${s?' · '+esc(s.ex)+' · last price '+esc(dateTxt(s.date)):''}</span>`;
+ let rc='';if(s){const m=RANGES.find(r=>r[0]===range)[1],r1=retOver(s.v,m),r2=it.s!==bench&&b?retOver(b.v,m):null;rc=`<span class="rchg">${range}: <b class="${cls(r1)}">${pct(r1)}</b>${r2!=null?` · world <b class="${cls(r2)}">${pct(r2)}</b>`:''}</span>`}
+ $('ranges').innerHTML=RANGES.map(([r])=>`<button type="button" class="chip" data-r="${r}" aria-pressed="${r===range}">${r}</button>`).join('')+rc;
+ const rel=s&&b&&s.m12!=null&&b.m12!=null&&it.s!==bench?s.m12-b.m12:null;
+ $('facts').innerHTML=s?`<div class="fact"><b class="${cls(s.m12)}">${pct(s.m12)}</b><span>12-month price return</span></div>`+(it.s!==bench?`<div class="fact"><b class="${cls(rel)}">${pp(rel)}</b><span>vs global stocks (ACWI)</span></div>`:'')+`<div class="fact"><b class="${cls(s.m1)}">${pct(s.m1)}</b><span>1-month price return</span></div>`:'';
+ const links=(it.assets||[]).map(id=>{const a=ASSETS.find(x=>x.id===id);return`<a href="${globeLink(id)}">${esc(a?a.name:id)}</a>`}).join(', ');
+ $('about').innerHTML=`<dt>What it is</dt><dd>${esc(it.what)}</dd><dt>Why it is on the list</dt><dd>${esc(it.why)}</dd><dt>CFA tie-in</dt><dd>${esc(it.cfa)}</dd>`+(links?`<dt>On the globe</dt><dd>${links}</dd>`:'');
+ draw()}
+const svg=$('chart');
+function draw(){if(tab!=='prices')return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const s=stats(prSel),b=prSel!==bench?stats(bench):null;
+ if(!s){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mute)" font-size="15">${esc(noData(selItem()||{}))}</text>`;pts=[];$('key').innerHTML='';return}
+ const m=RANGES.find(r=>r[0]===range)[1],start=backDate(s.v[s.v.length-1][0],m),w=s.v.filter(x=>x[0]>=start),base=closeOn(s.v,start)[1];
+ const ser=w.map(x=>[x[0],x[1]/base*100,x[1]]);let bser=[];
+ if(b){const bb=closeOn(b.v,start)[1];bser=b.v.filter(x=>x[0]>=start).map(x=>[x[0],x[1]/bb*100])}
+ const all=ser.map(x=>x[1]).concat(bser.map(x=>x[1]));let mn=Math.min(...all),mx=Math.max(...all);const pad=(mx-mn)*.08||1;mn-=pad;mx+=pad;
+ const L=6,R=W<520?40:48,T=10,B=26,t0=new Date(ser[0][0]).getTime(),t1=new Date(ser[ser.length-1][0]).getTime()||t0+1;
+ const X=d=>L+(new Date(d).getTime()-t0)/((t1-t0)||1)*(W-L-R),Y=y=>T+(1-(y-mn)/(mx-mn))*(H-T-B);
+ pts=ser.map(x=>({x:X(x[0]),y:Y(x[1]),d:x}));
+ let g='';const tk=4;for(let i=0;i<=tk;i++){const y=mn+(mx-mn)*i/tk;g+=`<line x1="${L}" x2="${W-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)"/><text x="${W-R+6}" y="${Y(y)+4}" font-size="12" fill="var(--mute)">${fmt(y,0)}</text>`}
+ const n=W<520?3:5;for(let i=0;i<=n;i++){const t=new Date(t0+(t1-t0)*i/n);g+=`<text x="${L+(W-L-R)*i/n}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="${i===0?'start':i===n?'end':'middle'}">${esc(t.toLocaleDateString(undefined,{month:'short',day:m<=3?'numeric':undefined,year:m>=12&&(i===0||i===n)?'2-digit':undefined}))}</text>`}
+ const path=a=>a.map((x,i)=>(i?'L':'M')+X(x[0]).toFixed(1)+' '+Y(x[1]).toFixed(1)).join('');
+ const up=ser[ser.length-1][1]>=100,col=up?'var(--up)':'var(--dn)';
+ svg.innerHTML=g+`<line x1="${L}" x2="${W-R}" y1="${Y(100)}" y2="${Y(100)}" stroke="var(--mute)" stroke-dasharray="2 3" opacity=".6"/>`+(bser.length?`<path d="${path(bser)}" fill="none" stroke="var(--bench)" stroke-width="1.6" stroke-dasharray="5 3"/>`:'')+`<path d="${path(ser)}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><g id="cross" style="display:none"><line id="cx" y1="${T}" y2="${H-B}" stroke="var(--ink)" opacity=".5"/><circle id="cd" r="4.5" fill="${col}" stroke="var(--card)" stroke-width="1.5"/></g>`;
+ $('key').innerHTML=`<span><i style="border-color:${col}"></i>${esc(prSel)}, growth of 100</span>`+(bser.length?`<span><i style="border-color:var(--bench);border-top-style:dashed"></i>ACWI, global stocks</span>`:'');
+ $('tip').textContent='Move over the chart to read a day.'}
+new ResizeObserver(draw).observe(svg);
+function hover(e){if(!pts.length)return;const r=svg.getBoundingClientRect(),x=e.clientX-r.left;let p=pts[0];for(const q of pts)if(Math.abs(q.x-x)<Math.abs(p.x-x))p=q;
+ const c=svg.querySelector('#cross');if(!c)return;c.style.display='';for(const a of['x1','x2'])svg.querySelector('#cx').setAttribute(a,p.x);svg.querySelector('#cd').setAttribute('cx',p.x);svg.querySelector('#cd').setAttribute('cy',p.y);
+ $('tip').textContent=`${new Date(p.d[0]+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})} · ${fmt(p.d[2])} ${stats(prSel)?.cur||''} · ${fmt(p.d[1],1)} on the growth-of-100 scale`}
+svg.addEventListener('pointermove',hover);svg.addEventListener('pointerleave',()=>{const c=svg.querySelector('#cross');if(c)c.style.display='none';$('tip').textContent='Move over the chart to read a day.'});
+$('ranges').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){range=b.dataset.r;renderDetail()}});
+function pick(s){prSel=s;renderTable();renderDetail();if(tab==='prices')history.replaceState(null,'','#prices/'+encodeURIComponent(s))}
+$('ptbl').addEventListener('click',e=>{const r=e.target.closest('tr[data-s]');if(r){pick(r.dataset.s);if(matchMedia('(max-width:960px)').matches)$('pdetail').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('ptbl').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const r=e.target.closest('tr[data-s]');if(r){e.preventDefault();pick(r.dataset.s);$('ptbl').querySelector(`tr[data-s="${CSS.escape(r.dataset.s)}"]`)?.focus()}}});
+function renderStatus(){const el=$('pstatus'),have=items.filter(it=>stats(it.s)).length;
+ if(!key){el.innerHTML=`<span class="pill">No key yet</span><span>Paste a free <a href="https://twelvedata.com/pricing" rel="noopener" target="_blank">Twelve Data</a> key to load prices. It stays in this browser.</span>`;return}
+ const t=Math.max(0,...Object.values(cache).map(c=>c.t||0));
+ el.innerHTML=`<span class="pill ${have?'live':''}">${have?'Live':'Waiting'}</span><span>${have} of ${items.length} names priced${t?', fetched '+esc(new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}. Daily closes from Twelve Data.</span>`}
+function tdUrl(syms){return'https://api.twelvedata.com/time_series?interval=1day&outputsize=270&order=asc&symbol='+encodeURIComponent(syms.join(','))+'&apikey='+encodeURIComponent(key)}
+async function fetchBatch(batch){const r=await fetch(tdUrl(batch.map(it=>it.td)));const j=await r.json();
+ if(j.status==='error'&&(j.code===401||j.code===403||j.code===429||batch.length===1&&j.code!==400&&j.code!==404))throw Object.assign(new Error(j.message||'Request refused'),{code:j.code});
+ for(const it of batch){const d=batch.length===1?j:j[it.td];
+  if(d&&d.status==='ok'&&Array.isArray(d.values)&&d.values.length)cache[it.s]={t:Date.now(),cur:d.meta?.currency||'',ex:d.meta?.exchange||'',v:d.values.map(x=>[String(x.datetime).slice(0,10),+x.close]).filter(x=>isFinite(x[1]))};
+  else{const m=d?.message||'No data returned';cache[it.s]={t:Date.now(),err:/plan|upgrade|grow|pro\b|available starting/i.test(m)?'Not on the free plan':'No data: '+m.slice(0,80)}}}
+ store.set('prices',cache)}
+async function loadPrices(force){clearTimeout(timer);renderStatus();if(!key){renderTable();renderDetail();return}
+ const need=items.filter(it=>force||!cache[it.s]||Date.now()-cache[it.s].t>TTL);
+ const first=need.filter(it=>it.s===bench||it.s===prSel),rest=need.filter(it=>!first.includes(it)).sort((a,b)=>(a.intl?1:0)-(b.intl?1:0));
+ const q=[...first,...rest];if(!q.length){$('pmsg').textContent='';renderTable();renderDetail();return}
+ loading=true;renderTable();renderDetail();
+ try{await fetchBatch(q.slice(0,8));lastErr=''}
+ catch(e){loading=false;lastErr=e instanceof TypeError?'Could not reach Twelve Data. Check your connection, or this viewer may block outside data.':e.code===429?'Twelve Data rate limit reached; trying again in a minute.':'Twelve Data said: '+e.message;
+  $('pmsg').textContent=lastErr;renderStatus();renderTable();renderDetail();if(e.code===429)timer=setTimeout(()=>loadPrices(false),61e3);return}
+ const left=q.length-8;loading=left>0;
+ $('pmsg').textContent=left>0?`The free plan allows 8 names a minute: ${left} more will load in about a minute${left>8?', then the rest after that':''}. Leave this tab open.`:'';
+ renderStatus();renderTable();renderDetail();if(left>0)timer=setTimeout(()=>loadPrices(false),61e3)}
+$('key').value=key?'••••••••':'';
+$('key').addEventListener('focus',e=>{if(e.target.value.startsWith('•'))e.target.value=''});
+$('keyForm').addEventListener('submit',e=>{e.preventDefault();const v=$('key').value.trim();if(v&&!v.startsWith('•')){key=v;store.set('key',key);cache={};store.set('prices',cache);$('key').value='••••••••'}loadPrices(false)});
+$('refresh').addEventListener('click',()=>loadPrices(true));
+
+/* ---------- deals ---------- */
+let DEALS=[],dSt='All',dSec='All';
+const STATUSES=['All','Closed','Pending','Announced','Stalled'];
+function chips(el,label,vals,cur,key){el.innerHTML=`<span>${label}</span>`+vals.map(v=>`<button class="chip" data-${key}="${esc(v)}" aria-pressed="${v===cur}">${esc(v)}</button>`).join('')}
+function renderDeals(){const secs=['All',...new Set(DEALS.map(d=>d.sector))];
+ chips($('dstatus'),'Status',STATUSES.filter(s=>s==='All'||DEALS.some(d=>d.status===s)),dSt,'st');chips($('dsector'),'Sector',secs,dSec,'sec');
+ const v=DEALS.filter(d=>(dSt==='All'||d.status===dSt)&&(dSec==='All'||d.sector===dSec)).sort((a,b)=>b.date.localeCompare(a.date));
+ const tot=v.reduce((a,d)=>a+(d.usd_bn||0),0),open=v.filter(d=>d.status!=='Closed').length;
+ $('dtiles').innerHTML=`<div class="tile"><b>${v.length}</b><span>deals shown</span></div><div class="tile"><b>${bn(tot)}</b><span>disclosed value, US$</span></div><div class="tile"><b>${open}</b><span>not yet closed</span></div>`;
+ $('dtbl').innerHTML='<thead><tr><th>Date</th><th>Deal</th><th>Buyer</th><th>Seller</th><th class="num">Value</th><th>Status</th><th>Source</th></tr></thead><tbody>'+v.map(d=>`<tr><td class="small" style="white-space:nowrap">${esc(dateTxt(d.date))}</td><td><b>${esc(d.name)}</b><div class="small muted">${esc(d.sector)} · ${esc(d.sub)} · ${esc(d.country==='United States of America'?'United States':d.country)}</div>${(d.assets||[]).map(id=>`<a class="small" href="${globeLink(id)}">See on globe</a>`).join(' ')}</td><td class="small">${esc(d.buyer)}</td><td class="small">${esc(d.seller)||'<span class="muted">Not on source page</span>'}</td><td class="num"><b>${d.usd_bn==null&&d.value_short?esc(d.value_short):bn(d.usd_bn)}</b><div class="small muted" style="white-space:normal;max-width:22ch;margin-left:auto">${esc(d.value_text)}</div></td><td><span class="st st-${esc(d.status)}">${esc(d.status)}</span>${d.next?`<div class="small muted">${esc(d.next)}</div>`:''}</td><td class="small">${safeUrl(d.source)?`<a href="${esc(d.source)}" rel="noopener" target="_blank">Link</a>`:''}</td></tr>`).join('')+'</tbody>';
+ if(!v.length)$('dtbl').innerHTML='<tbody><tr><td class="empty">No deals match these filters.</td></tr></tbody>'}
+$('dstatus').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){dSt=b.dataset.st;renderDeals()}});
+$('dsector').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(b){dSec=b.dataset.sec;renderDeals()}});
+
+/* ---------- funds ---------- */
+let FUNDS=[],fSt='All';
+const SCOL={'Infrastructure':'var(--s-infra)','Real estate':'var(--s-re)','Secondaries':'var(--s-sec)','Infrastructure secondaries':'var(--s-isec)'};
+function renderFunds(){chips($('fstrat'),'Strategy',['All',...new Set(FUNDS.map(f=>f.strategy))],fSt,'fs');
+ const v=FUNDS.filter(f=>fSt==='All'||f.strategy===fSt).sort((a,b)=>b.date.localeCompare(a.date)),mx=Math.max(...FUNDS.map(f=>f.usd_bn||0));
+ const tot=v.reduce((a,f)=>a+(f.usd_bn||0),0),over=v.filter(f=>f.target_bn&&f.usd_bn>f.target_bn);
+ $('ftiles').innerHTML=`<div class="tile"><b>${bn(tot)}</b><span>raised by the ${v.length} funds shown</span></div><div class="tile"><b>${bn(Math.max(0,...v.map(f=>f.usd_bn||0)))}</b><span>largest single fund</span></div><div class="tile"><b>${over.length} of ${v.filter(f=>f.target_bn).length}</b><span>with a public target closed above it</span></div>`;
+ $('ftbl').innerHTML='<thead><tr><th>Closed</th><th>Fund</th><th>Strategy</th><th>Focus</th><th>Size</th><th>Source</th></tr></thead><tbody>'+v.map(f=>`<tr><td class="small" style="white-space:nowrap">${esc(dateTxt(f.date))}</td><td><b>${esc(f.fund)}</b><div class="small muted">${esc(f.manager)}</div></td><td class="small"><span class="sw" style="background:${SCOL[f.strategy]||'var(--mid)'}"></span>${esc(f.strategy)}</td><td class="small">${esc(f.focus)}</td><td style="min-width:150px"><b>${bn(f.usd_bn)}</b><span class="bar" style="width:${(f.usd_bn||0)/mx*100}%;background:${SCOL[f.strategy]||'var(--mid)'}" aria-hidden="true"></span><div class="small muted">${esc(f.size_text)}</div></td><td class="small">${safeUrl(f.source)?`<a href="${esc(f.source)}" rel="noopener" target="_blank">Link</a>`:''}</td></tr>`).join('')+'</tbody>'}
+$('fstrat').addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b){fSt=b.dataset.fs;renderFunds()}});
+
+/* ---------- stages ---------- */
+let ASSETS=[],sCat='all';
+const CATS=[['all','All'],['infra','Infrastructure & Transportation'],['re','Real Estate']];
+const COLS=[['plan','Planning and financing','Approved, being designed or raising money'],['build','Under construction','Money committed, being built'],['open','Opening','Partly open or opening this year'],['run','Operating','Up and running, earning revenue'],['trouble','In trouble','Stalled, halted, slowed or restructuring']];
+function bucket(st){const s=(st||'').toLowerCase();
+ if(/stall|troubl|halt|liquidat|empty|slowed|disput/.test(s))return'trouble';
+ if(/^planning|financing/.test(s))return'plan';
+ if(/nearly complete|under construction/.test(s))return'build';
+ if(/partly|opening/.test(s))return'open';
+ if(/operating|expanding|acquired/.test(s))return'run';return null}
+const heatCol=h=>h==='hot'?'var(--hot)':h==='cold'?'var(--cold)':'var(--mid)';
+function renderStages(){chips($('scat'),'Asset',CATS.map(c=>c[1]),CATS.find(c=>c[0]===sCat)[1],'cat');
+ const v=ASSETS.filter(a=>a.cat!=='art'&&(sCat==='all'||a.cat===sCat)),by={};let skip=0;
+ for(const a of v){const b=bucket(a.stage);if(!b){skip++;continue}(by[b]=by[b]||[]).push(a)}
+ $('board').innerHTML=COLS.map(([k,t,sub])=>{const l=(by[k]||[]).sort((a,b)=>(b.usd_bn||0)-(a.usd_bn||0)||a.name.localeCompare(b.name));
+  return`<div class="col"><h3><span>${esc(t)}</span><span class="muted">${l.length}</span></h3><p class="small muted">${esc(sub)}</p>`+l.map(a=>`<div class="pc"><b><span class="dot" style="background:${heatCol(a.heat)}" title="${esc(a.heat)}"></span>${esc(a.name)}</b><div class="muted">${esc(a.country==='United States of America'?'United States':a.country)} · ${esc(a.sub)}${a.usd_bn?' · '+bn(a.usd_bn):''}</div><div class="muted">Stage: ${esc(a.stage)}</div><a href="${globeLink(a.id)}">See on globe</a></div>`).join('')+'</div>'}).join('');
+ $('snote').textContent=`Dot color is the globe's heat: red hot, grey neutral, blue cold. Stages come from data/assets.json, updated by the weekly research run. ${skip?skip+' whole markets (such as a city housing market) have no build stage and stay on the globe only. ':''}Art markets are on the globe too.`}
+$('scat').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){sCat=CATS.find(c=>c[1]===b.dataset.cat)[0];renderStages()}});
+
+/* ---------- load ---------- */
+readHash();showTab(tab,false);
+(async()=>{
+ const [wl,deals,funds,assets]=await Promise.all(['data/watchlist.json','data/deals.json','data/fund_closes.json','data/assets.json'].map(u=>getJSON(u).catch(e=>{console.error(e);return null})));
+ WL=wl||{groups:[]};bench=WL.benchmark||'ACWI';items=WL.groups.flatMap(g=>g.items);if(!items.some(x=>x.s===prSel))prSel=items[0]?.s||null;
+ ASSETS=assets?.assets||[];DEALS=deals?.deals||[];FUNDS=funds?.funds||[];
+ $('dnote').textContent=deals?`Deals log as of ${dateTxt(deals.as_of)}. Values are as each source states them; "bn" is billions of US dollars unless noted.`:'The deals file could not be loaded.';
+ renderTable();renderDetail();renderDeals();renderFunds();renderStages();
+ loadPrices(false);
+})();
+addEventListener('hashchange',()=>{readHash();showTab(tab,false);if(prSel&&items.length)pick(prSel)});
+}
+</script>
+</body>
+</html>
