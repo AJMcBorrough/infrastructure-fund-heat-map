@@ -457,7 +457,7 @@ function renderMappedTerrain(name,records,container){
   if(diorama.report.length){const r=document.createElement('span');r.textContent=`In the report only: ${diorama.report.join(', ')}. `;caption.append(r)}
   if(diorama.inset){const i=document.createElement('span');i.textContent=`The corner inset is a close-up of ${diorama.inset}. `;caption.append(i)}
   const c=document.createElement('span');c.className='muted';
-  c.append('Models are enlarged to about 7.5% of the frame and ringed in amber so they read at country scale. Borders and coastline: ');
+  c.append('Tracked projects are ringed in amber and enlarged to about 15% of the frame so they read at country scale. The smaller highways, railways, main ports, airports and largest cities around them are drawn from map data for context. Borders, coastline, roads, railways, ports, airports and cities: ');
   const ne=document.createElement('a');ne.href='https://www.naturalearthdata.com/';ne.textContent='Natural Earth';
   const el=document.createElement('a');el.href='https://registry.opendata.aws/terrain-tiles/';el.textContent='Terrain Tiles';
   const wc=document.createElement('a');wc.href='https://esa-worldcover.org/';wc.textContent='ESA WorldCover 2021 and Sentinel-2 composite (contains modified Copernicus Sentinel data)';
