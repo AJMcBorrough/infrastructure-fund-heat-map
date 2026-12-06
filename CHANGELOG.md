@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06 (remaining source checks)
+- Sourced a precisely scoped observation for each of the 40 remaining unverified records. The tracker now has 89 checked display observations. Prior unverified estimates are retained in the audit, alongside scope and source details. The Piraeus ownership disclosure also records the two named shareholdings as of June 2026.
+
 ## 2026-12-06 (portfolio polish)
 - New `about.html`: what the globe, tracker, estimator and write-ups show, how to read the dots and lines, the free sources used, how figures are checked, limits, and a clear "not investment advice" note. Every page's nav links to it.
 - Unverified assets are now marked everywhere: on the globe their dots are rings instead of solid (same small size), with a legend entry; asset cards show a "Not yet verified" tag; the tracker's project stages say "size not yet verified"; and a new "Figures: All / Checked only" filter hides them from the globe and table.
