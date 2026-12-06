@@ -1,0 +1,98 @@
+{
+  "source": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0/query",
+  "metric": "daily estimated port calls",
+  "window_days": 90,
+  "current_end": "2026-11-21",
+  "prior_end": "2025-11-21",
+  "ports": {
+    "piraeus": {
+      "portwatch_id": "port908",
+      "port": "Piraeus",
+      "country": "Greece",
+      "recent_calls": 1174,
+      "prior_calls": 1264,
+      "recent_days": 90,
+      "prior_days": 90,
+      "yoy_pct": -7.12,
+      "score": "steady"
+    },
+    "darwin": {
+      "portwatch_id": "port280",
+      "port": "Darwin",
+      "country": "Australia",
+      "recent_calls": 211,
+      "prior_calls": 191,
+      "recent_days": 90,
+      "prior_days": 90,
+      "yoy_pct": 10.47,
+      "score": "hot"
+    },
+    "gwadar": {
+      "portwatch_id": "port431",
+      "port": "Gwadar",
+      "country": "Pakistan",
+      "recent_calls": 5,
+      "prior_calls": 0,
+      "recent_days": 90,
+      "prior_days": 90,
+      "yoy_pct": null,
+      "score": "unscored"
+    },
+    "hambantota": {
+      "portwatch_id": "port678",
+      "port": "Hambantota",
+      "country": "Sri Lanka",
+      "recent_calls": 207,
+      "prior_calls": 140,
+      "recent_days": 90,
+      "prior_days": 90,
+      "yoy_pct": 47.86,
+      "score": "hot"
+    },
+    "vizhinjam": {
+      "portwatch_id": "port2150",
+      "port": "Vizhinjam",
+      "country": "India",
+      "recent_calls": 134,
+      "prior_calls": 84,
+      "recent_days": 90,
+      "prior_days": 90,
+      "yoy_pct": 59.52,
+      "score": "hot"
+    },
+    "chancay": {
+      "portwatch_id": "port2272",
+      "port": "Chancay",
+      "country": "Peru",
+      "recent_calls": 106,
+      "prior_calls": 98,
+      "recent_days": 90,
+      "prior_days": 90,
+      "yoy_pct": 8.16,
+      "score": "steady"
+    },
+    "lekki": {
+      "portwatch_id": "port2403",
+      "port": "Lekki",
+      "country": "Nigeria",
+      "recent_calls": 67,
+      "prior_calls": 81,
+      "recent_days": 90,
+      "prior_days": 90,
+      "yoy_pct": -17.28,
+      "score": "cold"
+    },
+    "tuas": {
+      "score": "unscored",
+      "reason": "No verified terminal-level series. Singapore aggregate is wider than this asset."
+    },
+    "mubarak": {
+      "score": "unscored",
+      "reason": "No verified asset-level series."
+    },
+    "ck-ports": {
+      "score": "unscored",
+      "reason": "Multi-port transaction without one asset-level traffic series."
+    }
+  }
+}
