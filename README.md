@@ -58,6 +58,14 @@ Top level: `{"as_of": "YYYY-MM-DD", "note": "...", "assets": [ ... ]}`
 | `lps` | Major limited partners in the owning fund, only where a public disclosure names them; else `""` |
 | `sec` | `true` if part of the asset is held through private funds |
 | `secondary` | One or two sentences on the secondaries angle |
+| `fund` | For `sec` assets: the fund or vehicle that holds the stake, as the source names it; `""` if not identified |
+| `manager` | For `sec` assets: the fund manager; `""` if not identified |
+| `vintage` | For `sec` assets: the fund's first-close year, or `null` if not known |
+| `fund_type` | For `sec` assets: `closed-end`, `open-ended`, `listed` or `unknown` |
+| `sec_flag` | For `sec` assets: `likely_gp_led`, `possible_lp_sale`, `recent_secondary` or `none_known` (see below) |
+| `sec_flag_reason` | One or two plain sentences on why that flag was chosen |
+| `fund_source` | https link for the fund details |
+| `fund_verified` | `true` only if that page names the fund or manager |
 
 ## Rules
 
@@ -70,3 +78,16 @@ Top level: `{"as_of": "YYYY-MM-DD", "note": "...", "assets": [ ... ]}`
 ## data/leads.json
 
 Maps each asset id to who leads its development or capital: `us`, `china`, `europe` (UK and Switzerland count as Europe). Several values mean a mixed group; an empty list means the lead is from elsewhere. Tags are read from the `backer` and `owners` fields. The page uses it for the "Int’l Development Led By" filter. Picking a lead also draws dashed lines to its projects from a fixed start point (`ORIGIN` in `index.html`): Washington DC for US (navy blue), Beijing for China (dark red), Brussels for Europe (deep purple). The start points are symbols for each side, not the actual source of each deal.
+
+## Secondary angle flags
+
+Asset cards for `sec` assets show a "Secondary angle" box built from the fund fields. Pick the flag with these rules, and explain the choice in `sec_flag_reason`:
+
+| Flag | When to use it |
+| --- | --- |
+| `likely_gp_led` | The fund is past its planned term and still holds the asset, or the manager has said it plans a continuation vehicle |
+| `possible_lp_sale` | A named LP of the fund is publicly cutting private markets exposure, or the fund is late in life with a large NAV left |
+| `recent_secondary` | A continuation vehicle or LP stake sale involving this fund has been reported (link it in `fund_source` or the deals log) |
+| `none_known` | No signal yet. The default |
+
+Never set a flag other than `none_known` without a source that supports it.

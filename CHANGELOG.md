@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 (secondary angle on asset cards)
+- Assets held through private funds (`sec: true`, 8 assets) now show a "Secondary angle" box on their card: fund, manager, vintage, fund type, a flag and the reason for it. New fields in `data/assets.json`: `fund`, `manager`, `vintage`, `fund_type`, `sec_flag`, `sec_flag_reason`, `fund_source`, `fund_verified` (defined in `README.md`).
+- Fund details checked for 4 assets: Sizewell C (INPP and the Nuclear Liabilities Fund, [IPE Real Assets](https://realassets.ipe.com/news/la-caisse-and-amber-infrastructure-to-help-fund-uks-sizewell-c-nuclear-plant/10131769.article)), Stargate Abilene (Blue Owl Real Assets funds, [Crusoe](https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-and-primary-digital-infrastructure-enter-joint-venture)), Safe Harbor Marinas (Blackstone Infrastructure funds, [Blackstone](https://www.blackstone.com/news/press/blackstone-infrastructure-completes-acquisition-of-safe-harbor/)), JFK New Terminal One (Carlyle, [Carlyle](https://www.carlyle.com/ja/global-insights/jfk-new-terminal-one)). None of these sources names a specific fund or vintage, so those stay blank. The other 4 are left to verify.
+- All 8 flags are `none_known`: no source shows a planned continuation vehicle or LP sale yet. Sizewell C's secondaries note now says most of Amber's share sits in a listed fund.
+
 ## 2026-12-06 (country shading)
 - Countries now carry a light heat tint: the average heat of the projects in view in each country (warm for hot, blue for cold), using IMF PortWatch scores for ports where they exist. Hot and cold countries are tinted at about 20 to 32% opacity, neutral ones at 12%, and countries with no tracked project stay clear, so the dots and funding lines stay in front.
 

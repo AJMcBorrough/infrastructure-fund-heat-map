@@ -87,6 +87,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--sea)}
 #globe .singapore-label rect{fill:#173e48;stroke:#fff4d9;stroke-width:1.5}
 #globe .country-target:focus .singapore-label rect{stroke:#f7ba66;stroke-width:3}
 #globe .singapore-label text{fill:white;font:600 11px system-ui;pointer-events:none}
+.sec-angle{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}.sec-tbl{border-collapse:collapse;margin:6px 0}.sec-tbl th{text-align:left;font-weight:600;padding:2px 10px 2px 0;vertical-align:top}.sec-tbl td{padding:2px 0}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -349,6 +350,16 @@ function drawPoints(){
 
  redraw();
 }
+const SECFLAG={likely_gp_led:'Likely GP-led',possible_lp_sale:'Possible LP sale',recent_secondary:'Recent secondary',none_known:'No sale signal yet'};
+const FUNDTYPE={'closed-end':'Closed-end fund','open-ended':'Open-ended fund',listed:'Listed fund',unknown:'Fund type not known'};
+function secAngle(a){
+ const src=safeUrl(a.fund_source);
+ const rows=[['Fund',a.fund||'Not identified yet'],['Manager',a.manager||'Not identified yet'],['Vintage',a.vintage!=null?String(a.vintage):'Not known'],['Type',FUNDTYPE[a.fund_type]||FUNDTYPE.unknown]];
+ return `<div class="sec-angle"><span class="tag sec-flag sec-${esc(a.sec_flag||'none_known')}">${esc(SECFLAG[a.sec_flag]||SECFLAG.none_known)}</span>
+ <table class="small sec-tbl">${rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+ <p class="small">${esc(a.sec_flag_reason||'')}</p>
+ <p class="small muted">${a.fund_verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Fund source</a>`:'<span class="todo">Fund details to verify</span>'}</p></div>`;
+}
 function itemCard(a){
  const src=safeUrl(a.source);
  const traffic=a.measuredTraffic;
@@ -360,7 +371,7 @@ function itemCard(a){
  return `<h3>${esc(a.name)}</h3><div class="small muted">${esc(a.country)} · ${esc(a.region)} · ${esc(CATNAME[a.cat])} · ${esc(a.sub)}${a.lead.length?' · Led by '+esc(a.lead.map(k=>LEADNAME[k]).join(', ')):''}</div>
  <div class="val">${esc(a.value_text)}</div>
  <span class="tag heat-${esc(a.heat)}">${esc(heatLabel)}</span><span class="tag">${esc(a.stage)}</span>
- <p class="small muted">${trafficContext}</p><dl><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd>
+ <p class="small muted">${trafficContext}</p><dl><dt>What is happening</dt><dd>${esc(a.note)}</dd><dt>Owners and main investors</dt><dd>${esc(a.owners||a.backer)} ${a.owners_verified&&safeUrl(a.owners_source)?`<a class="small" href="${esc(safeUrl(a.owners_source))}" target="_blank" rel="noopener">source</a>`:'<span class="todo small">to verify</span>'}${a.lps?`<div class="small muted">Known LPs: ${esc(a.lps)}</div>`:''}</dd><dt>Secondaries angle</dt><dd>${esc(a.secondary||'')}${a.sec?secAngle(a):''}</dd><dt>Main driver</dt><dd><strong>${esc(a.driver)}</strong></dd>
  <dt>Source</dt><dd>${a.verified&&src?`<a href="${esc(src)}" target="_blank" rel="noopener">Checked source</a>`:src?`<span class="todo">To verify.</span> <a href="${esc(src)}" target="_blank" rel="noopener">Lead source</a>`:'<span class="todo">To verify.</span> Next on the research list.'}</dd></dl>`;
 }
 function listBtns(list){return `<ul class="mini">${list.map(a=>`<li><span class="dot" style="background:${heatCol(a.heat)}"></span><button data-id="${esc(a.id)}">${esc(a.name)}</button></li>`).join('')}</ul>`}
