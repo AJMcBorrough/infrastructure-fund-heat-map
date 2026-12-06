@@ -486,7 +486,15 @@
    "owners_verified": true,
    "sec": true,
    "secondary": "Possible. Part is held through private funds, whose investors (LPs) can sell their fund stakes on the secondary market. Near a fund's end, the manager may move a prized asset into a continuation vehicle. (General pattern; no specific sale known.)",
-   "lps": ""
+   "lps": "",
+   "fund": "Funds managed by Blue Owl's Real Assets platform (fund not named)",
+   "manager": "Blue Owl Capital",
+   "vintage": null,
+   "fund_type": "unknown",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "The project is new (joint venture formed in 2025), so the owning funds are early in their life. No secondary involving this asset has been reported.",
+   "fund_source": "https://www.crusoe.ai/resources/newsroom/crusoe-blue-owl-capital-and-primary-digital-infrastructure-enter-joint-venture",
+   "fund_verified": true
   },
   {
    "id": "safe-harbor",
@@ -513,7 +521,15 @@
    "owners_verified": true,
    "sec": true,
    "secondary": "Blackstone describes a long-term buy-and-hold strategy. Its infrastructure platform is generally open-ended, so no continuation vehicle is needed; LPs usually exit through redemptions or the secondary market. (General pattern; no specific sale known.)",
-   "lps": ""
+   "lps": "",
+   "fund": "Funds managed by Blackstone Infrastructure (fund not named)",
+   "manager": "Blackstone Infrastructure",
+   "vintage": null,
+   "fund_type": "unknown",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "Blackstone describes a long-term buy-and-hold strategy for its infrastructure assets, so a near-term sale or continuation vehicle is not expected. No secondary involving this asset has been reported.",
+   "fund_source": "https://www.blackstone.com/news/press/blackstone-infrastructure-completes-acquisition-of-safe-harbor/",
+   "fund_verified": true
   },
   {
    "id": "ck-ports",
@@ -540,7 +556,15 @@
    "owners_verified": true,
    "sec": true,
    "secondary": "Possible. Part is held through private funds, whose investors (LPs) can sell their fund stakes on the secondary market. Near a fund's end, the manager may move a prized asset into a continuation vehicle. (General pattern; no specific sale known.)",
-   "lps": ""
+   "lps": "",
+   "fund": "",
+   "manager": "BlackRock (Global Infrastructure Partners)",
+   "vintage": null,
+   "fund_type": "unknown",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "The sale is still pending, and the GIP fund that would hold the stake is not named in public reports. No secondary has been reported.",
+   "fund_source": "",
+   "fund_verified": false
   },
   {
    "id": "tren-maya",
@@ -1701,7 +1725,15 @@
    "owners_verified": true,
    "sec": true,
    "secondary": "Possible. Part is held through private funds, whose investors (LPs) can sell their fund stakes on the secondary market. Near a fund's end, the manager may move a prized asset into a continuation vehicle. (General pattern; no specific sale known.)",
-   "lps": ""
+   "lps": "",
+   "fund": "Carlyle (fund not named on its project page)",
+   "manager": "Carlyle",
+   "vintage": null,
+   "fund_type": "unknown",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "Carlyle sold part of its stake to Ferrovial in 2018 to reduce risk and return capital to its investors. That was a direct sale of the asset stake, not a fund secondary. No fund secondary has been reported.",
+   "fund_source": "https://www.carlyle.com/ja/global-insights/jfk-new-terminal-one",
+   "fund_verified": true
   },
   {
    "id": "lng-canada",
@@ -1755,7 +1787,15 @@
    "owners_verified": false,
    "sec": true,
    "secondary": "Possible. Part is held through private funds, whose investors (LPs) can sell their fund stakes on the secondary market. Near a fund's end, the manager may move a prized asset into a continuation vehicle. (General pattern; no specific sale known.)",
-   "lps": ""
+   "lps": "",
+   "fund": "",
+   "manager": "",
+   "vintage": null,
+   "fund_type": "unknown",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "The owning fund is not identified yet.",
+   "fund_source": "",
+   "fund_verified": false
   },
   {
    "id": "interoceanic",
@@ -1836,7 +1876,15 @@
    "owners_verified": false,
    "sec": true,
    "secondary": "Possible. Part is held through private funds, whose investors (LPs) can sell their fund stakes on the secondary market. Near a fund's end, the manager may move a prized asset into a continuation vehicle. (General pattern; no specific sale known.)",
-   "lps": ""
+   "lps": "",
+   "fund": "",
+   "manager": "",
+   "vintage": null,
+   "fund_type": "unknown",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "The owning fund is not identified yet.",
+   "fund_source": "",
+   "fund_verified": false
   },
   {
    "id": "brenner",
@@ -1943,8 +1991,16 @@
    "owners_source": "https://www.gov.uk/government/news/sizewell-c-gets-green-light-with-final-investment-decision",
    "owners_verified": true,
    "sec": true,
-   "secondary": "Possible. Part is held through private funds, whose investors (LPs) can sell their fund stakes on the secondary market. Near a fund's end, the manager may move a prized asset into a continuation vehicle. (General pattern; no specific sale known.)",
-   "lps": ""
+   "secondary": "Limited. Amber's share is held through INPP, a listed fund, and the Nuclear Liabilities Fund, so the usual private-fund secondary route does not apply to most of it. (No specific sale known.)",
+   "lps": "",
+   "fund": "International Public Partnerships (INPP, about 3%) and the Nuclear Liabilities Fund (the rest of Amber's 7.6%)",
+   "manager": "Amber Infrastructure",
+   "vintage": null,
+   "fund_type": "listed",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "INPP is listed in London, so its investors exit by selling shares on the exchange rather than through the private secondary market. No secondary involving this asset has been reported.",
+   "fund_source": "https://realassets.ipe.com/news/la-caisse-and-amber-infrastructure-to-help-fund-uks-sizewell-c-nuclear-plant/10131769.article",
+   "fund_verified": true
   },
   {
    "id": "al-maktoum",
@@ -2268,7 +2324,15 @@
    "owners_verified": false,
    "sec": true,
    "secondary": "Possible. Part is held through private funds, whose investors (LPs) can sell their fund stakes on the secondary market. Near a fund's end, the manager may move a prized asset into a continuation vehicle. (General pattern; no specific sale known.)",
-   "lps": ""
+   "lps": "",
+   "fund": "",
+   "manager": "",
+   "vintage": null,
+   "fund_type": "unknown",
+   "sec_flag": "none_known",
+   "sec_flag_reason": "The owning fund is not identified yet.",
+   "fund_source": "",
+   "fund_verified": false
   },
   {
    "id": "vn-hsr",
