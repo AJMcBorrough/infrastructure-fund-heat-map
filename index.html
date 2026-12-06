@@ -149,6 +149,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const safeUrl=u=>/^https:\/\//.test(String(u||''))?String(u):'';
 const heatCol=h=>h==='hot'?'var(--hot)':h==='cold'?'var(--cold)':'var(--mid)';
 const shade=v=>v==null?'var(--land)':v>=.6?'var(--hot)':v>=.2?'var(--warm)':v>-.2?'var(--mid)':v>-.6?'var(--cool)':'var(--cold)';
+let countryCards=new Map();
 let assets=[],world=null,cat='all',led='all',secOnly=false,sel=null;
 if(!window.d3){$('#status').textContent='The globe library could not load. Check your connection and reload.';}
 else init();
@@ -157,6 +158,8 @@ async function init(){
  try{
   const [w,a]=await Promise.all([fetch('data/countries.json').then(r=>{if(!r.ok)throw new Error('countries '+r.status);return r.json()}),fetch('data/assets.json').then(r=>{if(!r.ok)throw new Error('assets '+r.status);return r.json()})]);
   const leads=await fetch('data/leads.json').then(r=>r.ok?r.json():{leads:{}}).catch(()=>({leads:{}}));
+  const cardData=await fetch('data/country-cards.json').then(r=>r.ok?r.json():[]).catch(()=>[]);
+  countryCards=new Map(cardData.map(card=>[card.country,card]));
   world=w;
   if(!world.features.some(f=>f.properties.name==='Singapore'))world.features.push(singaporeSceneBoundary);
   assets=(a.assets||[]).filter(x=>isFinite(+x.lon)&&isFinite(+x.lat));
@@ -456,11 +459,14 @@ function openCountryDetail(name){
 }
 function countryReport(w,name){
  const records=assets.filter(a=>a.country===name);
+ const card=countryCards.get(name);
+ const cardSource=safeUrl(card?.source);
+ const summary=card?`<dl><dt>What’s happening</dt><dd>${esc(card.what)}</dd><dt>Who’s behind it</dt><dd>${esc(card.who)}</dd><dt>Why it matters</dt><dd>${esc(card.why)}</dd><dt>What to watch</dt><dd>${esc(card.watch)}</dd></dl>${cardSource?`<p class="small"><a href="${esc(cardSource)}" target="_blank" rel="noopener">Country briefing source</a></p>`:""}`:"";
  const secondary=records.filter(a=>a.sec).length;
  const categories=d3.rollups(records,items=>items.length,a=>CATNAME[a.cat]);
  const breakdown=categories.map(([label,count])=>`${esc(label)} ${count}`).join(' · ');
  const items=records.map(a=>`<details><summary>${esc(a.name)} <small>${esc(a.sub)} · ${esc(a.stage)}</small></summary>${itemCard(a)}</details>`).join('');
- w.innerHTML=`<h3>${esc(name)} investment report</h3><p>${records.length} tracked assets · ${secondary} flagged for secondaries</p><p class="small muted">${breakdown}</p>${items||'<p>Coverage pending for this country.</p>'}`;
+ w.innerHTML=`<h3>${esc(name)} investment report</h3><p>${records.length} tracked assets · ${secondary} flagged for secondaries</p><p class="small muted">${breakdown}</p>${summary}${items||'<p>Coverage pending for this country.</p>'}`;
 }
 function drawWhy(){
  const w=$('#why'),v=visible();
